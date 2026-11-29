@@ -20,7 +20,7 @@ Branch: `claude/blissful-hypatia-k8x8yn` (= session-12 branch `claude/cool-bell-
 
 ### State at handoff (2026-11-29)
 - Server (last report 11-26) = 2be6883 (`no_lock`). `main` = 2be6883.
-- Given: **`fluent_step1`** (BASE 2be6883, also_base 08f294d 8e6a0d4; cumulative: e7b3181 subtitles, 8e6a0d4
+- Given: **`fluent_step1`** (commit c3c4020, BASE 2be6883, also_base 08f294d 8e6a0d4; cumulative: e7b3181 subtitles, 8e6a0d4
   launchers, this session). NOT confirmed. When a report shows its commit on 8797: fast-forward `main` to the branch.
 - Owner was told to refresh the test copy first (TEST_COPY_CREATE.cmd, data from 10-31), then INSTALL_TO_TEST.cmd.
 

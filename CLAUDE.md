@@ -497,5 +497,5 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   supervisor; employees -> /my-work. `/v2` interface retired (routes_v2.py = redirects only). Login lands on `/`.
   PAGE_PERMS '/' = tasks.edit. Menu = shell_nav.SECTIONS (home / tasks / team) + الإعدادات.
 - Tables with `data-plain` get no column filter and no width grip.
-- Package `fluent_step1` (BASE 2be6883, also 08f294d/8e6a0d4, cumulative) given with before/after pictures — NOT
+- Package `fluent_step1` (commit c3c4020, BASE 2be6883, also 08f294d/8e6a0d4, cumulative) given with before/after pictures — NOT
   confirmed. Test copy must be refreshed first (data 10-31).
