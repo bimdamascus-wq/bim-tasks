@@ -173,6 +173,8 @@ async def telegram_webhook(req:Request):
                 from .telegram_incoming import save_note_media
                 save_note_media(c,e,pending,msg);return {'ok':True}
             if pending and text:
+                from . import alerts as _alerts
+                if _alerts.pending_text(c,_main,chat,e,pending,text):return {'ok':True}  # «آلية الحل» / «المسؤول» (2026-11-29)
                 if text.lower() in ('/cancel','الغاء','إلغاء'):
                     c.execute('DELETE FROM telegram_pending_actions WHERE chat_id=?',(str(chat),)); send(str(chat),'تم إلغاء إضافة الملاحظة.')
                     return {'ok':True}

@@ -20,9 +20,11 @@ def migrate(c):
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       UNIQUE(chat_id, message_id))''')
     have = {r[1] for r in c.execute('PRAGMA table_info(telegram_alerts)')}
-    for col in ('message_text', 'link', 'reason', 'resolution'):  # alerts page (2026-11-23); «آلية الحل» 2026-11-29
+    for col in ('message_text', 'link', 'reason', 'resolution', 'assignee'):  # page 2026-11-23; «آلية الحل»/«المسؤول» 2026-11-29
         if col not in have:
             c.execute(f'ALTER TABLE telegram_alerts ADD COLUMN {col} TEXT')
+    # «المسؤول» names chosen in the bot (owner 2026-11-29): its own short list, NOT the employees of the system.
+    c.execute('CREATE TABLE IF NOT EXISTS alert_people(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)')
 
 
 REFUSED_UNLINKED = '⚠️ ما قدرت سجّل التنبيه: حسابك على تلغرام مو مربوط بموظف بنظام BIM Tasks.\nاربط حسابك من الخاص مع البوت (زر Start) وجرّب مرة تانية.'
@@ -131,11 +133,15 @@ def keyboard(task_id, status):
     if status == 'تم':
         rows = [[{'text': '🔁 إعادة فتح', 'callback_data': f'alert:{task_id}:reopen'},
                  {'text': '📝 سبب المشكلة', 'callback_data': f'task:{task_id}:note'}]]
+        rows.append([{'text': '🛠 آلية الحل', 'callback_data': f'alert:{task_id}:res'},
+                     {'text': '👤 المسؤول', 'callback_data': f'alert:{task_id}:who'}])
     else:
         rows = [[{'text': '🔧 قيد المعالجة', 'callback_data': f'alert:{task_id}:work'},
                  {'text': '⏳ بانتظار رد', 'callback_data': f'alert:{task_id}:wait'}],
                 [{'text': '✅ تم الحل', 'callback_data': f'alert:{task_id}:done'},
-                 {'text': '📝 سبب المشكلة', 'callback_data': f'task:{task_id}:note'}]]
+                 {'text': '📝 سبب المشكلة', 'callback_data': f'task:{task_id}:note'}],
+                [{'text': '🛠 آلية الحل', 'callback_data': f'alert:{task_id}:res'},
+                 {'text': '👤 المسؤول', 'callback_data': f'alert:{task_id}:who'}]]
     return {'inline_keyboard': rows}
 
 
@@ -165,13 +171,16 @@ def callback(c, cb, e, m):
     """'alert:ID:work|wait|done|reopen' pressed in the private card: the alert's own person or any allowed reporter."""
     import re
     from .telegram_service import answer_callback
-    mo = re.match(r'^alert:(\d+):(work|wait|done|reopen)$', str(cb.get('data') or ''))
+    mo = re.match(r'^alert:(\d+):(work|wait|done|reopen|res|who|find|add|set:\d+)$', str(cb.get('data') or ''))
     if not mo:
         return False
     tid, action = int(mo.group(1)), mo.group(2)
     t = c.execute("SELECT * FROM tasks WHERE id=? AND source='telegram_alert'", (tid,)).fetchone()
     if not t or (t['employee_id'] != e['id'] and not is_manager(c, e)):
         answer_callback(cb.get('id'), 'هذا التنبيه مو إلك', True)
+        return True
+    if action not in ACTIONS:  # «آلية الحل» / «المسؤول» (owner 2026-11-29)
+        _people_action(c, cb, e, m, tid, action)
         return True
     new = set_status(c, tid, action, e['id'], 'telegram')
     answer_callback(cb.get('id'), f'صار: {LABEL[new]}' if new else 'الحالة مسجّلة من قبل')
@@ -188,7 +197,7 @@ def page_data(c, status='', group='', q=''):
     """Everything the /alerts page shows: counts, the list, groups, authors, resolution time, reopenings."""
     migrate(c)
     rows = [dict(r) for r in c.execute("""SELECT a.id n, a.task_id, a.group_title, a.author_name, a.message_text, a.link, a.reason, a.resolution,
-          t.employee_id, (SELECT name FROM employees x WHERE x.id=t.employee_id) assignee,
+          COALESCE(a.assignee, a.author_name) assignee,
           a.created_at, t.status, t.completed_at, t.archived_at, e.name reporter,
           (julianday(t.completed_at)-julianday(a.created_at))*24 hours,
           (SELECT COUNT(*) FROM task_events v WHERE v.task_id=t.id AND v.event_type='status' AND v.old_status='تم'
@@ -215,3 +224,95 @@ def page_data(c, status='', group='', q=''):
     who = [r['name'] for r in c.execute(f"SELECT name FROM employees WHERE id IN ({','.join('?' * len(ids))}) ORDER BY name", ids)] if ids else []
     return {'stats': stats, 'rows': shown, 'groups': top('group_title'), 'authors': top('author_name'),
             'all_groups': sorted({r['group_title'] or '' for r in rows}), 'reporters': who}
+
+
+# ---------- «آلية الحل» and «المسؤول» in the bot (owner 2026-11-29: in the bot, not the dashboard) ----------
+ASK = {'alert_res': '🛠 اكتب آلية الحل (شو الخطوات يلي انعملت لتنحل المشكلة)، أو /cancel للإلغاء.',
+       'alert_find': '🔎 اكتب جزء من اسم المسؤول لدوّر عليه، أو /cancel للإلغاء.',
+       'alert_add': '➕ اكتب اسم الشخص لينضاف لقائمة المسؤولين (بس لهالقائمة، مو موظف جديد بالنظام)، أو /cancel للإلغاء.'}
+
+
+def current_assignee(c, tid):
+    """The alert's responsible person: the chosen name, otherwise the author of the alerted message (as before)."""
+    migrate(c)
+    r = c.execute('SELECT assignee, author_name FROM telegram_alerts WHERE task_id=?', (tid,)).fetchone()
+    return (r['assignee'] or r['author_name'] or '—') if r else '—'
+
+
+def _alert_no(c, tid):
+    r = c.execute('SELECT id FROM telegram_alerts WHERE task_id=?', (tid,)).fetchone()
+    return r['id'] if r else tid
+
+
+def send_people(c, m, chat, tid, q=''):
+    people = [(r['id'], r['name']) for r in c.execute('SELECT id, name FROM alert_people ORDER BY name')]
+    shown = [(i, n) for i, n in people if not q or q in n][:30]
+    rows = [[{'text': n, 'callback_data': f'alert:{tid}:set:{i}'} for i, n in shown[k:k + 2]] for k in range(0, len(shown), 2)]
+    rows.append([{'text': '🔎 بحث', 'callback_data': f'alert:{tid}:find'}, {'text': '➕ إضافة اسم', 'callback_data': f'alert:{tid}:add'}])
+    head = f'👤 المسؤول عن التنبيه ت-{_alert_no(c, tid)} هلأ: {current_assignee(c, tid)}\n'
+    if shown:
+        head += f'نتائج البحث عن «{q}»:' if q else 'اختار اسم لتغييره:'
+    else:
+        head += f'ما في اسم فيه «{q}». فيك تضيفه:' if q else 'لسا ما في أسماء بالقائمة. اكبس «➕ إضافة اسم».'
+    m.send(str(chat), head, reply_markup={'inline_keyboard': rows})
+
+
+def _set_assignee(c, m, chat, tid, name, e):
+    c.execute('UPDATE telegram_alerts SET assignee=? WHERE task_id=?', (name, tid))
+    c.execute("INSERT INTO task_events(task_id,employee_id,event_type,note,source) VALUES(?,?,'note',?,'telegram')",
+              (tid, e['id'], f'المسؤول عن التنبيه: {name}'))
+    m.send(str(chat), f'✅ صار المسؤول عن التنبيه ت-{_alert_no(c, tid)}: {name}')
+
+
+def _people_action(c, cb, e, m, tid, action):
+    from .telegram_service import answer_callback
+    chat = str((cb.get('from') or {}).get('id') or '')
+    migrate(c)
+    if action == 'who':
+        answer_callback(cb.get('id'), 'قائمة المسؤولين')
+        send_people(c, m, chat, tid)
+    elif action.startswith('set:'):
+        p = c.execute('SELECT name FROM alert_people WHERE id=?', (int(action[4:]),)).fetchone()
+        if not p:
+            answer_callback(cb.get('id'), 'الاسم مو موجود', True)
+            return
+        answer_callback(cb.get('id'), 'تم')
+        _set_assignee(c, m, chat, tid, p['name'], e)
+    else:  # res / find / add: the next text message is the answer
+        kind = {'res': 'alert_res', 'find': 'alert_find', 'add': 'alert_add'}[action]
+        c.execute("INSERT INTO telegram_pending_actions(chat_id,employee_id,task_id,action) VALUES(?,?,?,?) "
+                  "ON CONFLICT(chat_id) DO UPDATE SET employee_id=excluded.employee_id,task_id=excluded.task_id,"
+                  "action=excluded.action,created_at=CURRENT_TIMESTAMP", (chat, e['id'], tid, kind))
+        answer_callback(cb.get('id'), 'اكتب الرد')
+        m.send(chat, ASK[kind])
+
+
+def pending_text(c, m, chat, e, pending, text):
+    """The typed answer to «آلية الحل» / «بحث» / «إضافة اسم». True when it was one of them."""
+    kind = pending['action']
+    if kind not in ASK:
+        return False
+    c.execute('DELETE FROM telegram_pending_actions WHERE chat_id=?', (str(chat),))
+    if text.lower() in ('/cancel', 'الغاء', 'إلغاء'):
+        m.send(str(chat), 'تم الإلغاء.')
+        return True
+    tid = int(pending['task_id'])
+    t = c.execute("SELECT * FROM tasks WHERE id=? AND source='telegram_alert'", (tid,)).fetchone()
+    if not t or (t['employee_id'] != e['id'] and not is_manager(c, e)):
+        m.send(str(chat), 'تعذر العثور على التنبيه.')
+        return True
+    text = text.strip()
+    migrate(c)
+    if kind == 'alert_res':
+        c.execute('UPDATE telegram_alerts SET resolution=? WHERE task_id=?', (text[:4000], tid))
+        c.execute('INSERT INTO task_comments(task_id,user_id,username_snapshot,body) VALUES(?,NULL,?,?)', (tid, e['name'], 'آلية الحل: ' + text[:4000]))
+        c.execute("INSERT INTO task_events(task_id,employee_id,event_type,note,source) VALUES(?,?,'note',?,'telegram')", (tid, e['id'], 'آلية الحل: ' + text[:500]))
+        m.send(str(chat), f'✅ انحفظت آلية الحل على التنبيه ت-{_alert_no(c, tid)}.')
+    elif kind == 'alert_find':
+        send_people(c, m, chat, tid, text[:40])
+    else:
+        name = ' '.join(text.split())[:60]
+        if name:
+            c.execute('INSERT OR IGNORE INTO alert_people(name) VALUES(?)', (name,))
+            _set_assignee(c, m, chat, tid, name, e)
+    return True

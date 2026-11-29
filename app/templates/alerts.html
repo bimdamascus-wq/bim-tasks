@@ -7,7 +7,6 @@
       <h1 id="alTitle">التنبيهات</h1>
       <p>كل ما حدا مسموحله يعمل Reply بكلمة «تنبيه» على رسالة بمجموعة تلغرام، بينسجّل هون.</p>
     </div>
-    <a class="btn btn-light" href="/employees">إضافة وتعديل الموظفين</a>
   </header>
 
   <nav class="al-states" id="states" aria-label="فلترة حسب الحالة"></nav>
@@ -36,6 +35,7 @@
         <a class="al-link" href="/telegram-groups">تغيير الأسماء من إعدادات مجموعة المتابعة</a></section>
       <section class="al-panel"><h2>لحتى يشتغل بالمجموعات</h2>
         <ol class="al-steps"><li>ضيف البوت تبعنا عالمجموعة.</li><li>من @BotFather اكتب <code dir="ltr">/setprivacy</code> واختار <b>Disable</b>.</li><li>شيل البوت من المجموعة وضيفه من جديد.</li></ol></section>
+      <section class="al-panel"><h2>المسؤول وآلية الحل</h2><p class="al-note">بيتحددوا من البوت: بكرت التنبيه بالخاص في زر «👤 المسؤول» (قائمة أسماء فيها بحث و«➕ إضافة اسم») وزر «🛠 آلية الحل». إذا ما انختار حدا، المسؤول هو صاحب الرسالة.</p></section>
     </aside>
   </div>
 
@@ -59,9 +59,7 @@ const STATES=['مفتوحة','قيد المعالجة','بانتظار رد','ت
 const CLS={'مفتوحة':'open','قيد المعالجة':'work','بانتظار رد':'wait','تم الحل':'done','مغلقة':'closed'};
 const day=v=>{const d=new Date(String(v).replace(' ','T')+'Z');return isNaN(d)?'':new Intl.DateTimeFormat('ar-SY',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(d)};
 function toast(msg,err){const t=$('toast');t.textContent=msg;t.className='toast show'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',3000)}
-let state='',data=null,reasonTask=null,EMPS=[];
-fetch('/api/employees',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(x=>{EMPS=(x||[]).filter(e=>e.is_active!==0);if(data)render()}).catch(()=>{});
-const empSel=r=>`<select data-assign="${r.task_id}" aria-label="الموظف المسؤول عن ت-${ar(r.n)}"><option value="">بلا مسؤول</option>${EMPS.map(e=>`<option value="${e.id}" ${+e.id===+r.employee_id?'selected':''}>${esc(e.name)}</option>`).join('')}${r.employee_id&&!EMPS.some(e=>+e.id===+r.employee_id)?`<option value="${r.employee_id}" selected>${esc(r.assignee||'')}</option>`:''}</select>`;
+let state='',data=null,reasonTask=null;
 function actions(r){
   if(r.state==='مغلقة')return '';
   const b=(a,l)=>`<button type="button" data-act="${a}" data-id="${r.task_id}">${l}</button>`;
@@ -79,7 +77,7 @@ function render(){
     <td class="nowrap"><b>ت-${ar(r.n)}</b><small>${day(r.created_at)}</small><small>سجّلته: ${esc(r.reporter||'—')}</small></td>
     <td class="nowrap">${esc(r.group_title||'—')}<small>${esc(r.author_name||'—')}</small></td><td class="msg">${esc(r.message_text||'')}</td>
     <td><span class="al-badge ${CLS[r.state]||''}">${esc(r.state)}</span>${r.reopened?'<small class="re">انفتح من جديد</small>':''}</td>
-    <td>${r.state==='مغلقة'?esc(r.assignee||'—'):empSel(r)}</td>
+    <td class="nowrap">${esc(r.assignee||'—')}</td>
     <td class="msg">${r.reason?esc(r.reason):'<span class="soft">ما انكتب بعد</span>'}</td><td class="msg">${r.resolution?esc(r.resolution):'<span class="soft">ما انكتبت بعد</span>'}</td><td>${actions(r)}</td></tr>`).join('')
     ||`<tr><td colspan="8" class="al-empty">${data.stats.total?'ما في تنبيهات بهالفلتر.':'لسا ما في تنبيهات. أول ما حدا يكتب «تنبيه» كـReply بمجموعة، بيطلع هون.'}</td></tr>`;
   const top=(el,list)=>$(el).innerHTML=list.map(([k,n])=>`<li><span>${esc(k)}</span><b>${ar(n)}</b></li>`).join('')||'<li class="soft">ما في بعد</li>';
@@ -87,7 +85,6 @@ function render(){
   $('who').textContent=data.reporters.length?data.reporters.join('، '):'المدير والنائب والمسؤولين (ما في أسماء محددة بإعدادات مجموعة المتابعة).';
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.id,b.dataset.act,b));
   document.querySelectorAll('[data-reason]').forEach(b=>b.onclick=()=>openReason(+b.dataset.reason));
-  document.querySelectorAll('[data-assign]').forEach(s=>s.onchange=()=>assign(+s.dataset.assign,s));
 }
 async function load(){
   const p=new URLSearchParams({status:state,group:$('fGroup').value,q:$('fQ').value.trim()});
@@ -104,12 +101,6 @@ function openReason(id){const r=data.rows.find(x=>x.task_id===id);reasonTask=id;
 $('reasonSave').onclick=async e=>{e.preventDefault();
   try{const r=await fetch(`/api/alerts/${reasonTask}/reason`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason:$('reasonText').value,resolution:$('resolutionText').value})});
     if(!r.ok)throw new Error('ما قدرنا نحفظ');$('reasonDlg').close();toast('✓ انحفظ السبب وآلية الحل');load()}catch(err){toast(err.message,true)}};
-async function assign(id,sel){
-  sel.disabled=true;
-  try{const r=await fetch(`/api/tasks/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({employee_id:sel.value?+sel.value:null})});
-    const x=await r.json().catch(()=>({}));if(!r.ok)throw new Error(x.detail||'ما قدرنا نغيّر المسؤول');toast('✓ صار المسؤول '+(sel.selectedOptions[0]?.text||''));load()}
-  catch(e){toast(e.message,true);load()}finally{sel.disabled=false}
-}
 $('fGroup').onchange=load;let qt;$('fQ').oninput=()=>{clearTimeout(qt);qt=setTimeout(load,250)};
 load();setInterval(()=>{if(!document.hidden&&!$('reasonDlg').open&&document.activeElement!==$('fQ')&&!document.querySelector('.ds-pick')&&document.activeElement?.tagName!=='SELECT')load()},30000);
 })();
