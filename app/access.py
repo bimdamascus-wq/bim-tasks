@@ -171,7 +171,7 @@ def require_role_change(actor_perms, *role_codes):
 # every request (main.auth_guard) in addition to each route's own check, and
 # the /permissions page is generated from it, so the table cannot drift.
 PAGE_PERMS={
- '/':'dashboard.view','/operations-reports':'dashboard.view','/workload':'dashboard.view','/integrations':'dashboard.view',
+ '/':'tasks.edit','/operations-reports':'dashboard.view','/workload':'dashboard.view','/integrations':'dashboard.view',
  '/system-health':'dashboard.view','/backup':'dashboard.view','/sync':'dashboard.view',
  '/tasks':'tasks.view','/tasks-table':'tasks.view','/archive':'tasks.view','/my-work':'tasks.view',
  '/manage':'tasks.edit','/my-team':'tasks.edit','/alerts':'tasks.edit','/follow':'tasks.edit',

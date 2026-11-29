@@ -29,7 +29,7 @@
     <nav class="ds-nav" aria-label="صفحات النظام">
       {% for group, links in ds_nav(user, permissions, request.url.path) %}
       <div class="ds-nav-group">
-        <div class="ds-nav-label">{{ group }}</div>
+        {% if group %}<div class="ds-nav-label">{{ group }}</div>{% endif %}
         {% for l in links %}
         <a href="{{ l.path }}" class="ds-nav-link{% if l.active %} is-active{% endif %}"{% if l.active %} aria-current="page"{% endif %}>
           <svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ l.icon }}"></path></svg><span>{{ l.label }}</span>

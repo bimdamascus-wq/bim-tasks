@@ -15,8 +15,12 @@ def dashboard(req: Request):
     u = session(req)
     if not u:
         return RedirectResponse('/login', status_code=303)
-    admin=need(req,'dashboard.view')
-    if admin['role_code'] not in ('admin','deputy'): raise HTTPException(403,'لوحة الإدارة للمدير ونائب المدير فقط')
+    if u['role_code'] == 'employee':
+        return RedirectResponse('/my-work', status_code=303)
+    # One home for managers, deputies and supervisors (2026-11-29: the old / and /v2 homes merged; a supervisor's
+    # numbers are limited to their team by command_center.dashboard_data).
+    if u['role_code'] not in ('admin', 'deputy', 'supervisor'): raise HTTPException(403, 'الرئيسية للمدير ونائبه والمسؤول')
+    need(req, 'tasks.edit')
     return templates.TemplateResponse(request=req,name='command_center.html',context=ctx(req,'الرئيسية'))
 @app.get('/follow', response_class=HTMLResponse)
 def follow_page(req: Request):

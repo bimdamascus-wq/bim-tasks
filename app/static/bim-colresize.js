@@ -26,7 +26,7 @@ function setup(t){
       g.addEventListener('pointermove',move);g.addEventListener('pointerup',up)});
     h.append(g)});
 }
-const scan=()=>document.querySelectorAll('main table').forEach(setup);
+const scan=()=>document.querySelectorAll('main table:not([data-plain])').forEach(setup);
 let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;scan()})}).observe(document.body,{childList:true,subtree:true});
 scan();
 })();

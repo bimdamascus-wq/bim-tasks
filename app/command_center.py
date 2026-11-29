@@ -4,6 +4,7 @@ from fastapi import HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from .db import connect
 from .delegation import decorate
+from . import access
 
 OPEN="t.archived_at IS NULL AND t.status NOT IN ('تم','ملغاة')"
 LATE=OPEN+" AND t.due_at IS NOT NULL AND datetime(t.due_at)<datetime('now','localtime')"
@@ -14,8 +15,11 @@ def _rows(c, where, params, order, limit):
       WHERE {where} ORDER BY {order} LIMIT {int(limit)}''',params)]
     return decorate(c,rows)
 
-def dashboard_data(c, scope='today', employee_id=None):
-    emp_sql,emp_p=('',[]) if not employee_id else (' AND t.employee_id=?',[int(employee_id)])
+def dashboard_data(c, scope='today', employee_id=None, u=None):
+    # u = the viewer: a supervisor sees only the tasks and people of their team (access.task_filter_sql), managers all.
+    see_sql,see_p=access.task_filter_sql(c,u) if u else ('1=1',[])
+    emp_sql,emp_p=f' AND {see_sql}',list(see_p)
+    if employee_id:emp_sql+=' AND t.employee_id=?';emp_p.append(int(employee_id))
     q=lambda s,p=():c.execute(s,p).fetchone()[0]
     week_done=c.execute(f"""SELECT COUNT(*),SUM(CASE WHEN t.due_at IS NULL OR datetime(t.completed_at,'localtime')<=datetime(t.due_at) THEN 1 ELSE 0 END)
       FROM tasks t WHERE t.status='تم' AND t.completed_at IS NOT NULL AND datetime(t.completed_at,'localtime')>=datetime('now','localtime','-7 days'){emp_sql}""",emp_p).fetchone()
@@ -47,15 +51,17 @@ def dashboard_data(c, scope='today', employee_id=None):
     if not team:
         team=[dict(x) for x in c.execute(f'''SELECT e.id,e.name,COUNT(t.id) open,SUM(CASE WHEN datetime(t.due_at)<datetime('now','localtime') THEN 1 ELSE 0 END) late
           FROM tasks t JOIN employees e ON e.id=t.employee_id WHERE {OPEN} GROUP BY e.id ORDER BY open DESC LIMIT 6''')]
+    people=access.employee_scope(c,u) if u else None
+    if people is not None:team=[m for m in team if m['id'] in people]
     for m in team:  # done in the last 7 days (dashboard redesign 2026-11-04)
         m['done7']=q("SELECT COUNT(*) FROM tasks t WHERE t.employee_id=? AND t.status='تم' AND datetime(t.completed_at,'localtime')>=datetime('now','localtime','-7 days')",(m['id'],))
     top=max([m['open'] or 0 for m in team]+[1])
     for m in team:
         m['late']=m['late'] or 0; m['load']=round(100*(m['open'] or 0)/top)
     feed=[]
-    for r in c.execute('''SELECT ev.event_type,ev.new_status,ev.note,ev.created_at,t.id task_id,t.title,COALESCE(e.name,'') name
+    for r in c.execute(f'''SELECT ev.event_type,ev.new_status,ev.note,ev.created_at,t.id task_id,t.title,COALESCE(e.name,'') name
         FROM task_events ev JOIN tasks t ON t.id=ev.task_id LEFT JOIN employees e ON e.id=ev.employee_id
-        WHERE ev.event_type IN ('status','delegated','note') ORDER BY ev.id DESC LIMIT 12'''):
+        WHERE ev.event_type IN ('status','delegated','note') AND {see_sql} ORDER BY ev.id DESC LIMIT 12''',see_p):
         if r['event_type']=='status':
             verb={'تم':'أنجز','بدأت':'بدأ','قيد التنفيذ':'يعمل على','بانتظار':'أوقف مؤقتاً','ملغاة':'ألغى'}.get(r['new_status'] or '','حدّث')
             text=f"{r['name'] or 'الإدارة'} {verb} «{r['title']}»"
@@ -67,7 +73,7 @@ def dashboard_data(c, scope='today', employee_id=None):
     # Extra figures for the redesigned dashboard (owner 2026-11-04): due today, unassigned, unopened, the mix of open
     # tasks by status, and created vs completed per day for the last 14 days.
     stats['due_today']=q(f"SELECT COUNT(*) FROM tasks t WHERE {OPEN} AND NOT ({LATE}) AND date(t.due_at)=date('now','localtime'){emp_sql}",emp_p)
-    stats['unassigned']=q(f"SELECT COUNT(*) FROM tasks t WHERE {OPEN} AND t.employee_id IS NULL AND COALESCE(t.is_group,0)=0")
+    stats['unassigned']=q(f"SELECT COUNT(*) FROM tasks t WHERE {OPEN} AND t.employee_id IS NULL AND COALESCE(t.is_group,0)=0 AND {see_sql}",see_p)
     stats['unseen']=q(f"SELECT COUNT(*) FROM tasks t WHERE {OPEN} AND t.viewed_at IS NULL{emp_sql}",emp_p)
     stats['done_week']=week_done[0] or 0
     mix={r[0]:r[1] for r in c.execute(f'SELECT t.status,COUNT(*) FROM tasks t WHERE {OPEN}{emp_sql} GROUP BY t.status',emp_p)}
@@ -75,13 +81,16 @@ def dashboard_data(c, scope='today', employee_id=None):
     made={r[0]:r[1] for r in c.execute(f"SELECT date(t.created_at,'localtime') d,COUNT(*) FROM tasks t WHERE date(t.created_at,'localtime')>=? {emp_sql} GROUP BY d",[days[0]]+emp_p)}
     done={r[0]:r[1] for r in c.execute(f"SELECT date(t.completed_at,'localtime') d,COUNT(*) FROM tasks t WHERE t.status='تم' AND date(t.completed_at,'localtime')>=? {emp_sql} GROUP BY d",[days[0]]+emp_p)}
     trend=[{'day':d,'created':made.get(d,0),'done':done.get(d,0)} for d in days]
-    return {'scope':scope,'stats':stats,'groups':groups,'team':team,'feed':feed,'mix':mix,'trend':trend}
+    # Open «تنبيه» alerts from the Telegram groups (were only on the /v2 home before the two homes were merged).
+    alerts=_rows(c,f"{OPEN} AND t.source='telegram_alert'"+emp_sql,emp_p,"t.id DESC",6)
+    stats['alerts']=q(f"SELECT COUNT(*) FROM tasks t WHERE {OPEN} AND t.source='telegram_alert'{emp_sql}",emp_p)
+    return {'scope':scope,'stats':stats,'groups':groups,'team':team,'feed':feed,'mix':mix,'trend':trend,'alerts':alerts}
 
 def register(app, m):
     def _manager(req):
         u=m.session(req)
         if not u:return None
-        if u['role_code'] not in ('admin','deputy'):raise HTTPException(403,'لوحة الإدارة للمدير ونائب المدير فقط')
+        if u['role_code'] not in ('admin','deputy','supervisor'):raise HTTPException(403,'الرئيسية للمدير ونائبه والمسؤول')
         return u
 
     @app.get('/api/v2/dashboard')
@@ -89,7 +98,7 @@ def register(app, m):
         u=_manager(req)
         if not u:raise HTTPException(401)
         c=connect()
-        try:return dashboard_data(c,scope,employee_id)
+        try:return dashboard_data(c,scope,employee_id,u)
         finally:c.close()
 
     @app.get('/api/v2/parse-task')

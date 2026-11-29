@@ -16,6 +16,8 @@
     "/static/record-management.js"
    ],
    "ids": [
+    "alH",
+    "alerts",
     "bd",
     "bdDate",
     "bdHello",
@@ -40,6 +42,7 @@
     "dsToday",
     "dueLabel",
     "empSel",
+    "facts",
     "feed",
     "feedH",
     "filter",
@@ -47,15 +50,24 @@
     "gD",
     "gO",
     "go",
-    "lead",
+    "kAlerts",
+    "kDone",
+    "kDoneL",
+    "kDoneS",
+    "kDue",
+    "kDueL",
+    "kDueS",
+    "kLate",
+    "kOpen",
+    "kOpenS",
     "mixBar",
     "mixH",
     "mixList",
     "mixTotal",
     "pv",
     "q",
+    "qH",
     "seg",
-    "sub",
     "team",
     "teamH",
     "tip",
@@ -1135,6 +1147,7 @@
   },
   "boss /api/v2/dashboard": {
    "shape": {
+    "alerts": [],
     "feed": [],
     "groups": {
      "attention": "list",
@@ -1146,6 +1159,7 @@
     },
     "scope": "str",
     "stats": {
+     "alerts": "int",
      "delegated_today": "int",
      "done_today": "int",
      "done_week": "int",
@@ -1712,7 +1726,8 @@
   },
   "boss /login": {
    "assets": [
-    "/static/v2.css",
+    "/static/bim-ds.css",
+    "/static/icon-192.png",
     "/static/bim-logo-trim.png"
    ],
    "ids": [
@@ -2594,149 +2609,39 @@
    "type": "text/html"
   },
   "boss /v2": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "add",
-    "alerts",
-    "hello",
-    "need",
-    "newTask",
-    "pv",
-    "sAlerts",
-    "sDone",
-    "sLate",
-    "sOpen",
-    "sToday",
-    "team",
-    "today",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الرئيسية | بيم دمشق",
-   "type": "text/html"
+   "location": "/",
+   "status": 307,
+   "type": ""
   },
   "boss /v2/alerts": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "fGroup",
-    "fQ",
-    "facts",
-    "rows",
-    "states",
-    "topA",
-    "topG",
-    "vSearch",
-    "who"
-   ],
-   "status": 200,
-   "title": "التنبيهات | بيم دمشق",
-   "type": "text/html"
+   "location": "/alerts",
+   "status": 307,
+   "type": ""
   },
   "boss /v2/recurring": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "rows",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "المتكررة | بيم دمشق",
-   "type": "text/html"
+   "location": "/recurring",
+   "status": 307,
+   "type": ""
   },
   "boss /v2/reports": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "csv",
-    "period",
-    "rows",
-    "tot",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "التقارير | بيم دمشق",
-   "type": "text/html"
+   "location": "/team-performance",
+   "status": 307,
+   "type": ""
   },
   "boss /v2/settings": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الإعدادات | بيم دمشق",
-   "type": "text/html"
+   "location": "/settings",
+   "status": 307,
+   "type": ""
   },
   "boss /v2/tasks": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "add",
-    "cmt",
-    "cmtText",
-    "detail",
-    "filters",
-    "list",
-    "moveTo",
-    "newTask",
-    "pv",
-    "q",
-    "reason",
-    "vSearch",
-    "who"
-   ],
-   "status": 200,
-   "title": "المهام | بيم دمشق",
-   "type": "text/html"
+   "location": "/tasks",
+   "status": 307,
+   "type": ""
   },
   "boss /v2/team": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "q",
-    "rows",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الفريق | بيم دمشق",
-   "type": "text/html"
+   "location": "/my-team",
+   "status": 307,
+   "type": ""
   },
   "boss /workload": {
    "assets": [
@@ -2791,6 +2696,8 @@
     "/static/record-management.js"
    ],
    "ids": [
+    "alH",
+    "alerts",
     "bd",
     "bdDate",
     "bdHello",
@@ -2815,6 +2722,7 @@
     "dsToday",
     "dueLabel",
     "empSel",
+    "facts",
     "feed",
     "feedH",
     "filter",
@@ -2822,15 +2730,24 @@
     "gD",
     "gO",
     "go",
-    "lead",
+    "kAlerts",
+    "kDone",
+    "kDoneL",
+    "kDoneS",
+    "kDue",
+    "kDueL",
+    "kDueS",
+    "kLate",
+    "kOpen",
+    "kOpenS",
     "mixBar",
     "mixH",
     "mixList",
     "mixTotal",
     "pv",
     "q",
+    "qH",
     "seg",
-    "sub",
     "team",
     "teamH",
     "tip",
@@ -3910,6 +3827,7 @@
   },
   "dep /api/v2/dashboard": {
    "shape": {
+    "alerts": [],
     "feed": [],
     "groups": {
      "attention": "list",
@@ -3921,6 +3839,7 @@
     },
     "scope": "str",
     "stats": {
+     "alerts": "int",
      "delegated_today": "int",
      "done_today": "int",
      "done_week": "int",
@@ -4487,7 +4406,8 @@
   },
   "dep /login": {
    "assets": [
-    "/static/v2.css",
+    "/static/bim-ds.css",
+    "/static/icon-192.png",
     "/static/bim-logo-trim.png"
    ],
    "ids": [
@@ -5369,149 +5289,39 @@
    "type": "text/html"
   },
   "dep /v2": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "add",
-    "alerts",
-    "hello",
-    "need",
-    "newTask",
-    "pv",
-    "sAlerts",
-    "sDone",
-    "sLate",
-    "sOpen",
-    "sToday",
-    "team",
-    "today",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الرئيسية | بيم دمشق",
-   "type": "text/html"
+   "location": "/",
+   "status": 307,
+   "type": ""
   },
   "dep /v2/alerts": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "fGroup",
-    "fQ",
-    "facts",
-    "rows",
-    "states",
-    "topA",
-    "topG",
-    "vSearch",
-    "who"
-   ],
-   "status": 200,
-   "title": "التنبيهات | بيم دمشق",
-   "type": "text/html"
+   "location": "/alerts",
+   "status": 307,
+   "type": ""
   },
   "dep /v2/recurring": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "rows",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "المتكررة | بيم دمشق",
-   "type": "text/html"
+   "location": "/recurring",
+   "status": 307,
+   "type": ""
   },
   "dep /v2/reports": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "csv",
-    "period",
-    "rows",
-    "tot",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "التقارير | بيم دمشق",
-   "type": "text/html"
+   "location": "/team-performance",
+   "status": 307,
+   "type": ""
   },
   "dep /v2/settings": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الإعدادات | بيم دمشق",
-   "type": "text/html"
+   "location": "/settings",
+   "status": 307,
+   "type": ""
   },
   "dep /v2/tasks": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "add",
-    "cmt",
-    "cmtText",
-    "detail",
-    "filters",
-    "list",
-    "moveTo",
-    "newTask",
-    "pv",
-    "q",
-    "reason",
-    "vSearch",
-    "who"
-   ],
-   "status": 200,
-   "title": "المهام | بيم دمشق",
-   "type": "text/html"
+   "location": "/tasks",
+   "status": 307,
+   "type": ""
   },
   "dep /v2/team": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "q",
-    "rows",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الفريق | بيم دمشق",
-   "type": "text/html"
+   "location": "/my-team",
+   "status": 307,
+   "type": ""
   },
   "dep /workload": {
    "assets": [
@@ -6329,7 +6139,8 @@
   },
   "member /login": {
    "assets": [
-    "/static/v2.css",
+    "/static/bim-ds.css",
+    "/static/icon-192.png",
     "/static/bim-logo-trim.png"
    ],
    "ids": [
@@ -6627,59 +6438,39 @@
    "type": "application/json"
   },
   "member /v2": {
-   "location": "/my-work",
-   "status": 303,
+   "location": "/",
+   "status": 307,
    "type": ""
   },
   "member /v2/alerts": {
-   "shape": {
-    "detail": "str"
-   },
-   "status": 403,
-   "type": "application/json"
+   "location": "/alerts",
+   "status": 307,
+   "type": ""
   },
   "member /v2/recurring": {
-   "shape": {
-    "detail": "str"
-   },
-   "status": 403,
-   "type": "application/json"
+   "location": "/recurring",
+   "status": 307,
+   "type": ""
   },
   "member /v2/reports": {
-   "shape": {
-    "detail": "str"
-   },
-   "status": 403,
-   "type": "application/json"
+   "location": "/team-performance",
+   "status": 307,
+   "type": ""
   },
   "member /v2/settings": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الإعدادات | بيم دمشق",
-   "type": "text/html"
+   "location": "/settings",
+   "status": 307,
+   "type": ""
   },
   "member /v2/tasks": {
-   "shape": {
-    "detail": "str"
-   },
-   "status": 403,
-   "type": "application/json"
+   "location": "/tasks",
+   "status": 307,
+   "type": ""
   },
   "member /v2/team": {
-   "shape": {
-    "detail": "str"
-   },
-   "status": 403,
-   "type": "application/json"
+   "location": "/my-team",
+   "status": 307,
+   "type": ""
   },
   "member /workload": {
    "shape": {
@@ -6689,9 +6480,84 @@
    "type": "application/json"
   },
   "samer /": {
-   "location": "/tasks",
-   "status": 303,
-   "type": ""
+   "assets": [
+    "/static/bim-ds.css",
+    "/static/bim-ui-v510.js",
+    "/static/bim-reminder.js",
+    "/static/bim-delegate.js",
+    "/static/bim-v81-center-ar.js",
+    "/static/bim-arabic-date-labels-v1.js",
+    "/static/bim-activity.js",
+    "/static/bim-excel-filter-v2.js",
+    "/static/bim-colresize.js",
+    "/static/bim-shell.js",
+    "/static/bim-logo-trim.png",
+    "/static/record-management.js"
+   ],
+   "ids": [
+    "alH",
+    "alerts",
+    "bd",
+    "bdDate",
+    "bdHello",
+    "cA",
+    "cD",
+    "cO",
+    "clr",
+    "cmd",
+    "doneLabel",
+    "dsBell",
+    "dsBellAll",
+    "dsBellBtn",
+    "dsBellCount",
+    "dsBellList",
+    "dsBellPanel",
+    "dsMain",
+    "dsMenu",
+    "dsSearch",
+    "dsShade",
+    "dsSide",
+    "dsState",
+    "dsToday",
+    "dueLabel",
+    "empSel",
+    "facts",
+    "feed",
+    "feedH",
+    "filter",
+    "gA",
+    "gD",
+    "gO",
+    "go",
+    "kAlerts",
+    "kDone",
+    "kDoneL",
+    "kDoneS",
+    "kDue",
+    "kDueL",
+    "kDueS",
+    "kLate",
+    "kOpen",
+    "kOpenS",
+    "mixBar",
+    "mixH",
+    "mixList",
+    "mixTotal",
+    "pv",
+    "q",
+    "qH",
+    "seg",
+    "team",
+    "teamH",
+    "tip",
+    "toast",
+    "trend",
+    "trendH",
+    "trendSum"
+   ],
+   "status": 200,
+   "title": "بيم دمشق | الرئيسية",
+   "type": "text/html"
   },
   "samer /access-control": {
    "shape": {
@@ -7432,9 +7298,37 @@
   },
   "samer /api/v2/dashboard": {
    "shape": {
-    "detail": "str"
+    "alerts": [],
+    "feed": [],
+    "groups": {
+     "attention": "list",
+     "done": "list",
+     "due": "list"
+    },
+    "mix": {
+     "جديدة": "int"
+    },
+    "scope": "str",
+    "stats": {
+     "alerts": "int",
+     "delegated_today": "int",
+     "done_today": "int",
+     "done_week": "int",
+     "due_today": "int",
+     "late": "int",
+     "on_time": "NoneType",
+     "open": "int",
+     "unassigned": "int",
+     "unseen": "int"
+    },
+    "team": [
+     "dict"
+    ],
+    "trend": [
+     "dict"
+    ]
    },
-   "status": 403,
+   "status": 200,
    "type": "application/json"
   },
   "samer /api/v2/parse-task": {
@@ -7718,7 +7612,8 @@
   },
   "samer /login": {
    "assets": [
-    "/static/v2.css",
+    "/static/bim-ds.css",
+    "/static/icon-192.png",
     "/static/bim-logo-trim.png"
    ],
    "ids": [
@@ -8118,149 +8013,39 @@
    "type": "application/json"
   },
   "samer /v2": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "add",
-    "alerts",
-    "hello",
-    "need",
-    "newTask",
-    "pv",
-    "sAlerts",
-    "sDone",
-    "sLate",
-    "sOpen",
-    "sToday",
-    "team",
-    "today",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الرئيسية | بيم دمشق",
-   "type": "text/html"
+   "location": "/",
+   "status": 307,
+   "type": ""
   },
   "samer /v2/alerts": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "fGroup",
-    "fQ",
-    "facts",
-    "rows",
-    "states",
-    "topA",
-    "topG",
-    "vSearch",
-    "who"
-   ],
-   "status": 200,
-   "title": "التنبيهات | بيم دمشق",
-   "type": "text/html"
+   "location": "/alerts",
+   "status": 307,
+   "type": ""
   },
   "samer /v2/recurring": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "rows",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "المتكررة | بيم دمشق",
-   "type": "text/html"
+   "location": "/recurring",
+   "status": 307,
+   "type": ""
   },
   "samer /v2/reports": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "csv",
-    "period",
-    "rows",
-    "tot",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "التقارير | بيم دمشق",
-   "type": "text/html"
+   "location": "/team-performance",
+   "status": 307,
+   "type": ""
   },
   "samer /v2/settings": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الإعدادات | بيم دمشق",
-   "type": "text/html"
+   "location": "/settings",
+   "status": 307,
+   "type": ""
   },
   "samer /v2/tasks": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "add",
-    "cmt",
-    "cmtText",
-    "detail",
-    "filters",
-    "list",
-    "moveTo",
-    "newTask",
-    "pv",
-    "q",
-    "reason",
-    "vSearch",
-    "who"
-   ],
-   "status": 200,
-   "title": "المهام | بيم دمشق",
-   "type": "text/html"
+   "location": "/tasks",
+   "status": 307,
+   "type": ""
   },
   "samer /v2/team": {
-   "assets": [
-    "/static/v2.css",
-    "/static/icon-192.png",
-    "/static/icon-192.png",
-    "/static/bim-logo-trim.png",
-    "/static/v2.js"
-   ],
-   "ids": [
-    "q",
-    "rows",
-    "vSearch"
-   ],
-   "status": 200,
-   "title": "الفريق | بيم دمشق",
-   "type": "text/html"
+   "location": "/my-team",
+   "status": 307,
+   "type": ""
   },
   "samer /workload": {
    "shape": {
@@ -8396,13 +8181,13 @@
   "GET /telegram-groups telegram_groups_page",
   "GET /template-library library_page",
   "GET /users users_page",
-  "GET /v2 v2_home",
-  "GET /v2/alerts v2_alerts",
-  "GET /v2/recurring v2_recurring",
-  "GET /v2/reports v2_reports",
-  "GET /v2/settings v2_settings",
-  "GET /v2/tasks v2_tasks",
-  "GET /v2/team v2_team",
+  "GET /v2 <lambda>",
+  "GET /v2/alerts <lambda>",
+  "GET /v2/recurring <lambda>",
+  "GET /v2/reports <lambda>",
+  "GET /v2/settings <lambda>",
+  "GET /v2/tasks <lambda>",
+  "GET /v2/team <lambda>",
   "GET /workload workload_page",
   "HEAD /docs swagger_ui_html",
   "HEAD /docs/oauth2-redirect swagger_ui_redirect",

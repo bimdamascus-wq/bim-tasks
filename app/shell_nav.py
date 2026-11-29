@@ -8,7 +8,7 @@ from . import access
 
 # (group, [(path, label, icon)])
 GROUPS = [
-    ('الرئيسية', [('/follow', 'المتابعة', 'check'), ('/', 'لوحة المدير', 'home'), ('/my-work', 'مهامي', 'check'), ('/my-team', 'متابعة الفريق', 'team')]),
+    ('الرئيسية', [('/', 'الرئيسية', 'home'), ('/follow', 'المتابعة', 'check'), ('/my-work', 'مهامي', 'check'), ('/my-team', 'متابعة الفريق', 'team')]),
     ('المهام', [('/tasks', 'المهام', 'list'), ('/alerts', 'التنبيهات', 'bell'), ('/recurring', 'المهام المتكررة', 'repeat'), ('/archive', 'الأرشيف', 'archive')]),
     ('الفريق', [('/employees', 'الموظفون', 'team'), ('/users', 'المستخدمون', 'user'), ('/access-control', 'الصلاحيات والقنوات', 'key'),
                 ('/job-profiles', 'المسميات الوظيفية', 'badge'), ('/handover', 'تسليم الأعمال', 'swap'),
@@ -74,43 +74,10 @@ ICONS = {
     'gear': 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
 }
 
-# Colour of each page's 3D icon (bim-ds.css .c-<name>): related pages share a colour family.
-COLORS = {
-    '/': 'indigo', '/my-work': 'green', '/my-team': 'teal',
-    '/tasks': 'blue', '/alerts': 'red', '/follow': 'teal', '/tasks-table': 'blue', '/manage': 'orange', '/recurring': 'purple', '/archive': 'slate',
-    '/employees': 'teal', '/users': 'indigo', '/access-control': 'amber', '/job-profiles': 'pink', '/workload': 'orange',
-    '/handover': 'purple', '/shift-center': 'amber',
-    '/team-performance': 'green', '/operations-reports': 'blue', '/activity-log': 'slate', '/audit': 'slate',
-    '/record-management': 'red',
-    '/template-library': 'pink', '/automation-center': 'amber', '/notification-center': 'red', '/telegram-center': 'sky',
-    '/telegram-groups': 'sky', '/iphone-setup': 'slate',
-    '/integrations': 'purple',
-    '/security': 'red', '/permissions': 'amber', '/company': 'indigo', '/system-health': 'green',
-    '/sync': 'blue', '/backup': 'purple', '/account': 'indigo',
-}
-
-# 3D picture of each page (app/static/icons3d/<name>.png, Microsoft Fluent Emoji 3D, MIT licence) — same family as
-# the icons of the owner's financial report.
-ICON3D = {
-    '/': 'home', '/my-work': 'check', '/my-team': 'team',
-    '/tasks': 'clipboard', '/alerts': 'alarm', '/follow': 'check', '/tasks-table': 'table', '/manage': 'memo', '/recurring': 'repeat', '/archive': 'archive',
-    '/employees': 'briefcase', '/users': 'user', '/access-control': 'key', '/job-profiles': 'bookmark', '/workload': 'hourglass',
-    '/handover': 'handover', '/shift-center': 'alarm',
-    '/team-performance': 'chartup', '/operations-reports': 'barchart', '/activity-log': 'scroll', '/audit': 'ledger',
-    '/record-management': 'trash',
-    '/template-library': 'folder', '/automation-center': 'bolt', '/notification-center': 'bell', '/telegram-center': 'envelope',
-    '/telegram-groups': 'speech', '/iphone-setup': 'phone',
-    '/integrations': 'link',
-    '/security': 'shield', '/permissions': 'lock', '/company': 'building', '/system-health': 'heart',
-    '/sync': 'sync', '/backup': 'floppy', '/account': 'gear',
-}
-
 TITLES = {p: l for _, items in GROUPS for p, l, _ in items}
 PAGE_ICON = {p: ic for _, items in GROUPS for p, _, ic in items}
 PAGE_ICON['/account'] = 'account'
 PAGE_ICON['/settings'] = 'gear'
-ICON3D['/settings'] = 'gear'
-COLORS['/settings'] = 'slate'
 TITLES.update({'/settings': 'الإعدادات وباقي الصفحات', '/account': 'حسابي', '/telegram-center': 'Telegram', '/telegram-groups': 'Telegram', 
                '/activity-log': 'السجلات', '/audit': 'السجلات',
                '/team-performance': 'التقارير', '/operations-reports': 'التقارير'})
@@ -119,9 +86,11 @@ PAGE_ICON.update({'/audit': 'history', '/operations-reports': 'chart'})
 
 
 # Short menu (owner 2026-11-10: "too many pages, people get lost"): only the pages used every day stay in the side
-# menu; every other page the account may open is one click away on /settings («الإعدادات»), grouped as before.
-# Nothing is removed and every address still works.
-PRIMARY = ('/follow', '/', '/my-work', '/my-team', '/tasks', '/alerts', '/recurring', '/employees', '/team-performance')
+# menu, in three labelled sections (2026-11-29); every other page the account may open is one click away on /settings
+# («الإعدادات»), grouped as before. Nothing is removed and every address still works.
+SECTIONS = (('', ('/', '/follow', '/my-work')), ('المهام', ('/tasks', '/alerts', '/recurring')),
+            ('الفريق', ('/employees', '/my-team', '/team-performance')))
+PRIMARY = tuple(p for _, paths in SECTIONS for p in paths)
 SETTINGS = '/settings'
 
 
@@ -132,7 +101,7 @@ def _items(user, permissions, path):
     out = []
     for group, items in GROUPS:
         for p, label, icon in items:
-            if p == '/' and role not in access.MANAGERS:
+            if p == '/' and role not in access.MANAGERS and role != 'supervisor':
                 continue
             if p == '/my-team' and role == 'employee':
                 continue
@@ -151,8 +120,7 @@ def _items(user, permissions, path):
                     continue
                 href = p
                 active = path == p or (p != '/' and path.startswith(p + '/'))
-            item = {'path': href, 'label': label, 'icon': ICONS[icon], 'active': active, 'color': COLORS.get(p, 'blue'),
-                    'img': ICON3D.get(p, 'clipboard')}
+            item = {'path': href, 'label': label, 'icon': ICONS[icon], 'active': active}
             out.append((group, p, item))
     return out
 
@@ -163,14 +131,14 @@ def nav(user, permissions, path='/'):
     if not user:
         return []
     all_items = _items(user, permissions, path)
-    main = sorted([(PRIMARY.index(p), it) for _, p, it in all_items if p in PRIMARY], key=lambda x: x[0])
-    links = [it for _, it in main]
+    have = {p: it for _, p, it in all_items}
+    out = [(label, [have[p] for p in paths if p in have]) for label, paths in SECTIONS]
+    out = [(label, links) for label, links in out if links]
     rest = [it for _, p, it in all_items if p not in PRIMARY]
     if rest:
         on_rest = path == SETTINGS or any(it['active'] for it in rest)
-        links.append({'path': SETTINGS, 'label': 'الإعدادات', 'icon': ICONS['gear'], 'active': on_rest, 'color': 'slate',
-                      'img': 'gear'})
-    return [('الصفحات', links)] if links else []
+        out.append(('', [{'path': SETTINGS, 'label': 'الإعدادات', 'icon': ICONS['gear'], 'active': on_rest}]))
+    return out
 
 
 def hub(user, permissions):
@@ -217,6 +185,6 @@ def icon(name):
 
 
 def page(path):
-    """3D icon of the page shown in the top bar: {'icon', 'color'}."""
+    """Line icon of the page shown in the top bar: {'icon'}."""
     key = path if path in PAGE_ICON else ('/tasks' if path.startswith('/task/') else ('/employees' if path.startswith('/employee/') else ''))
-    return {'icon': ICONS.get(PAGE_ICON.get(key, 'list'), ''), 'color': COLORS.get(key, 'blue'), 'img': ICON3D.get(key, 'clipboard')}
+    return {'icon': ICONS.get(PAGE_ICON.get(key, 'list'), '')}

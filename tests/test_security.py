@@ -162,7 +162,7 @@ def test_no_lockout_and_no_telegram_code(env):
     codes = [ext.post('/login', data={'username': 'boss', 'password': 'wrong'}, follow_redirects=False).status_code for _ in range(30)]
     assert set(codes) == {401}
     r = ext.post('/login', data={'username': 'boss', 'password': ADMIN_PW}, follow_redirects=False)
-    assert r.status_code == 303 and r.headers['location'] == '/v2'
+    assert r.status_code == 303 and r.headers['location'] == '/'
     assert ext.get('/api/me').json()['username'] == 'boss' and len(env['sent']) == sent
 
 

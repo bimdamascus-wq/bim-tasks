@@ -1,15 +1,30 @@
-"""Interface v2 (owner 2026-11-23): new pages answer for managers, stay closed to employees, login lands on /v2."""
+"""One home page (2026-11-29): the old / and the /v2 home merged. /v2 addresses redirect, login lands on /,
+a supervisor sees the home limited to their team, an employee goes to /my-work."""
 from conftest import client
 
 
-def test_v2_pages(env):
-    boss, samer, member = client(env, 'boss'), client(env, 'samer'), client(env, 'member')
-    for p in ('/v2', '/v2/tasks', '/v2/alerts', '/v2/team', '/v2/recurring', '/v2/reports', '/v2/settings'):
-        r = boss.get(p)
-        assert r.status_code == 200 and 'v2.css' in r.text and 'bim-ds.css' not in r.text, p
-    assert samer.get('/v2/tasks').status_code == 200
-    assert member.get('/v2/tasks', follow_redirects=False).status_code in (303, 403)
+def test_v2_addresses_redirect(env):
+    boss = client(env, 'boss')
+    for old, new in (('/v2', '/'), ('/v2/tasks', '/tasks'), ('/v2/alerts', '/alerts'), ('/v2/team', '/my-team'),
+                     ('/v2/recurring', '/recurring'), ('/v2/reports', '/team-performance'), ('/v2/settings', '/settings')):
+        r = boss.get(old, follow_redirects=False)
+        assert r.status_code == 307 and r.headers['location'] == new, old
+
+
+def test_login_lands_on_one_home(env):
     r = client(env).post('/login', data={'username': 'samer', 'password': 'Team-Pass-2026x'}, follow_redirects=False)
-    assert r.headers['location'] == '/v2'
+    assert r.headers['location'] == '/'
     r = client(env).post('/login', data={'username': 'member', 'password': 'Team-Pass-2026x'}, follow_redirects=False)
     assert r.headers['location'] == '/my-work'
+
+
+def test_home_by_role(env):
+    boss, samer, member = client(env, 'boss'), client(env, 'samer'), client(env, 'member')
+    assert boss.get('/').status_code == 200 and samer.get('/').status_code == 200
+    assert member.get('/', follow_redirects=False).headers['location'] == '/my-work'
+    all_ = boss.get('/api/v2/dashboard?scope=all').json()
+    mine = samer.get('/api/v2/dashboard?scope=all').json()
+    assert 'alerts' in all_ and 'alerts' in all_['stats']
+    assert mine['stats']['open'] <= all_['stats']['open']
+    assert {m['id'] for m in mine['team']} <= {m['id'] for m in all_['team']}
+    assert member.get('/api/v2/dashboard').status_code == 403

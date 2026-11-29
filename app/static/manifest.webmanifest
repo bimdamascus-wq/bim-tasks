@@ -2,7 +2,7 @@
   "name": "بيم دمشق - المهام",
   "short_name": "مهام بيم",
   "id": "/v2",
-  "start_url": "/v2",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
