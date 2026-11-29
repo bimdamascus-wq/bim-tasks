@@ -508,3 +508,8 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
 - Installer refused `fluent_9req`: the owner HAD installed `fluent_step1` (system on c3c4020; test copy or live not
   said). Rebuilt as `fluent_9req_b` (commit b642669 = f9b09a8 + docs, BASE 2be6883, also 08f294d/8e6a0d4/c3c4020).
   Next report: if 8797 shows c3c4020 or b642669, fluent_step1 is live -> fast-forward `main` accordingly.
+- Owner clarified: «آلية الحل» and «المسؤول» belong in the BOT. Done in 19bd207: alert card buttons «🛠 آلية الحل»
+  (pending text -> telegram_alerts.resolution) and «👤 المسؤول» (own name list alert_people with «🔎 بحث» and
+  «➕ إضافة اسم»; default = message author; stored in telegram_alerts.assignee). /alerts shows both read-only (the
+  employee picker from f9b09a8 removed). Package `fluent_9req_c` (commit 19bd207, BASE 2be6883, also 08f294d/8e6a0d4/
+  c3c4020/b642669) supersedes _b — NOT confirmed. Old alert cards keep their old buttons; new alerts get the new ones.
