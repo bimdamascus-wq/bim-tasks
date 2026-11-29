@@ -4,7 +4,7 @@
 > اتبع الملف المرفق.
 
 بأول رسالة قول:
-- جرّبت **`BIM_Update_fluent_step1.zip`** عالنسخة التجريبية؟ نصّبته عالحقيقي؟ إذا إي، ابعت «تقرير حالة BIM».
+- جرّبت **`BIM_Update_fluent_9req.zip`** عالنسخة التجريبية؟ نصّبته عالحقيقي؟ إذا إي، ابعت «تقرير حالة BIM».
 - شو رأيك بالرئيسية الجديدة؟ في رقم أو زر ناقص؟
 - بتستعمل «المتابعة» ولا «متابعة الفريق» ولا قائمة الشغل بالرئيسية؟ (لنوحّدهن بواحدة)
 - رجعوا الناس كبسوا Start عالبوت الجديد؟ (رسائل «chat not found» من 26/11)
@@ -20,11 +20,12 @@ Branch: `claude/blissful-hypatia-k8x8yn` (= session-12 branch `claude/cool-bell-
 
 ### State at handoff (2026-11-29)
 - Server (last report 11-26) = 2be6883 (`no_lock`). `main` = 2be6883.
-- Given: **`fluent_step1`** (commit c3c4020, BASE 2be6883, also_base 08f294d 8e6a0d4; cumulative: e7b3181 subtitles, 8e6a0d4
+- Given: **`fluent_9req`** (commit f9b09a8; replaces `fluent_step1` c3c4020, never installed; BASE 2be6883, also_base 08f294d 8e6a0d4; cumulative: e7b3181 subtitles, 8e6a0d4
   launchers, this session). NOT confirmed. When a report shows its commit on 8797: fast-forward `main` to the branch.
 - Owner was told to refresh the test copy first (TEST_COPY_CREATE.cmd, data from 10-31), then INSTALL_TO_TEST.cmd.
 
 ### Done this session
+- Owner's sheet of 9 requests (f9b09a8, see CLAUDE.md «Session 13» last item). Ask about request 7 (which screen).
 - Decision (for the owner): keep «جدول بخطوط» and build it on Microsoft Fluent 2 rules.
 - `app/static/bim-ds.css` rewritten as ONE design system (tokens + components + page blocks), the 8 override
   layers deleted. Base element rules in `:where()`; never add `!important`/`html body.ds`/`:not(#_)` layers again —

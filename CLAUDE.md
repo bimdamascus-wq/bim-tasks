@@ -499,3 +499,9 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
 - Tables with `data-plain` get no column filter and no width grip.
 - Package `fluent_step1` (commit c3c4020, BASE 2be6883, also 08f294d/8e6a0d4, cumulative) given with before/after pictures — NOT
   confirmed. Test copy must be refreshed first (data 10-31).
+- 2026-11-29 (cont.): owner sent a sheet of 9 requests; all done in f9b09a8 (see commit message): password min 6,
+  searchable selects (8+ options, bim-shell.js), quick-edit rows keep their place, hover full text, recurring «كل عدة
+  أيام» + send days (table bim_recurring_every), alerts «آلية الحل» + «المسؤول». Package `fluent_9req` (commit
+  f9b09a8, BASE 2be6883, also 08f294d/8e6a0d4) REPLACES `fluent_step1` (never installed) — NOT confirmed.
+  Request 7 («يرجع بعد تم»): fixed tasks already do (test); if he meant a normal task with a «يتكرر» reminder, that
+  stops at «تم» by design — ask which screen he used.
