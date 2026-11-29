@@ -487,3 +487,15 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   (off-site backup to admin ابومحمدكريم, task cards to آية نسب / نور قاوقجي / سدرة محايري) + «message to edit not found»:
   matches a BOT CHANGE (users never pressed Start on the new bot; old bot's messages cannot be edited). Off-site backup
   last OK 2026-11-25 02:00. Asked the owner to confirm and to have each person press Start on the new bot.
+
+## Session 13 (2026-11-29) — details in docs/handoff/SESSION_13.md and docs/audit/AUDIT_2026-11-29.md
+- Owner asked for a Microsoft Fluent 2 modernization; told to decide himself -> kept «جدول بخطوط» on Fluent 2 rules.
+- DESIGN RULE: `app/static/bim-ds.css` is ONE design system (tokens in :root, components, page blocks, home, small
+  screens). The old override layers are gone. Change tokens/components; never append an override layer again.
+  Base element rules use `:where()` so a component class wins without !important.
+- ONE home at `/` (command_center.html, /api/v2/dashboard with viewer scope + open alerts) for admin, deputy and
+  supervisor; employees -> /my-work. `/v2` interface retired (routes_v2.py = redirects only). Login lands on `/`.
+  PAGE_PERMS '/' = tasks.edit. Menu = shell_nav.SECTIONS (home / tasks / team) + الإعدادات.
+- Tables with `data-plain` get no column filter and no width grip.
+- Package `fluent_step1` (BASE 2be6883, also 08f294d/8e6a0d4, cumulative) given with before/after pictures — NOT
+  confirmed. Test copy must be refreshed first (data 10-31).
