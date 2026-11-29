@@ -222,6 +222,11 @@ def _migrate(c):
     c.execute("""CREATE TABLE IF NOT EXISTS bim_recurring_rules (
       recurring_id INTEGER PRIMARY KEY REFERENCES recurring_tasks(id) ON DELETE CASCADE,
       workdays_only INTEGER NOT NULL DEFAULT 1)""")
+    # «كل كم يوم» and «أيام الإرسال» of a recurring rule (owner 2026-11-29). Own table so older code (rollback) that
+    # inserts positionally into bim_recurring_rules keeps working. days: 0=Sunday .. 6=Saturday.
+    c.execute("""CREATE TABLE IF NOT EXISTS bim_recurring_every (
+      recurring_id INTEGER PRIMARY KEY REFERENCES recurring_tasks(id) ON DELETE CASCADE,
+      every_n INTEGER NOT NULL DEFAULT 1, days TEXT NOT NULL DEFAULT '0,1,2,3,4,5,6', start_date TEXT)""")
     c.execute("""CREATE TABLE IF NOT EXISTS bim_completion_entries (
       id INTEGER PRIMARY KEY AUTOINCREMENT,task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
       employee_id INTEGER REFERENCES employees(id) ON DELETE SET NULL,

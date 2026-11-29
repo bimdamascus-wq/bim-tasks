@@ -703,3 +703,11 @@ body.ds .bd-ev:hover{color:var(--brand)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.ds-side,.ds-top{display:none!important}body.ds{background:#fff}}
+/* searchable long lists (bim-shell.js) */
+.ds-pick{position:fixed;z-index:2147483001;background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--sh-28);padding:var(--s2);max-width:min(360px,calc(100vw - 16px));font-family:var(--font)}
+body.ds .ds-pick input{min-height:34px;margin-bottom:6px}
+.ds-pick-list{max-height:260px;overflow:auto;display:flex;flex-direction:column}
+body.ds .ds-pick-list button{justify-content:flex-start;background:transparent;border:0;color:var(--ink);min-height:32px;font-weight:500;border-radius:var(--r-sm);white-space:normal;text-align:start}
+body.ds .ds-pick-list button:hover{background:var(--hover);color:var(--ink)}
+body.ds .ds-pick-list button.on{background:var(--brand-bg);color:var(--brand-ink);font-weight:700}
+.ds-pick-list p{margin:6px;color:var(--ink-3)}

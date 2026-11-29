@@ -145,3 +145,46 @@ window.bimDeleteEmployee=async(id,name,canMove)=>{
     await bimRequest('/api/employees/'+id,{method:'DELETE'});bimToast('انحذف الموظف '+name);return true;
   }catch(e){bimToast(e.message,'err');return false}
 };
+
+/* Searchable long lists (owner 2026-11-29): a click on any <select> with 10+ choices (employees ...) opens a box with
+   a search field above the choices. The <select> itself stays, so every page's code and the keyboard keep working;
+   picking sets its value and fires 'change' like a normal choice. Phones keep their own picker. */
+(()=>{'use strict';
+if(!matchMedia('(pointer:fine)').matches)return;
+let pop=null,cur=null;
+const close=()=>{if(pop){pop.remove();pop=null;if(cur)cur.focus();cur=null}};
+function open(sel){
+  close();cur=sel;pop=document.createElement('div');pop.className='ds-pick';pop.setAttribute('role','dialog');
+  pop.innerHTML='<input type="search" placeholder="ابحث…" aria-label="بحث في القائمة"><div class="ds-pick-list" role="listbox"></div>';
+  document.body.append(pop);
+  const r=sel.getBoundingClientRect(),inp=pop.firstChild,list=pop.lastChild;
+  pop.style.minWidth=Math.max(r.width,220)+'px';pop.style.top=Math.min(r.bottom+4,innerHeight-320)+'px';
+  pop.style.right=Math.max(8,innerWidth-r.right)+'px';
+  const draw=()=>{const q=inp.value.trim();list.innerHTML='';
+    [...sel.options].forEach(o=>{if(o.hidden||o.disabled||(q&&!o.text.includes(q)))return;
+      const b=document.createElement('button');b.type='button';b.role='option';b.textContent=o.text;if(o.selected)b.className='on';
+      b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));close()};
+      list.append(b)});
+    if(!list.children.length)list.innerHTML='<p>ما في نتيجة</p>'};
+  inp.oninput=draw;draw();inp.focus();
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=list.querySelector('button');if(b)b.click()}};
+}
+document.addEventListener('mousedown',e=>{
+  if(pop&&pop.contains(e.target))return;
+  const sel=e.target.closest&&e.target.closest('select');
+  if(sel&&!sel.multiple&&!sel.disabled&&sel.options.length>=8&&e.button===0){e.preventDefault();open(sel);return}
+  close();
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop)close()});
+addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))close()},true);
+})();
+
+/* Full text on hover (owner 2026-11-29, «متل Excel»): any cell, link or field whose text is cut shows all of it in a
+   tooltip when the mouse rests on it. */
+document.addEventListener('mouseover',e=>{
+  const el=e.target.closest&&e.target.closest('td,th,a,span,b,input:not([type=checkbox]):not([type=radio]),.employee-task-title');
+  if(!el||(el.title&&!el.dataset.dsTip))return;
+  const text=el.tagName==='INPUT'?el.value:el.textContent.trim();
+  const cut=el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1;
+  if(cut&&text){el.title=text;el.dataset.dsTip='1'}else if(el.dataset.dsTip){el.removeAttribute('title');delete el.dataset.dsTip}
+},{passive:true});

@@ -43,7 +43,13 @@ def validate_recurring(r):
     if not 0<=wd<=6 or not 1<=md<=31:raise HTTPException(400,'اليوم خارج المجال')
     priority=r.get('priority','عادي')
     if priority not in ('عادي','عالية','عاجلة','منخفضة'):raise HTTPException(400,'الأولوية غير صحيحة')
-    return dict(title=title,notes=str(r.get('notes') or '')[:12000],recurrence_type=typ,run_time=tm,week_day=wd,month_day=md,priority=priority,workdays_only=bool(r.get('workdays_only',True)))
+    try:every=int(r.get('every_n') or 1)
+    except (ValueError,TypeError):raise HTTPException(400,'عدد الأيام غير صحيح')
+    if not 1<=every<=365:raise HTTPException(400,'عدد الأيام بين ١ و٣٦٥')
+    days=sorted({int(x) for x in str(r.get('days') if r.get('days') not in (None,'') else '0,1,2,3,4,5,6').split(',') if x.strip().isdigit()})
+    if not days or any(x>6 for x in days):raise HTTPException(400,'اختر يوم إرسال واحد على الأقل')
+    return dict(title=title,notes=str(r.get('notes') or '')[:12000],recurrence_type=typ,run_time=tm,week_day=wd,month_day=md,priority=priority,
+                workdays_only=bool(r.get('workdays_only',True)),every_n=every,days=','.join(map(str,days)))
 
 def save_config(c,scope,owner,raw):
     cfg=validate_config(raw)

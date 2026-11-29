@@ -14,7 +14,7 @@
 <div class="field"><label>الأولوية</label><select id="recPriority"><option>عادي</option><option>عالية</option><option>عاجلة</option><option>منخفضة</option></select></div>
 <div class="field full"><label>عنوان المهمة</label><input id="recTitle" placeholder="مثال: تدقيق الفواتير اليومية" maxlength="500"></div>
 <div class="field full"><label>تفاصيل وتعليمات المهمة</label><textarea id="recNotes" rows="3"></textarea></div>
-<div class="field"><label>التكرار</label><select id="recType" onchange="extraUI()"><option>يومي</option><option>أسبوعي</option><option>شهري</option></select></div>
+<div class="field"><label>التكرار</label><select id="recType" onchange="extraUI()"><option>يومي</option><option>كل عدة أيام</option><option>أسبوعي</option><option>شهري</option></select></div>
 <div class="field"><label>وقت إنشاء المهمة بتوقيت السيرفر</label><input id="recTime" type="time" value="09:00"></div>
 <div class="field full" id="recExtra"></div></div>
 <label><input type="checkbox" id="recWorkdays" checked> أيام دوام الموظف فقط مع مراعاة الإجازات</label><p>عند إلغاء الخيار يشمل التكرار جميع الأيام. إذا مضى موعد اليوم، قد تُنشأ المهمة خلال دورة التشغيل التالية ما دام النظام يعمل.</p>
@@ -39,26 +39,36 @@ async function loadRecurring(){
     el('pageError').textContent='';renderRows();
   }catch(err){el('pageError').textContent=err.message||'تعذر تحميل المهام الثابتة'}
 }
+function recLabel(r){const D=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+  if(r.recurrence_type!=='يومي')return r.recurrence_type;
+  const on=String(r.days||'0,1,2,3,4,5,6').split(','),skip=D.filter((_,i)=>!on.includes(String(i)));
+  return (r.every_n>1?`كل ${r.every_n} أيام`:'يومي')+(skip.length?` (إلا ${skip.join('، ')})`:'');}
 function renderRows(){
   const id=el('employeeFilter').value;
   const rows=recurringRows.filter(r=>!id||String(r.employee_id)===id);
-  el('recurringBody').innerHTML=rows.length?rows.map(r=>`<tr><td>${bimEsc(r.employee_name)}</td><td>${bimEsc(r.title)}</td><td>${bimEsc(r.recurrence_type)}</td><td>${bimEsc(r.run_time)}</td><td>${r.is_active?'مفعلة':'موقوفة'}</td><td>${bimEsc(r.last_run_key||'لم يحن الموعد بعد')}</td><td>${canEdit?`<button class="btn-sm" onclick="openRecurring(${r.id})">تعديل</button> <button class="btn-sm" onclick="toggleRecurring(${r.id},${r.is_active?0:1})">${r.is_active?'إيقاف':'تفعيل'}</button> <button class="btn-sm btn-danger" onclick="deleteRecurring(${r.id})">حذف</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="7">لا توجد مهام ثابتة لهذا الاختيار. اضغط «＋ مهمة ثابتة» لإضافة أول مهمة.</td></tr>';
+  el('recurringBody').innerHTML=rows.length?rows.map(r=>`<tr><td>${bimEsc(r.employee_name)}</td><td>${bimEsc(r.title)}</td><td>${bimEsc(recLabel(r))}</td><td>${bimEsc(r.run_time)}</td><td>${r.is_active?'مفعلة':'موقوفة'}</td><td>${bimEsc(r.last_run_key||'لم يحن الموعد بعد')}</td><td>${canEdit?`<button class="btn-sm" onclick="openRecurring(${r.id})">تعديل</button> <button class="btn-sm" onclick="toggleRecurring(${r.id},${r.is_active?0:1})">${r.is_active?'إيقاف':'تفعيل'}</button> <button class="btn-sm btn-danger" onclick="deleteRecurring(${r.id})">حذف</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="7">لا توجد مهام ثابتة لهذا الاختيار. اضغط «＋ مهمة ثابتة» لإضافة أول مهمة.</td></tr>';
 }
 function openRecurring(id=null){
   editingRecurring=id;
   if(!canEdit)return;
   el('recEmployee').value=el('employeeFilter').value;
   el('recTitle').value='';el('recNotes').value='';el('saveError').textContent='';
-  const r=recurringRows.find(x=>x.id===id);if(r){el('recEmployee').value=r.employee_id;el('recTitle').value=r.title;el('recNotes').value=r.notes||'';el('recType').value=r.recurrence_type;el('recTime').value=r.run_time;el('recPriority').value=r.priority;el('recWorkdays').checked=!!r.workdays_only}else{el('recWorkdays').checked=true}
-  extraUI();if(r){if(el('recWeek'))el('recWeek').value=r.week_day;if(el('recMonth'))el('recMonth').value=r.month_day}el('recurringModal').classList.add('show');
+  const r=recurringRows.find(x=>x.id===id);if(r){el('recEmployee').value=r.employee_id;el('recTitle').value=r.title;el('recNotes').value=r.notes||'';el('recType').value=r.recurrence_type==='يومي'&&r.every_n>1?'كل عدة أيام':r.recurrence_type;el('recTime').value=r.run_time;el('recPriority').value=r.priority;el('recWorkdays').checked=!!r.workdays_only}else{el('recWorkdays').checked=true}
+  extraUI();if(r){if(el('recWeek'))el('recWeek').value=r.week_day;if(el('recMonth'))el('recMonth').value=r.month_day;if(el('recEvery'))el('recEvery').value=r.every_n||2;const on=String(r.days||'0,1,2,3,4,5,6').split(',');document.querySelectorAll('[name=recDay]').forEach(x=>x.checked=on.includes(x.value))}el('recurringModal').classList.add('show');
 }
 function closeRecurring(){el('recurringModal').classList.remove('show')}
 function extraUI(){
   const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const t=el('recType').value;
+  if(t==='يومي'||t==='كل عدة أيام'){el('recExtra').innerHTML=(t==='كل عدة أيام'?'<label for="recEvery">كل كم يوم؟</label><input id="recEvery" type="number" min="2" max="365" value="2" style="max-width:140px"> ':'')
+    +'<fieldset><legend>أيام الإرسال (شيل الصح عن اليوم يلي ما بدك تنبعت فيه)</legend>'+days.map((d,i)=>`<label style="display:inline-flex;gap:4px;margin-inline-end:12px"><input type="checkbox" name="recDay" value="${i}" checked>${d}</label>`).join('')+'</fieldset>';return}
   el('recExtra').innerHTML=el('recType').value==='أسبوعي'?'<label>يوم الأسبوع</label><select id="recWeek">'+days.map((d,i)=>`<option value="${i}">${d}</option>`).join('')+'</select>':el('recType').value==='شهري'?'<label>يوم الشهر</label><input id="recMonth" type="number" min="1" max="31" value="1">':'';
 }
 async function saveRecurring(){
-  const payload={workdays_only:el('recWorkdays').checked,employee_id:+el('recEmployee').value,title:el('recTitle').value.trim(),notes:el('recNotes').value.trim(),priority:el('recPriority').value,recurrence_type:el('recType').value,run_time:el('recTime').value,week_day:el('recWeek')?+el('recWeek').value:null,month_day:el('recMonth')?+el('recMonth').value:null};
+  const picked=[...document.querySelectorAll('[name=recDay]:checked')].map(x=>x.value).join(','),every=el('recType').value==='كل عدة أيام'?+el('recEvery').value:1;
+  const payload={every_n:every,days:picked||'0,1,2,3,4,5,6',workdays_only:el('recWorkdays').checked,employee_id:+el('recEmployee').value,title:el('recTitle').value.trim(),notes:el('recNotes').value.trim(),priority:el('recPriority').value,recurrence_type:el('recType').value==='كل عدة أيام'?'يومي':el('recType').value,run_time:el('recTime').value,week_day:el('recWeek')?+el('recWeek').value:null,month_day:el('recMonth')?+el('recMonth').value:null};
+  if(document.querySelector('[name=recDay]')&&!picked){el('saveError').textContent='اختر يوم إرسال واحد على الأقل.';return}
+  if(!(every>=1&&every<=365)){el('saveError').textContent='عدد الأيام بين ٢ و٣٦٥.';return}
   if(!payload.employee_id||!payload.title||!payload.run_time){el('saveError').textContent='اختر الموظف وأدخل عنوان المهمة ووقتها.';return}
   if(payload.recurrence_type==='شهري'&&(!Number.isInteger(payload.month_day)||payload.month_day<1||payload.month_day>31)){el('saveError').textContent='يوم الشهر يجب أن يكون بين 1 و31.';return}
   el('saveRecurringButton').disabled=true;

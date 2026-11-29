@@ -20,7 +20,7 @@ def migrate(c):
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       UNIQUE(chat_id, message_id))''')
     have = {r[1] for r in c.execute('PRAGMA table_info(telegram_alerts)')}
-    for col in ('message_text', 'link', 'reason'):  # added with the alerts page (2026-11-23)
+    for col in ('message_text', 'link', 'reason', 'resolution'):  # alerts page (2026-11-23); «آلية الحل» 2026-11-29
         if col not in have:
             c.execute(f'ALTER TABLE telegram_alerts ADD COLUMN {col} TEXT')
 
@@ -154,8 +154,11 @@ def set_status(c, task_id, action, employee_id=None, source='dashboard'):
     return new
 
 
-def save_reason(c, task_id, reason):
+def save_reason(c, task_id, reason, resolution=None):
+    migrate(c)
     c.execute('UPDATE telegram_alerts SET reason=? WHERE task_id=?', (str(reason or '').strip()[:2000], task_id))
+    if resolution is not None:  # «آلية الحل»: the steps that solved it, to look back at later (owner 2026-11-29)
+        c.execute('UPDATE telegram_alerts SET resolution=? WHERE task_id=?', (str(resolution).strip()[:4000], task_id))
 
 
 def callback(c, cb, e, m):
@@ -184,7 +187,8 @@ def callback(c, cb, e, m):
 def page_data(c, status='', group='', q=''):
     """Everything the /alerts page shows: counts, the list, groups, authors, resolution time, reopenings."""
     migrate(c)
-    rows = [dict(r) for r in c.execute("""SELECT a.id n, a.task_id, a.group_title, a.author_name, a.message_text, a.link, a.reason,
+    rows = [dict(r) for r in c.execute("""SELECT a.id n, a.task_id, a.group_title, a.author_name, a.message_text, a.link, a.reason, a.resolution,
+          t.employee_id, (SELECT name FROM employees x WHERE x.id=t.employee_id) assignee,
           a.created_at, t.status, t.completed_at, t.archived_at, e.name reporter,
           (julianday(t.completed_at)-julianday(a.created_at))*24 hours,
           (SELECT COUNT(*) FROM task_events v WHERE v.task_id=t.id AND v.event_type='status' AND v.old_status='تم'
@@ -205,7 +209,7 @@ def page_data(c, status='', group='', q=''):
         return sorted(counts.items(), key=lambda x: -x[1])[:8]
     ql = str(q or '').strip()
     shown = [r for r in rows if (not status or r['state'] == status) and (not group or r['group_title'] == group)
-             and (not ql or any(ql in str(r[k] or '') for k in ('message_text', 'author_name', 'group_title', 'reason', 'reporter')))]
+             and (not ql or any(ql in str(r[k] or '') for k in ('message_text', 'author_name', 'group_title', 'reason', 'resolution', 'reporter', 'assignee')))]
     from .followup import settings
     ids = [int(x) for x in settings(c).get('remind_ids') or []]
     who = [r['name'] for r in c.execute(f"SELECT name FROM employees WHERE id IN ({','.join('?' * len(ids))}) ORDER BY name", ids)] if ids else []

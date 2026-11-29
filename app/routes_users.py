@@ -100,7 +100,7 @@ def archive_user(uid:int, req:Request):
     c.close();return {'ok':True,'method':'archived'}
 
 def _check_password(password:str, role_code:str):
-    minimum=12 if role_code in access.MANAGERS else 8
+    minimum=6  # owner 2026-11-29: 6 for every role (was 12 managers / 8 others); numeric-only and 3-letter passwords still refused
     if len(password)<minimum: raise HTTPException(400,f'كلمة المرور يجب ألا تقل عن {minimum} أحرف لهذا الدور')
     if password.isdigit() or len(set(password))<4: raise HTTPException(400,'كلمة المرور سهلة التخمين؛ استخدم أحرفاً وأرقاماً مختلفة')
 

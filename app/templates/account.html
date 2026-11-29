@@ -29,7 +29,7 @@
 <script>
 const $=id=>document.getElementById(id);let ME=null,CH=null,ACTION=null;
 async function call(url,method='GET',data){const r=await fetch(url,{method,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});let x={};try{x=await r.json()}catch(_){}if(!r.ok)throw Error(x.detail||('تعذر التنفيذ '+r.status));return x}
-async function load(){ME=await call('/api/me/security');$('pwHint').textContent=ME.mfa_available?'(12 حرف على الأقل)':'(8 أحرف على الأقل)';if(!ME.mfa_available)return;$('mfaPanel').hidden=false;
+async function load(){ME=await call('/api/me/security');$('pwHint').textContent='(6 أحرف على الأقل)';if(!ME.mfa_available)return;$('mfaPanel').hidden=false;
  $('mfaState').innerHTML=ME.mfa_enabled?'✅ <b>مفعّل</b> — الدخول من برّا الشركة بيحتاج رمز Telegram.':(ME.telegram_linked?'⚠️ <b>غير مفعّل</b> — حسابك بيفتح من برّا الشركة بكلمة المرور وحدها.':'⚠️ <b>غير مفعّل</b>، وحسابك مش مربوط بموظف عنده Telegram. اربطه أولاً من «مركز Telegram».');
  $('mfaActions').innerHTML=ME.mfa_enabled?'<button class="btn-light" onclick="startMfa(\'disable\')">إيقاف</button>':(ME.telegram_linked?'<button onclick="startMfa(\'enable\')">تفعيل — ابعتلي رمز</button>':'')}
 async function startMfa(action){try{let body={action};if(action==='disable'&&ME.gateway==='lan'){const p=prompt('من داخل الشركة: اكتب كلمة المرور لإيقاف التأكيد');if(!p)return;body.password=p}

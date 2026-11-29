@@ -382,9 +382,11 @@ async def api_alert_reason(tid:int, req:Request):
         if not t:raise HTTPException(404,'التنبيه غير موجود')
         if not access.can_manage_task(c,u,t):raise HTTPException(403,'هذا التنبيه خارج نطاق فريقك')
         reason=str(d.get('reason') or '').strip()[:2000]
+        resolution=str(d['resolution']).strip()[:4000] if d.get('resolution') is not None else None
         from .alerts import save_reason
-        save_reason(c,tid,reason)
-        c.execute('INSERT INTO task_comments(task_id,user_id,username_snapshot,body) VALUES(?,?,?,?)',(tid,u['user_id'],u['full_name'] or u['username'],'سبب المشكلة: '+reason))
-        audit(c,req,u,'alert_reason','task',tid,after={'reason':reason})
+        save_reason(c,tid,reason,resolution)
+        note='سبب المشكلة: '+reason+(('\nآلية الحل: '+resolution) if resolution else '')
+        c.execute('INSERT INTO task_comments(task_id,user_id,username_snapshot,body) VALUES(?,?,?,?)',(tid,u['user_id'],u['full_name'] or u['username'],note))
+        audit(c,req,u,'alert_reason','task',tid,after={'reason':reason,'resolution':resolution})
         return {'ok':True}
     finally:c.close()

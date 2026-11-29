@@ -248,6 +248,16 @@ def process_reminders():
                 if r['type']=='مرة واحدة': c.execute('UPDATE task_reminders SET is_active=0 WHERE id=?',(r['id'],))
     finally:c.close()
 
+def _every_due(ev,now):
+    """Daily rule with «كل N يوم» and the chosen weekdays (owner 2026-11-29). No row = every day, as before."""
+    if not ev:return True
+    if str((now.weekday()+1)%7) not in str(ev['days'] or '').split(','):return False
+    n=int(ev['every_n'] or 1)
+    if n<=1:return True
+    try:start=datetime.strptime(str(ev['start_date'])[:10],'%Y-%m-%d').date()
+    except ValueError:return True
+    return (now.date()-start).days%n==0
+
 def process_recurring():
     c=connect(); now=datetime.now(); key_day=now.strftime('%Y-%m-%d')
     try:
@@ -265,7 +275,9 @@ def process_recurring():
             except:h,m=9,0
             if (now.hour,now.minute)<(h,m):continue
             due=False; key=''; weekday=(now.weekday()+1)%7
-            if r['recurrence_type']=='يومي': due=True; key=key_day
+            if r['recurrence_type']=='يومي':
+                ev=c.execute('SELECT every_n,days,start_date FROM bim_recurring_every WHERE recurring_id=?',(r['id'],)).fetchone()
+                due=_every_due(ev,now); key=key_day
             elif r['recurrence_type']=='أسبوعي': due=weekday==int(r['week_day'] or 0); key=f"{now.isocalendar().year}-W{now.isocalendar().week}"
             elif r['recurrence_type']=='شهري':
                 max_day=calendar.monthrange(now.year,now.month)[1]; target=min(max(1,int(r['month_day'] or 1)),max_day); due=now.day==target; key=now.strftime('%Y-%m')

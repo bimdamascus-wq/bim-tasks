@@ -34,7 +34,7 @@
     if(v.type==='بدون'){out.innerHTML='لن يصل الموظف أي تذكير لهذه المهمة.';return}
     if(v.type==='مرة واحدة'){out.innerHTML=v.start_at?`سيصله تذكير واحد <b>${esc(when(v.start_at))}</b>.`:'<span class="brm-warn">اختر اليوم والساعة.</span>';return}
     if(v.type==='يتكرر'){out.innerHTML=`سيصله تذكير <b>${esc(every(v.every_n,v.every_unit))}</b>`+(v.start_at?`، أول مرة <b>${esc(when(v.start_at))}</b>`:'')+
-      (v.every_unit==='ساعة'?'. التذكير بالساعات يعمل فقط في وقت دوام الموظف.':'.')+' ويتوقف تلقائياً عند إنجاز المهمة.';return}
+      (v.every_unit==='ساعة'?'. التذكير بالساعات يعمل فقط في وقت دوام الموظف.':'.')+' ويتوقف تلقائياً عند إنجاز المهمة.<br>بدك المهمة نفسها ترجع تنبعت كل فترة حتى بعد «تم»؟ اعملها من <a href="/recurring" target="_blank">المهام المتكررة</a>.';return}
     const due=box.dataset.due||'';out.innerHTML=`سيصله تذكير <b>قبل الموعد بـ ${esc((BEFORE.find(b=>b[0]===v.before_minutes)||[0,ar(v.before_minutes)+' دقيقة'])[1])}</b>`+(due?` (الموعد ${esc(when(due))})`:'. <span class="brm-warn">يجب أن يكون للمهمة موعد.</span>');
   }
   function read(box){
