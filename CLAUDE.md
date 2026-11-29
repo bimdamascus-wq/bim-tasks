@@ -505,3 +505,6 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   f9b09a8, BASE 2be6883, also 08f294d/8e6a0d4) REPLACES `fluent_step1` (never installed) — NOT confirmed.
   Request 7 («يرجع بعد تم»): fixed tasks already do (test); if he meant a normal task with a «يتكرر» reminder, that
   stops at «تم» by design — ask which screen he used.
+- Installer refused `fluent_9req`: the owner HAD installed `fluent_step1` (system on c3c4020; test copy or live not
+  said). Rebuilt as `fluent_9req_b` (commit b642669 = f9b09a8 + docs, BASE 2be6883, also 08f294d/8e6a0d4/c3c4020).
+  Next report: if 8797 shows c3c4020 or b642669, fluent_step1 is live -> fast-forward `main` accordingly.
