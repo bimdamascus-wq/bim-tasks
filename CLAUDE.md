@@ -4,7 +4,8 @@ Task management system for BIM Damascus. FastAPI + SQLite (WAL), Arabic RTL UI.
 The owner talks in Syrian Arabic; answer in the same dialect.
 
 ## Production server (Windows, not reachable from here)
-- Root: `C:\BIM_Tasks_Server`, Python venv at `.venv\Scripts\python.exe`
+- Root: `C:\BIM_Tasks\Server` (moved by the owner 2026-12-01; was `C:\BIM_Tasks_Server`), test copy `C:\BIM_Tasks\Test`,
+  backups `C:\BIM_Tasks\Backups`. Python venv at `.venv\Scripts\python.exe`
 - Two processes of the same app sharing one SQLite file:
   - LAN gateway `0.0.0.0:8797`, scheduled task **`\BIM Tasks\LAN`** (inside the "BIM Tasks" folder — plain `LAN` does not exist) → `RUN_LAN.cmd`
   - External gateway `127.0.0.1:8798`, scheduled task **`BIM Tasks External 8798`** → `RUN_EXTERNAL.cmd`; reached through a tunnel at https://task.bimdamascus.com
@@ -526,3 +527,8 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   C:\BIM_Tasks\Server\RUN_EXTERNAL.cmd. REPAIR withdrawn (it would restore old paths). Given BIM_Repair.zip v2 (check
   only, shows the changed lines + all BIM tasks). NEXT: mirror his new paths in the repo (backups dir?), make installers
   and tools find the root instead of hard-coding C:\BIM_Tasks_Server, recreate the LAN task if missing.
+- Report 11:24 (2026-12-01): his path edits = C:\BIM_Tasks_Server -> C:\BIM_Tasks\Server, ..._Test -> C:\BIM_Tasks\Test,
+  backups -> C:\BIM_Tasks\Backups. All tasks point to the new folder (External, Backup Hourly/Daily Full, Sheets sync,
+  Uptime Watch) EXCEPT \BIM Tasks\LAN = missing (RUN_LAN.cmd running by hand). acb8c5d: repo follows the new paths
+  (+ STOP_LAN.cmd he missed). BIM_Repair.zip v3 (acb8c5d): CREATE_LAN_TASK.cmd + CHECK_FILES.cmd. Expected recheck:
+  only STOP_LAN.cmd and tools/make_test_copy.py differ (both fixed by the next package). Next package BASE = 19bd207.
