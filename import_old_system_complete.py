@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from openpyxl import load_workbook
 
-ROOT = Path(r"C:\BIM_Tasks_Server")
+ROOT = Path(r"C:\BIM_Tasks\Server")
 sys.path.insert(0, str(ROOT))
 from app.db import connect, init_db
 from app.seed import seed

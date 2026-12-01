@@ -1,5 +1,5 @@
 @echo off
-rem Staging copy only (C:\BIM_Tasks_Test). Refuses to run anywhere without the TEST_COPY.txt marker.
+rem Staging copy only (C:\BIM_Tasks\Test). Refuses to run anywhere without the TEST_COPY.txt marker.
 cd /d "%~dp0"
 if not exist "%~dp0TEST_COPY.txt" (
   echo This is not the BIM Tasks test copy. Use TEST_COPY_CREATE.cmd on the server folder.

@@ -15,7 +15,7 @@ import csv, hashlib, json, os, sqlite3, sys, time, urllib.request, urllib.error
 from pathlib import Path
 from datetime import datetime, timezone
 
-ROOT=Path(os.environ.get('BIM_SERVER_ROOT',r'C:\BIM_Tasks_Server'))
+ROOT=Path(os.environ.get('BIM_SERVER_ROOT',r'C:\BIM_Tasks\Server'))
 DB=ROOT/'data'/'bim_tasks.db'
 LOGROOT=ROOT/'sync_full_logs'
 # Only rows are ever added to these (ids from AUTOINCREMENT, never updated or deleted by the app).

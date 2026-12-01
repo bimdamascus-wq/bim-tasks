@@ -3,11 +3,12 @@
 param([switch]$Repair)
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
+$env:PYTHONIOENCODING = 'utf-8'  # Arabic in the changed lines crashed print() on cp1252 (report 2026-12-01)
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Root = 'C:\BIM_Tasks_Server'
+$Root = 'C:\BIM_Tasks\Server'  # moved by the owner 2026-12-01 (was C:\BIM_Tasks_Server)
 function Is-Bim($d) { (Test-Path "$d\app\main.py") -and (Test-Path "$d\app\shell_nav.py") }  # shell_nav.py: only OUR system has it
 if (-not (Is-Bim $Root)) {
-    Write-Host 'ما لقيت C:\BIM_Tasks_Server. عم دوّر على مجلد النظام...' -ForegroundColor Yellow
+    Write-Host 'ما لقيت C:\BIM_Tasks\Server. عم دوّر على مجلد النظام...' -ForegroundColor Yellow
     $Found = @()
     # 1) where the scheduled task \BIM Tasks\LAN starts from
     try { $a = (Get-ScheduledTask -TaskPath '\BIM Tasks\' -TaskName 'LAN' -ErrorAction Stop).Actions | Select-Object -First 1

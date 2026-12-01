@@ -2,7 +2,7 @@ import os, json, subprocess
 from pathlib import Path
 
 CURL = Path(os.environ.get("WINDIR", r"C:\Windows")) / "System32" / "curl.exe"
-ROOT = Path(r"C:\BIM_Tasks_Server")
+ROOT = Path(r"C:\BIM_Tasks\Server")
 
 def _token():
     return os.environ.get("TELEGRAM_BOT_TOKEN","").strip()

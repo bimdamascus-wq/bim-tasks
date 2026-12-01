@@ -1,4 +1,4 @@
-﻿$InstallRoot='C:\BIM_Tasks_Server'
+﻿$InstallRoot='C:\BIM_Tasks\Server'
 $LogDir=Join-Path $InstallRoot 'logs'
 $Desktop=[Environment]::GetFolderPath('Desktop')
 $Out=Join-Path $Desktop 'BIM_Tasks_Diagnostics.txt'

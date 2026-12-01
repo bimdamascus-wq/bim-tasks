@@ -1,9 +1,9 @@
-﻿# BIM Tasks - make or refresh the staging copy in C:\BIM_Tasks_Test (port 8799, this computer only).
+﻿# BIM Tasks - make or refresh the staging copy in C:\BIM_Tasks\Test (port 8799, this computer only).
 # Started by TEST_COPY_CREATE.cmd in the real system folder. The real system keeps running and is only read.
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Src = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$Dst = 'C:\BIM_Tasks_Test'
+$Dst = 'C:\BIM_Tasks\Test'
 $Port = 8799
 function Fail($t) { Write-Host ''; Write-Host "!! $t" -ForegroundColor Red; exit 1 }
 function Step($t) { Write-Host ''; Write-Host "== $t" -ForegroundColor Cyan }
@@ -11,7 +11,7 @@ function Step($t) { Write-Host ''; Write-Host "== $t" -ForegroundColor Cyan }
 Write-Host 'نسخة تجريبية من BIM Tasks' -ForegroundColor Green
 Write-Host '(لا تكبس بالماوس جوّا هالنافذة لحتى تخلص)' -ForegroundColor DarkGray
 if (-not (Test-Path "$Src\app\main.py")) { Fail "ما لقيت النظام بـ $Src" }
-if (Test-Path "$Src\TEST_COPY.txt") { Fail 'هاد الملف لازم يتشغّل من مجلد النظام الحقيقي C:\BIM_Tasks_Server، مو من النسخة التجريبية.' }
+if (Test-Path "$Src\TEST_COPY.txt") { Fail 'هاد الملف لازم يتشغّل من مجلد النظام الحقيقي C:\BIM_Tasks\Server، مو من النسخة التجريبية.' }
 if ($Src.TrimEnd('\') -ieq $Dst) { Fail 'مجلد النسخة التجريبية هو نفسه مجلد النظام. تم الإلغاء.' }
 
 Step '1/4 إيقاف النسخة التجريبية القديمة (النظام الحقيقي ما بيتوقف)'
@@ -55,5 +55,5 @@ Write-Host ' - بتفتح من هالسيرفر بس. نفس أسماء المس
 Write-Host ' - التلغرام والشيت والنسخ الاحتياطية الخارجية مفصولة: ما رح يوصل شي للموظفين.'
 Write-Host ' - تأكيد الدخول بالتلغرام مطفى بالنسخة التجريبية بس.'
 Write-Host ' - لتجريب تحديث: INSTALL_TO_TEST.cmd من مجلد التحديث.'
-Write-Host ' - لإيقافها: C:\BIM_Tasks_Test\STOP_TEST.cmd   لتحديث بياناتها: شغّل هالملف مرة تانية.'
+Write-Host ' - لإيقافها: C:\BIM_Tasks\Test\STOP_TEST.cmd   لتحديث بياناتها: شغّل هالملف مرة تانية.'
 Start-Process "http://127.0.0.1:$Port"

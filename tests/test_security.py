@@ -289,7 +289,7 @@ def test_test_copy_cuts_every_outside_link(tmp_path):
     (src / 'data' / 'attachments').mkdir(parents=True)
     (src / 'data' / 'attachments' / 'a.txt').write_text('x')
     (src / '.env').write_text('TELEGRAM_BOT_TOKEN=123:abc\nBIM_SYNC_SECRET=s\nBIM_ADMIN_PASSWORD=keep\n# BIM_IPHONE_SECRET=c\n'
-                              'BIM_BACKUP_PASSPHRASE=p\nBIM_BACKUP_DIR=C:\\BIM_Tasks_Backups\n', encoding='utf-8')
+                              'BIM_BACKUP_PASSPHRASE=p\nBIM_BACKUP_DIR=C:\\BIM_Tasks\\Backups\n', encoding='utf-8')
     c = sqlite3.connect(src / 'data' / 'bim_tasks.db')
     c.executescript("PRAGMA journal_mode=WAL; CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT);"
                     "CREATE TABLE user_mfa(user_id INTEGER PRIMARY KEY, enabled INTEGER);"

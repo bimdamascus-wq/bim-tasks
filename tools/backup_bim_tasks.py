@@ -8,7 +8,7 @@ DATA=ROOT/'data'
 DB=DATA/'bim_tasks.db'
 ATT=DATA/'attachments'
 ENV=ROOT/'.env'
-BACKUP=Path(os.environ.get('BIM_BACKUP_DIR',r'C:\BIM_Tasks_Backups'))
+BACKUP=Path(os.environ.get('BIM_BACKUP_DIR',r'C:\BIM_Tasks\Backups'))
 BACKUP.mkdir(parents=True,exist_ok=True)
 
 def stamp():

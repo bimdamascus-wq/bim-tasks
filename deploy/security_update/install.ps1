@@ -5,9 +5,9 @@ $PSDefaultParameterValues['Copy-Item:ErrorAction'] = 'Stop'
 $PSDefaultParameterValues['New-Item:ErrorAction'] = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Root = 'C:\BIM_Tasks_Server'
+$Root = 'C:\BIM_Tasks\Server'
 if (-not (Test-Path "$Root\app\main.py")) {
-    $Root = (Read-Host 'ما لقيت C:\BIM_Tasks_Server. اكتب مسار مجلد النظام').Trim('"', ' ')
+    $Root = (Read-Host 'ما لقيت C:\BIM_Tasks\Server. اكتب مسار مجلد النظام').Trim('"', ' ')
     if (-not (Test-Path "$Root\app\main.py")) { Write-Host 'المسار غير صحيح. تم الإلغاء.' -ForegroundColor Red; exit 1 }
 }
 $Py = "$Root\.venv\Scripts\python.exe"

@@ -34,6 +34,6 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         man[p] = hashlib.sha256(n).hexdigest()
         z.writestr(f'BIM_Repair/payload/{p}', b)
     z.writestr('BIM_Repair/manifest.json', json.dumps(man, ensure_ascii=False, indent=0))
-    for f in ('repair.py', 'repair.ps1', 'CHECK_FILES.cmd'):  # REPAIR_FILES.cmd withdrawn 2026-12-01: it would put the OLD paths back
+    for f in ('repair.py', 'repair.ps1', 'CHECK_FILES.cmd', 'create_lan_task.ps1', 'CREATE_LAN_TASK.cmd'):  # REPAIR_FILES.cmd withdrawn 2026-12-01: it would put the OLD paths back
         z.write(Path(__file__).parent / f, f'BIM_Repair/{f}')
 print(out, len(files), 'files, commit', commit)

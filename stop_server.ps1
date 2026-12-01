@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference='SilentlyContinue'
-$root='C:\BIM_Tasks_Server'
+$root='C:\BIM_Tasks\Server'
 $escaped=[regex]::Escape($root)
 Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
   Where-Object {

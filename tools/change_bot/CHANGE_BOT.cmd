@@ -12,7 +12,7 @@ if not exist "%~dp0change_bot.py" (
   exit /b
 )
 set PYTHONIOENCODING=utf-8
-set BIM_ROOT=C:\BIM_Tasks_Server
-cd /d C:\BIM_Tasks_Server
-"C:\BIM_Tasks_Server\.venv\Scripts\python.exe" "%~dp0change_bot.py"
+set BIM_ROOT=C:\BIM_Tasks\Server
+cd /d C:\BIM_Tasks\Server
+"C:\BIM_Tasks\Server\.venv\Scripts\python.exe" "%~dp0change_bot.py"
 if errorlevel 9009 pause

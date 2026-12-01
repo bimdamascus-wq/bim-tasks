@@ -1,5 +1,5 @@
 """Read-only status report from the BIM Tasks database. Prints no secrets.
-    python check_status.py C:\\BIM_Tasks_Server
+    python check_status.py C:\\BIM_Tasks\\Server
 """
 import json, re, sqlite3, sys
 from datetime import datetime
@@ -12,7 +12,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else r'C:\BIM_Tasks_Server')
+root = Path(sys.argv[1] if len(sys.argv) > 1 else r'C:\BIM_Tasks\Server')
 db = root / 'data' / 'bim_tasks.db'
 
 

@@ -4,7 +4,7 @@
 #   logs\uptime_state.txt   last state + time of the last check
 # ASCII only on purpose (PowerShell 5.1 reads BOM-less files as ANSI).
 $ErrorActionPreference = 'Continue'
-$Root = 'C:\BIM_Tasks_Server'
+$Root = 'C:\BIM_Tasks\Server'
 $Logs = Join-Path $Root 'logs'
 New-Item -ItemType Directory -Force $Logs | Out-Null
 $Log = Join-Path $Logs 'uptime.log'

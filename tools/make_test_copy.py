@@ -1,6 +1,6 @@
-"""Fill a staging copy (normally C:\\BIM_Tasks_Test) with a safe copy of the real data.
+"""Fill a staging copy (normally C:\\BIM_Tasks\\Test) with a safe copy of the real data.
 
-    python tools\\make_test_copy.py --src C:\\BIM_Tasks_Server --dst C:\\BIM_Tasks_Test
+    python tools\\make_test_copy.py --src C:\\BIM_Tasks\\Server --dst C:\\BIM_Tasks\\Test
 
 The code and .venv are copied by make_test_copy.ps1 before this runs. This script:
   * copies the live database with SQLite's backup API (safe while the real system is running, WAL included),

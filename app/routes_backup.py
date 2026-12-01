@@ -15,7 +15,7 @@ from .main import (
 # ---------- two-way Google Sheet synchronization ----------
 
 # ---------- emergency backup ----------
-BACKUP_ROOT = Path(os.environ.get('BIM_BACKUP_DIR', r'C:\BIM_Tasks_Backups'))
+BACKUP_ROOT = Path(os.environ.get('BIM_BACKUP_DIR', r'C:\BIM_Tasks\Backups'))
 
 def _backup_files():
     BACKUP_ROOT.mkdir(parents=True, exist_ok=True)

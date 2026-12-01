@@ -299,7 +299,7 @@ def process_daily_backup():
     import os, sqlite3
     from pathlib import Path
     from .db import DB
-    root=Path(os.environ.get('BIM_BACKUP_DIR',r'C:\BIM_Tasks_Backups'))
+    root=Path(os.environ.get('BIM_BACKUP_DIR',r'C:\BIM_Tasks\Backups'))
     root.mkdir(parents=True,exist_ok=True)
     day=datetime.now().strftime('%Y%m%d')
     if any(root.glob(f'BIM_Tasks_DB_{day}_*.db')) or any(root.glob(f'BIM_Tasks_DAILY_{day}.db')):return

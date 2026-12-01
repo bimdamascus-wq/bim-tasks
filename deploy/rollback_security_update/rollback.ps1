@@ -1,7 +1,7 @@
 ﻿# Restore BIM Tasks to the state before the first security-update attempt, then collect diagnostics.
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-$R = 'C:\BIM_Tasks_Server'
+$R = 'C:\BIM_Tasks\Server'
 $Diag = "$env:USERPROFILE\Desktop\bim_diag.txt"
 # The first attempt (07:38) holds the true original files; later attempts backed up already-updated files.
 $Bk = "$R\_safe_patch_backups\security_20261031_073843"

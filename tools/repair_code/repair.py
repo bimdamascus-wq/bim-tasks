@@ -46,7 +46,7 @@ def report(root: Path, man: dict, pkg: dict):
         dirs = sorted((d for d in bk.iterdir() if d.is_dir()), key=lambda d: d.stat().st_mtime)[-12:]
         out += ['', '[last update/repair backups]'] + [f'  {d.name}' for d in dirs]
     out += ['', 'RESULT: ' + ('all program files match - nothing to repair.' if not (changed or missing or extra)
-                              else 'differences found - REPAIR_FILES.cmd puts the known-good copy back (data is not touched).')]
+                              else 'differences found - send this report.')]
     return '\n'.join(out), changed, missing, extra
 
 

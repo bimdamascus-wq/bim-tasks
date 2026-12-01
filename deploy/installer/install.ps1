@@ -1,6 +1,6 @@
 ﻿# BIM Tasks - generic update installer. Reads update.json next to this file.
 # Lessons kept here on purpose: see CLAUDE.md "How updates reach the server".
-# -Test (INSTALL_TO_TEST.cmd): install into the staging copy C:\BIM_Tasks_Test on port 8799 instead.
+# -Test (INSTALL_TO_TEST.cmd): install into the staging copy C:\BIM_Tasks\Test on port 8799 instead.
 param([switch]$Test)
 # Continue: in Windows PowerShell 5.1 any stderr text from a native tool (pip warnings) would otherwise abort.
 $ErrorActionPreference = 'Continue'
@@ -9,13 +9,13 @@ $PSDefaultParameterValues['New-Item:ErrorAction'] = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $U = Get-Content "$Here\update.json" -Raw -Encoding UTF8 | ConvertFrom-Json
-$Root = 'C:\BIM_Tasks_Server'
+$Root = 'C:\BIM_Tasks\Server'
 if ($Test) {
-    $Root = 'C:\BIM_Tasks_Test'
-    if (-not (Test-Path "$Root\TEST_COPY.txt")) { Write-Host 'ما في نسخة تجريبية. شغّل أول TEST_COPY_CREATE.cmd من C:\BIM_Tasks_Server.' -ForegroundColor Red; exit 1 }
+    $Root = 'C:\BIM_Tasks\Test'
+    if (-not (Test-Path "$Root\TEST_COPY.txt")) { Write-Host 'ما في نسخة تجريبية. شغّل أول TEST_COPY_CREATE.cmd من C:\BIM_Tasks\Server.' -ForegroundColor Red; exit 1 }
 }
 if (-not (Test-Path "$Root\app\main.py")) {
-    $Root = (Read-Host 'ما لقيت C:\BIM_Tasks_Server. اكتب مسار مجلد النظام').Trim('"', ' ')
+    $Root = (Read-Host 'ما لقيت C:\BIM_Tasks\Server. اكتب مسار مجلد النظام').Trim('"', ' ')
     if (-not (Test-Path "$Root\app\main.py")) { Write-Host 'المسار غير صحيح. تم الإلغاء.' -ForegroundColor Red; exit 1 }
 }
 $Py = "$Root\.venv\Scripts\python.exe"
@@ -133,7 +133,7 @@ function Rollback($why) {
 }
 
 Write-Host "تحديث: $($U.title)" -ForegroundColor Green
-if ($Test) { Write-Host 'على النسخة التجريبية C:\BIM_Tasks_Test (النظام الحقيقي ما بيتأثر)' -ForegroundColor Yellow }
+if ($Test) { Write-Host 'على النسخة التجريبية C:\BIM_Tasks\Test (النظام الحقيقي ما بيتأثر)' -ForegroundColor Yellow }
 Write-Host "المجلد: $Root   (لا تكبس بالماوس جوّا هالنافذة وقت التثبيت)" -ForegroundColor DarkGray
 
 Step '1/6 إيقاف النظام'

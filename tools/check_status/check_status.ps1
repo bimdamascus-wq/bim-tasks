@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Root = 'C:\BIM_Tasks_Server'
+$Root = 'C:\BIM_Tasks\Server'
 $Stamp = Get-Date -Format 'yyyyMMdd_HHmm'
 $Out = Join-Path ([Environment]::GetFolderPath('Desktop')) "BIM_STATUS_$Stamp.txt"
 Write-Host 'عم افحص النظام... (دقيقة تقريباً، لا تكبس جوّا النافذة)' -ForegroundColor Cyan
@@ -42,7 +42,7 @@ $report = & {
     }
     ''
     '[test copy]'
-    if (Test-Path 'C:\BIM_Tasks_Test\TEST_COPY.txt') { '  ' + ((Get-Content 'C:\BIM_Tasks_Test\TEST_COPY.txt' -Encoding UTF8) -join ' | ') } else { '  none' }
+    if (Test-Path 'C:\BIM_Tasks\Test\TEST_COPY.txt') { '  ' + ((Get-Content 'C:\BIM_Tasks\Test\TEST_COPY.txt' -Encoding UTF8) -join ' | ') } else { '  none' }
     ''
     if (Test-Path "$Root\.venv\Scripts\python.exe") { & "$Root\.venv\Scripts\python.exe" -I "$Here\check_status.py" $Root 2>&1 | ForEach-Object { Mask "$_" } }
     else { 'python not found' }
