@@ -5,9 +5,26 @@ $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root = 'C:\BIM_Tasks_Server'
-if (-not (Test-Path "$Root\app\main.py")) {
-    $Root = (Read-Host 'ما لقيت C:\BIM_Tasks_Server. اكتب مسار مجلد النظام').Trim('"', ' ')
-    if (-not (Test-Path "$Root\app\main.py")) { Write-Host 'المسار غير صحيح.' -ForegroundColor Red; exit 1 }
+function Is-Bim($d) { (Test-Path "$d\app\main.py") -and (Test-Path "$d\app\shell_nav.py") }  # shell_nav.py: only OUR system has it
+if (-not (Is-Bim $Root)) {
+    Write-Host 'ما لقيت C:\BIM_Tasks_Server. عم دوّر على مجلد النظام...' -ForegroundColor Yellow
+    $Found = @()
+    # 1) where the scheduled task \BIM Tasks\LAN starts from
+    try { $a = (Get-ScheduledTask -TaskPath '\BIM Tasks\' -TaskName 'LAN' -ErrorAction Stop).Actions | Select-Object -First 1
+          foreach ($x in @($a.WorkingDirectory, (Split-Path -Parent ($a.Execute.Trim('"'))))) { if ($x -and (Is-Bim $x)) { $Found += $x } } } catch {}
+    # 2) every drive, three folder levels deep
+    foreach ($drv in (Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Root -match '^[A-Z]:\\$' })) {
+        Get-ChildItem -Path $drv.Root -Filter 'shell_nav.py' -Recurse -Depth 3 -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Directory.Name -eq 'app' } | ForEach-Object { if (Is-Bim $_.Directory.Parent.FullName) { $Found += $_.Directory.Parent.FullName } }
+    }
+    $Found = @($Found | Select-Object -Unique)
+    if ($Found.Count -eq 1) { $Root = $Found[0]; Write-Host "لقيته: $Root" -ForegroundColor Green }
+    else {
+        if ($Found.Count -gt 1) { Write-Host 'لقيت أكتر من مجلد:' -ForegroundColor Yellow; $i = 1; foreach ($f in $Found) { Write-Host "  $i) $f"; $i++ }
+            $n = Read-Host 'اكتب رقم المجلد يلي شغّال عليه النظام'; if ($n -match '^\d+$' -and [int]$n -ge 1 -and [int]$n -le $Found.Count) { $Root = $Found[[int]$n - 1] } }
+        else { $Root = (Read-Host 'ما لقيته. اكتب مسار مجلد النظام (المجلد يلي فيه مجلد app)').Trim('"', ' ') }
+    }
+    if (-not (Is-Bim $Root)) { Write-Host "المسار غير صحيح: $Root" -ForegroundColor Red; exit 1 }
 }
 $Py = "$Root\.venv\Scripts\python.exe"
 if (-not (Test-Path $Py)) { $Py = 'python' }
@@ -17,6 +34,20 @@ New-Item -ItemType Directory -Force -Path "$Root\logs" | Out-Null
 
 if (-not $Repair) {
     & $Py -I "$Here\repair.py" check $Root $Here 2>&1 | Tee-Object -FilePath $Out
+    # Which folder do the scheduled tasks start, and what answers on our ports (the folder may have been moved).
+    $more = @('', '[scheduled tasks start from]')
+    foreach ($t in @(@('\BIM Tasks\', 'LAN'), @('\', 'BIM Tasks External 8798'))) {
+        try { $a = (Get-ScheduledTask -TaskPath $t[0] -TaskName $t[1] -ErrorAction Stop).Actions | Select-Object -First 1
+              $more += "  $($t[0])$($t[1]): $($a.Execute) $($a.Arguments)  (in: $($a.WorkingDirectory))" } catch { $more += "  $($t[0])$($t[1]): not found" }
+    }
+    $more += '', '[what answers now]'
+    foreach ($port in 8797, 8798) {
+        try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 4 "http://127.0.0.1:$port/api/release-health" -ErrorAction Stop; $more += "  $port : $($r.Content)" }
+        catch { $more += "  $port : no answer ($($_.Exception.Message))" }
+    }
+    $more += '', '[folders with app\main.py on C:]'
+    Get-ChildItem 'C:\' -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path "$($_.FullName)\app\main.py" } | ForEach-Object { $more += "  $($_.FullName)" }
+    $more | Tee-Object -FilePath $Out -Append
     Write-Host ''
     Write-Host "التقرير انحفظ على سطح المكتب: BIM_Repair_Report.txt - افتحه وانسخ كل يلي فيه وابعته." -ForegroundColor Green
     exit 0
