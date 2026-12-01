@@ -532,3 +532,7 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   Uptime Watch) EXCEPT \BIM Tasks\LAN = missing (RUN_LAN.cmd running by hand). acb8c5d: repo follows the new paths
   (+ STOP_LAN.cmd he missed). BIM_Repair.zip v3 (acb8c5d): CREATE_LAN_TASK.cmd + CHECK_FILES.cmd. Expected recheck:
   only STOP_LAN.cmd and tools/make_test_copy.py differ (both fixed by the next package). Next package BASE = 19bd207.
+- 2026-12-01: owner ran CREATE_LAN_TASK.cmd -> «انعملت مهمة LAN» (\BIM Tasks\LAN -> C:\BIM_Tasks\Server\RUN_LAN.cmd, same
+  trigger/account as the external task). Server = 19bd207 on 8797/8798 in C:\BIM_Tasks\Server. `fluent_9req_c` IS
+  installed (release.json 19bd207) -> main can be fast-forwarded to 19bd207 once he confirms the look works.
+  Next package: BASE 19bd207 (ships acb8c5d STOP_LAN.cmd + make_test_copy.py path fixes).
