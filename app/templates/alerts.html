@@ -21,7 +21,7 @@
     <section class="al-panel" aria-label="لائحة التنبيهات">
       <div class="al-table-wrap">
         <table class="al-table">
-          <thead><tr><th>التنبيه</th><th>المجموعة وصاحب الرسالة</th><th>الرسالة</th><th>الحالة</th><th>المسؤول</th><th>سبب المشكلة</th><th>آلية الحل</th><th>الإجراءات</th></tr></thead>
+          <thead><tr><th>التنبيه</th><th>الحالة</th><th>الإجراءات</th><th>المجموعة وصاحب الرسالة</th><th>الرسالة</th><th>المسؤول</th><th>سبب المشكلة</th><th>آلية الحل</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -40,7 +40,9 @@
   </div>
 
   <dialog id="reasonDlg" class="al-dlg"><form method="dialog">
-    <h2>السبب وآلية الحل</h2><p id="reasonFor"></p>
+    <h2>تعديل التنبيه</h2><p id="reasonFor"></p>
+    <label for="msgText">نص التنبيه</label>
+    <textarea id="msgText" rows="3"></textarea>
     <label for="reasonText">سبب المشكلة</label>
     <textarea id="reasonText" rows="3" placeholder="شو صار، ومين المتسبب إذا انعرف"></textarea>
     <label for="resolutionText">آلية الحل</label>
@@ -61,10 +63,10 @@ const day=v=>{const d=new Date(String(v).replace(' ','T')+'Z');return isNaN(d)?'
 function toast(msg,err){const t=$('toast');t.textContent=msg;t.className='toast show'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',3000)}
 let state='',data=null,reasonTask=null;
 function actions(r){
-  if(r.state==='مغلقة')return '';
+  if(r.state==='مغلقة')return `<div class="al-acts"><button type="button" class="ghost" data-restore="${r.task_id}">↩ إرجاع من الأرشيف</button><a href="/task/${r.task_id}">المهمة</a></div>`;
   const b=(a,l)=>`<button type="button" data-act="${a}" data-id="${r.task_id}">${l}</button>`;
   const steps=r.state==='تم الحل'?b('reopen','إعادة فتح'):[r.state!=='قيد المعالجة'&&b('work','قيد المعالجة'),r.state!=='بانتظار رد'&&b('wait','بانتظار رد'),b('done','تم الحل')].filter(Boolean).join('');
-  return `<div class="al-acts">${steps}<button type="button" class="ghost" data-reason="${r.task_id}">السبب وآلية الحل</button>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">فتح الرسالة</a>`:''}<a href="/task/${r.task_id}">المهمة</a></div>`;
+  return `<div class="al-acts">${steps}<button type="button" class="ghost" data-reason="${r.task_id}">✏️ تعديل</button><button type="button" class="ghost" data-archive="${r.task_id}">🗄 أرشفة</button>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">فتح الرسالة</a>`:''}<a href="/task/${r.task_id}">المهمة</a></div>`;
 }
 function render(){
   const s=data.stats;
@@ -75,16 +77,21 @@ function render(){
   const g=$('fGroup'),cur=g.value;g.innerHTML='<option value="">كل المجموعات</option>'+data.all_groups.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('');
   $('rows').innerHTML=data.rows.map(r=>`<tr>
     <td class="nowrap"><b>ت-${ar(r.n)}</b><small>${day(r.created_at)}</small><small>سجّلته: ${esc(r.reporter||'—')}</small></td>
-    <td class="nowrap">${esc(r.group_title||'—')}<small>${esc(r.author_name||'—')}</small></td><td class="msg">${esc(r.message_text||'')}</td>
     <td><span class="al-badge ${CLS[r.state]||''}">${esc(r.state)}</span>${r.reopened?'<small class="re">انفتح من جديد</small>':''}</td>
+    <td>${actions(r)}</td>
+    <td class="nowrap">${esc(r.group_title||'—')}<small>${esc(r.author_name||'—')}</small></td>
+    <td class="msg">${esc(r.message_text||'')}</td>
     <td class="nowrap">${esc(r.assignee||'—')}</td>
-    <td class="msg">${r.reason?esc(r.reason):'<span class="soft">ما انكتب بعد</span>'}</td><td class="msg">${r.resolution?esc(r.resolution):'<span class="soft">ما انكتبت بعد</span>'}</td><td>${actions(r)}</td></tr>`).join('')
+    <td class="msg">${r.reason?esc(r.reason):'<span class="soft">ما انكتب بعد</span>'}</td>
+    <td class="msg">${r.resolution?esc(r.resolution):'<span class="soft">ما انكتبت بعد</span>'}</td></tr>`).join('')
     ||`<tr><td colspan="8" class="al-empty">${data.stats.total?'ما في تنبيهات بهالفلتر.':'لسا ما في تنبيهات. أول ما حدا يكتب «تنبيه» كـReply بمجموعة، بيطلع هون.'}</td></tr>`;
   const top=(el,list)=>$(el).innerHTML=list.map(([k,n])=>`<li><span>${esc(k)}</span><b>${ar(n)}</b></li>`).join('')||'<li class="soft">ما في بعد</li>';
   top('topGroups',data.groups);top('topAuthors',data.authors);
   $('who').textContent=data.reporters.length?data.reporters.join('، '):'المدير والنائب والمسؤولين (ما في أسماء محددة بإعدادات مجموعة المتابعة).';
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.id,b.dataset.act,b));
   document.querySelectorAll('[data-reason]').forEach(b=>b.onclick=()=>openReason(+b.dataset.reason));
+  document.querySelectorAll('[data-archive]').forEach(b=>b.onclick=()=>archive(+b.dataset.archive,b,false));
+  document.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>archive(+b.dataset.restore,b,true));
 }
 async function load(){
   const p=new URLSearchParams({status:state,group:$('fGroup').value,q:$('fQ').value.trim()});
@@ -97,10 +104,17 @@ async function setStatus(id,action,btn){
     const x=await r.json().catch(()=>({}));if(!r.ok)throw new Error(x.detail||'ما قدرنا نغيّر الحالة');toast('✓ انحفظت الحالة');load()}
   catch(e){btn.disabled=false;toast(e.message,true)}
 }
-function openReason(id){const r=data.rows.find(x=>x.task_id===id);reasonTask=id;$('reasonFor').textContent='ت-'+ar(r.n)+': '+(r.message_text||'').slice(0,120);$('reasonText').value=r.reason||'';$('resolutionText').value=r.resolution||'';$('reasonDlg').showModal()}
+function openReason(id){const r=data.rows.find(x=>x.task_id===id);reasonTask=id;$('reasonFor').textContent='ت-'+ar(r.n)+': '+(r.message_text||'').slice(0,120);$('msgText').value=r.message_text||'';$('reasonText').value=r.reason||'';$('resolutionText').value=r.resolution||'';$('reasonDlg').showModal()}
 $('reasonSave').onclick=async e=>{e.preventDefault();
-  try{const r=await fetch(`/api/alerts/${reasonTask}/reason`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason:$('reasonText').value,resolution:$('resolutionText').value})});
-    if(!r.ok)throw new Error('ما قدرنا نحفظ');$('reasonDlg').close();toast('✓ انحفظ السبب وآلية الحل');load()}catch(err){toast(err.message,true)}};
+  try{const r=await fetch(`/api/alerts/${reasonTask}/reason`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message_text:$('msgText').value,reason:$('reasonText').value,resolution:$('resolutionText').value})});
+    if(!r.ok)throw new Error('ما قدرنا نحفظ');$('reasonDlg').close();toast('✓ انحفظ التعديل');load()}catch(err){toast(err.message,true)}};
+async function archive(id,btn,restore){
+  if(!restore&&!confirm('أرشفة التنبيه؟ بيختفي من التنبيهات المفتوحة، وبينبعت للمسؤول عنه إنه انلغى. فيك ترجّعه بعدين من هون.'))return;
+  btn.disabled=true;
+  try{const r=await fetch(restore?`/api/tasks/${id}/restore`:`/api/tasks/${id}`,{method:restore?'POST':'DELETE'});
+    const x=await r.json().catch(()=>({}));if(!r.ok)throw new Error(x.detail||'ما قدرنا نكمّل');toast(restore?'✓ رجع التنبيه':'✓ انأرشف التنبيه');load()}
+  catch(e){btn.disabled=false;toast(e.message,true)}
+}
 $('fGroup').onchange=load;let qt;$('fQ').oninput=()=>{clearTimeout(qt);qt=setTimeout(load,250)};
 load();setInterval(()=>{if(!document.hidden&&!$('reasonDlg').open&&document.activeElement!==$('fQ')&&!document.querySelector('.ds-pick')&&document.activeElement?.tagName!=='SELECT')load()},30000);
 })();

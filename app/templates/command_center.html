@@ -26,11 +26,11 @@
   </form>
 
   <section class="bd-kpis" aria-label="الأرقام الأساسية" aria-live="polite">
-    <button type="button" class="bd-kpi late" data-jump="A"><span>متأخرة</span><b id="kLate">٠</b><small>لازم تتابعها هلأ</small></button>
-    <button type="button" class="bd-kpi due" data-jump="D"><span id="kDueL">مستحقة اليوم</span><b id="kDue">٠</b><small id="kDueS">موعدها قبل آخر النهار</small></button>
-    <button type="button" class="bd-kpi done" data-jump="O"><span id="kDoneL">أُنجزت اليوم</span><b id="kDone">٠</b><small id="kDoneS"></small></button>
-    <a class="bd-kpi" href="/tasks"><span>مفتوحة</span><b id="kOpen">٠</b><small id="kOpenS"></small></a>
-    <a class="bd-kpi alert" href="/alerts"><span>تنبيهات مفتوحة</span><b id="kAlerts">٠</b><small>من مجموعات تلغرام</small></a>
+    <button type="button" class="bd-kpi late" data-jump="A"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg></i><span>متأخرة</span><b id="kLate">٠</b><small>لازم تتابعها هلأ</small></button>
+    <button type="button" class="bd-kpi due" data-jump="D"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></i><span id="kDueL">مستحقة اليوم</span><b id="kDue">٠</b><small id="kDueS">موعدها قبل آخر النهار</small></button>
+    <button type="button" class="bd-kpi done" data-jump="O"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></i><span id="kDoneL">أُنجزت اليوم</span><b id="kDone">٠</b><small id="kDoneS"></small></button>
+    <a class="bd-kpi open" href="/tasks"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></i><span>مفتوحة</span><b id="kOpen">٠</b><small id="kOpenS"></small></a>
+    <a class="bd-kpi alert" href="/alerts"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></i><span>تنبيهات مفتوحة</span><b id="kAlerts">٠</b><small>من مجموعات تلغرام</small></a>
   </section>
   <p class="bd-facts" id="facts"></p>
   <div id="filter"></div>
@@ -39,12 +39,12 @@
     <div class="bd-main">
       <section class="bd-panel" aria-labelledby="qH">
         <div class="bd-ph"><h2 id="qH">قائمة الشغل</h2><a href="/tasks">كل المهام</a></div>
-        <div class="bd-qwrap"><table class="bd-q" data-plain>
-          <thead><tr><th class="c"><span class="sr">خلصت</span></th><th>المهمة</th><th>الموظف</th><th>الحالة</th><th>الموعد</th><th class="c"><span class="sr">تذكير</span></th></tr></thead>
-          <tbody data-sec="A" class="late"><tr class="bd-sh"><th colspan="6"><button type="button" aria-expanded="true" aria-controls="gA"><span>متأخرة</span><b id="cA">٠</b></button></th></tr></tbody><tbody id="gA" class="late"></tbody>
-          <tbody data-sec="D" class="due"><tr class="bd-sh"><th colspan="6"><button type="button" aria-expanded="true" aria-controls="gD"><span id="dueLabel">مستحقة اليوم</span><b id="cD">٠</b></button></th></tr></tbody><tbody id="gD" class="due"></tbody>
-          <tbody data-sec="O" class="done"><tr class="bd-sh"><th colspan="6"><button type="button" aria-expanded="false" aria-controls="gO"><span id="doneLabel">أُنجزت اليوم</span><b id="cO">٠</b></button></th></tr></tbody><tbody id="gO" class="done" hidden></tbody>
-        </table></div>
+        <div class="bd-tabs" role="tablist" aria-label="أقسام قائمة الشغل">
+          <button type="button" role="tab" data-sec="A" class="late" aria-selected="true" aria-controls="gA"><span>متأخرة</span><b id="cA">٠</b></button>
+          <button type="button" role="tab" data-sec="D" class="due" aria-selected="false" aria-controls="gD"><span id="dueLabel">مستحقة اليوم</span><b id="cD">٠</b></button>
+          <button type="button" role="tab" data-sec="O" class="done" aria-selected="false" aria-controls="gO"><span id="doneLabel">أُنجزت اليوم</span><b id="cO">٠</b></button>
+        </div>
+        <div class="bd-list" id="gA" role="tabpanel"></div><div class="bd-list" id="gD" role="tabpanel" hidden></div><div class="bd-list" id="gO" role="tabpanel" hidden></div>
       </section>
       <section class="bd-panel" aria-labelledby="trendH">
         <div class="bd-ph"><h2 id="trendH">آخر ١٤ يوم</h2><span class="bd-key"><i class="k1"></i>أُضيفت <i class="k2"></i>أُنجزت</span></div>
@@ -56,10 +56,7 @@
     <aside class="bd-side">
       <section class="bd-panel" aria-labelledby="teamH">
         <div class="bd-ph"><h2 id="teamH">الفريق</h2><span class="bd-note">اكبس على اسم لتشوف مهامه بس</span></div>
-        <div class="bd-qwrap"><table class="bd-team" data-plain>
-          <thead><tr><th>الموظف</th><th>الحمل</th><th class="n">مفتوحة</th><th class="n">متأخرة</th><th class="n" title="أُنجزت آخر ٧ أيام">بالأسبوع</th><th><span class="sr">الملف</span></th></tr></thead>
-          <tbody id="team"></tbody>
-        </table></div>
+        <div class="bd-people" id="team"></div>
       </section>
       <section class="bd-panel" aria-labelledby="alH">
         <div class="bd-ph"><h2 id="alH">تنبيهات مفتوحة</h2><a href="/alerts">كل التنبيهات</a></div>
@@ -67,9 +64,8 @@
       </section>
       <section class="bd-panel" aria-labelledby="mixH">
         <div class="bd-ph"><h2 id="mixH">المفتوحة حسب الحالة</h2><span class="bd-note" id="mixTotal"></span></div>
-        <div class="bd-mixbar" id="mixBar" role="img"></div>
-        <div class="bd-mix" id="mixList"></div>
-      </section>
+        <div class="bd-donut-wrap"><div class="bd-donut" id="mixBar" role="img"></div><div class="bd-mix" id="mixList"></div></div>
+              </section>
       <section class="bd-panel" aria-labelledby="feedH">
         <div class="bd-ph"><h2 id="feedH">آخر الحركات</h2><span class="bd-live"><i></i>مباشر</span></div>
         <div id="feed"></div>
@@ -86,7 +82,9 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=v=>String(v??'').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const av=(name,sz=24)=>`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz/2.2)}px">${esc(String(name||'؟').trim().slice(0,1))}</span>`;
+const AVC=['#0F6CBD','#8764B8','#C239B3','#CA5010','#498205','#038387','#4F6BED','#B4009E'];
+const av=(name,sz=28)=>{const n=String(name||'؟').trim(),c=AVC[[...n].reduce((a,ch)=>a+ch.charCodeAt(0),0)%AVC.length];
+  return `<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz/2.3)}px;background:${c}">${esc(n.slice(0,1))}</span>`};
 const parseD=v=>{if(!v)return null;const d=new Date(String(v).replace(' ','T'));return isNaN(d)?null:d};
 const utc=v=>parseD(String(v||'').includes('T')?v:String(v||'').replace(' ','T')+'Z');
 const fmtTime=d=>new Intl.DateTimeFormat('ar-SY',{hour:'numeric',minute:'2-digit'}).format(d);
@@ -104,25 +102,26 @@ function ago(v){const d=utc(v);if(!d)return '';const m=Math.round((Date.now()-d)
 function toast(msg,err){const t=$('toast');t.textContent=msg;t.className='toast show'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',3200)}
 let scope='today',emp=null,data=null,busy=false;
 $('bdDate').textContent=fmtDay(new Date());
-const h=new Date().getHours();$('bdHello').textContent=(h<12?'صباح الخير':'مساء الخير')+'، {{ (user['full_name'] or user['username']).split(' ')[0] }}';
+const h=new Date().getHours();$('bdHello').textContent=(h<12?'صباح الخير ☀️':'مساء الخير 🌙')+'، {{ (user['full_name'] or user['username']).split(' ')[0] }}';
 
 function row(t,kind){
   const dl=t.last_delegation?` · وُزّعت إلى ${esc(t.last_delegation.employee_name)} عبر ${t.last_delegation.channel==='whatsapp'?'واتساب':'Telegram'}`:'';
-  const pr=t.priority==='عاجلة'||t.priority==='عالية'?`<span class="ds-tag" data-v="${t.priority}">${t.priority}</span> `:'';
-  const al=t.source==='telegram_alert'?'<span class="ds-tag" data-v="تنبيه">تنبيه</span> ':'';
-  return `<tr class="${kind}" data-id="${t.id}">
-    <td class="c"><button class="ck" ${kind==='done'?'disabled':''} data-done="${t.id}" title="${kind==='done'?'منجزة':'خلصت'}" aria-label="${kind==='done'?'منجزة':'علّم «'+esc(t.title)+'» كمنجزة'}"></button></td>
-    <td class="t">${pr}${al}<a href="/task/${t.id}">${esc(t.title)}</a><small>${esc(t.origin_label||'')}${dl}</small></td>
-    <td class="who">${t.employee_id?`<a href="/employee/${t.employee_id}">${esc(t.employee_name)}</a>`:`<span class="soft">${esc(t.employee_name)}</span>`}</td>
-    <td><span class="ds-tag" data-v="${esc(t.status)}">${esc(t.status)}</span></td>
-    <td class="due">${dueText(t,kind)}</td>
-    <td class="c">${kind!=='done'&&t.employee_id?`<button class="btn-light btn-sm" data-remind="${t.id}" title="ابعت تذكير عالتلغرام">ذكّر</button>`:''}</td></tr>`;
+  const pr=t.priority==='عاجلة'||t.priority==='عالية'?`<span class="ds-tag" data-v="${t.priority}">${t.priority}</span>`:'';
+  const al=t.source==='telegram_alert'?'<span class="ds-tag" data-v="تنبيه">تنبيه</span>':'';
+  const who=t.employee_id?`<a href="/employee/${t.employee_id}">${esc(t.employee_name)}</a>`:`<span>${esc(t.employee_name)}</span>`;
+  return `<div class="bd-item ${kind}" data-id="${t.id}">
+    <button class="ck" ${kind==='done'?'disabled':''} data-done="${t.id}" title="${kind==='done'?'منجزة':'خلصت'}" aria-label="${kind==='done'?'منجزة':'علّم «'+esc(t.title)+'» كمنجزة'}"></button>
+    ${av(t.employee_name,34)}
+    <div class="t"><a href="/task/${t.id}">${esc(t.title)}</a><small>${who}${t.origin_label?' · '+esc(t.origin_label):''}${dl}</small></div>
+    <div class="tags">${pr}${al}<span class="ds-tag" data-v="${esc(t.status)}">${esc(t.status)}</span></div>
+    <span class="when">${dueText(t,kind)}</span>
+    ${kind!=='done'&&t.employee_id?`<button class="btn-light btn-sm" data-remind="${t.id}" title="ابعت تذكير عالتلغرام">🔔 ذكّر</button>`:'<span></span>'}</div>`;
 }
-function list(el,rows,kind,empty){$(el).innerHTML=rows.length?rows.map(t=>row(t,kind)).join(''):`<tr class="bd-empty"><td colspan="6">${empty}</td></tr>`}
-function openSec(k,open){const b=document.querySelector(`tbody[data-sec="${k}"] button`);
-  open=open??b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);$('g'+k).hidden=!open;return b}
-document.querySelectorAll('.bd-sh button').forEach(b=>b.onclick=()=>openSec(b.closest('tbody').dataset.sec));
-function jump(k){openSec(k,true).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}
+function list(el,rows,kind,empty){$(el).innerHTML=rows.length?rows.map(t=>row(t,kind)).join(''):`<p class="bd-empty"><span>${kind==='late'?'🎉':kind==='due'?'☕':'⏳'}</span>${empty}</p>`}
+let tab='A',tabChosen=false;
+function openSec(k){tab=k;document.querySelectorAll('.bd-tabs button').forEach(b=>{const on=b.dataset.sec===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});['A','D','O'].forEach(x=>$('g'+x).hidden=x!==k);return document.querySelector('.bd-tabs')}
+document.querySelectorAll('.bd-tabs button').forEach(b=>b.onclick=()=>{tabChosen=true;openSec(b.dataset.sec)});
+function jump(k){tabChosen=true;openSec(k).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jump(b.dataset.jump));
 
 const labels=()=>({today:{due:'مستحقة اليوم',dueS:'موعدها قبل آخر النهار',done:'أُنجزت اليوم'},
@@ -178,8 +177,10 @@ function mixChart(){
   const parts=MIX.map(([k,c])=>({k,c,n:m[k]||0})).filter(p=>p.n);
   Object.keys(m).filter(k=>!MIX.some(x=>x[0]===k)).forEach(k=>parts.push({k,c:'var(--line-strong)',n:m[k]}));
   $('mixBar').setAttribute('aria-label',parts.map(p=>p.k+' '+p.n).join('، '));
-  $('mixBar').innerHTML=parts.map(p=>`<i style="flex:${p.n};background:${p.c}" data-k="${esc(p.k)}" data-n="${p.n}"></i>`).join('')||'<i style="flex:1;background:var(--line)"></i>';
-  $('mixBar').querySelectorAll('i[data-k]').forEach(i=>{i.onmousemove=e=>showTip(e,`<b>${esc(i.dataset.k)}</b><span>${tasks(+i.dataset.n)}، ${ar(Math.round(100*i.dataset.n/total))}٪</span>`);i.onmouseleave=hideTip});
+  const C=2*Math.PI*42;let off=0;
+  const arcs=parts.map(p=>{const len=total?C*p.n/total:0,seg=`<circle r="42" cx="60" cy="60" fill="none" stroke="${p.c}" stroke-width="16" stroke-dasharray="${Math.max(0,len-2)} ${C}" stroke-dashoffset="${-off}" data-k="${esc(p.k)}" data-n="${p.n}"/>`;off+=len;return seg}).join('');
+  $('mixBar').innerHTML=`<svg viewBox="0 0 120 120"><circle r="42" cx="60" cy="60" fill="none" stroke="var(--sunken)" stroke-width="16"/><g transform="rotate(-90 60 60)">${arcs}</g></svg><div class="mid"><b>${ar(total)}</b><small>مفتوحة</small></div>`;
+  $('mixBar').querySelectorAll('circle[data-k]').forEach(i=>{i.onmousemove=e=>showTip(e,`<b>${esc(i.dataset.k)}</b><span>${tasks(+i.dataset.n)}، ${ar(Math.round(100*i.dataset.n/total))}٪</span>`);i.onmouseleave=hideTip});
   const pct=n=>total?ar(Math.round(100*n/total))+'٪':'';
   $('mixList').innerHTML=MIX.map(([k,c])=>`<div><i style="background:${c}"></i><span>${k}</span><b>${ar(m[k]||0)}</b><small>${pct(m[k]||0)}</small></div>`).join('')
     +`<div class="late"><i></i><span>منها متأخرة</span><b>${ar(data.stats.late)}</b><small>${pct(data.stats.late)}</small></div>`;
@@ -189,14 +190,16 @@ function render(){
   kpis();
   $('dueLabel').textContent=L.due;$('doneLabel').textContent=L.done;
   $('cA').textContent=ar(g.attention.length);$('cD').textContent=ar(g.due.length);$('cO').textContent=ar(g.done.length);
+  if(!tabChosen)openSec(g.attention.length?'A':g.due.length?'D':'O');
   list('gA',g.attention,'late','ما في شي متأخر. الفريق ماشي عالموعد.');list('gD',g.due,'due','ما في مهام مستحقة بهالفترة.');list('gO',g.done,'done','لسا ما انْجز شي بهالفترة.');
   $('empSel').innerHTML='<option value="">كل الموظفين</option>'+data.team.map(m=>`<option value="${m.id}" ${m.id===emp?'selected':''}>${esc(m.name)} (${ar(m.late||m.open)})</option>`).join('');
   const top=Math.max(1,...data.team.map(m=>m.open||0));
-  $('team').innerHTML=data.team.map(m=>{const ok=(m.open||0)-(m.late||0);return `<tr class="${m.id===emp?'on':''}">
-    <td><button type="button" class="tm" data-emp="${m.id}" title="اعرض مهام ${esc(m.name)} بس" aria-pressed="${m.id===emp}">${esc(m.name)}</button></td>
-    <td><span class="bar" title="${ar(m.open)} مفتوحة، ${ar(m.late)} متأخرة"><i class="ok" style="width:${100*ok/top}%"></i><i class="lt" style="width:${100*(m.late||0)/top}%"></i></span></td>
-    <td class="n">${m.open?ar(m.open):'–'}</td><td class="n ${m.late?'r':'z'}">${m.late?ar(m.late):'–'}</td><td class="n z2">${m.done7?ar(m.done7):'–'}</td>
-    <td><a href="/employee/${m.id}" aria-label="ملف ${esc(m.name)}">الملف</a></td></tr>`}).join('')||'<tr class="bd-empty"><td colspan="6">اربط حسابات الموظفين بأسمائهم ليطلعوا هون.</td></tr>';
+  $('team').innerHTML=data.team.map(m=>{const ok=(m.open||0)-(m.late||0);return `<div class="bd-person ${m.id===emp?'on':''}">
+    ${av(m.name,36)}
+    <div class="who"><button type="button" class="tm" data-emp="${m.id}" title="اعرض مهام ${esc(m.name)} بس" aria-pressed="${m.id===emp}">${esc(m.name)}</button>
+      <span class="bar" title="${ar(m.open)} مفتوحة، ${ar(m.late)} متأخرة"><i class="ok" style="width:${100*ok/top}%"></i><i class="lt" style="width:${100*(m.late||0)/top}%"></i></span>
+      <small>${m.open?ar(m.open)+' مفتوحة':'ولا مهمة مفتوحة'}${m.late?` · <b class="r">${ar(m.late)} متأخرة</b>`:''}${m.done7?` · ${ar(m.done7)} أُنجزت بالأسبوع`:''}</small></div>
+    <a class="pf" href="/employee/${m.id}" aria-label="ملف ${esc(m.name)}">الملف ›</a></div>`}).join('')||'<p class="bd-empty">اربط حسابات الموظفين بأسمائهم ليطلعوا هون.</p>';
   $('alerts').innerHTML=(data.alerts||[]).map(t=>`<a class="bd-ev" href="/task/${t.id}"><span><span>${esc(t.title)}</span><time>${esc(t.employee_name)} · ${dueText(t,'due')}</time></span></a>`).join('')||'<p class="bd-empty">ما في تنبيهات مفتوحة.</p>';
   $('feed').innerHTML=data.feed.slice(0,8).map(e=>`<a class="bd-ev" href="/task/${e.task_id}">${av(e.name||'إ',24)}<span><span>${esc(e.text)}</span><time>${ago(e.at)}</time></span></a>`).join('')||'<p class="bd-empty">لسا ما في حركات.</p>';
   document.querySelectorAll('[data-emp]').forEach(b=>b.onclick=()=>{emp=+b.dataset.emp===emp?null:+b.dataset.emp;load()});

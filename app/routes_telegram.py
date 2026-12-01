@@ -387,6 +387,9 @@ async def api_alert_reason(tid:int, req:Request):
         resolution=str(d['resolution']).strip()[:4000] if d.get('resolution') is not None else None
         from .alerts import save_reason
         save_reason(c,tid,reason,resolution)
+        msg=str(d.get('message_text') or '').strip()
+        if msg:  # «✏️ تعديل» on /alerts (owner 2026-12-01)
+            c.execute('UPDATE telegram_alerts SET message_text=? WHERE task_id=?',(msg[:4000],tid))
         note='سبب المشكلة: '+reason+(('\nآلية الحل: '+resolution) if resolution else '')
         c.execute('INSERT INTO task_comments(task_id,user_id,username_snapshot,body) VALUES(?,?,?,?)',(tid,u['user_id'],u['full_name'] or u['username'],note))
         audit(c,req,u,'alert_reason','task',tid,after={'reason':reason,'resolution':resolution})
