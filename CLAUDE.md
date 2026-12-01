@@ -513,3 +513,10 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   «➕ إضافة اسم»; default = message author; stored in telegram_alerts.assignee). /alerts shows both read-only (the
   employee picker from f9b09a8 removed). Package `fluent_9req_c` (commit 19bd207, BASE 2be6883, also 08f294d/8e6a0d4/
   c3c4020/b642669) supersedes _b — NOT confirmed. Old alert cards keep their old buttons; new alerts get the new ones.
+
+## 2026-12-01: owner edited/merged program files on the server by hand ("خربطة")
+- Server not reachable from here (no attached folder). Given dist/BIM_Repair.zip (tools/repair_code, commit dc952b6):
+  CHECK_FILES.cmd = read-only diff vs known-good files -> desktop BIM_Repair_Report.txt; REPAIR_FILES.cmd = backup to
+  _safe_patch_backups/repair_<time>, restore known-good files, restart 8797/8798 only, auto-undo if /health fails.
+  data/ and .env never touched. After a repair app/release.json = dc952b6 (same app code as 19bd207):
+  the next package needs --also-base dc952b6. Waiting for the check report.
