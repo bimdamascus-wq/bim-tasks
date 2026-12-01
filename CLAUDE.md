@@ -536,3 +536,8 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   trigger/account as the external task). Server = 19bd207 on 8797/8798 in C:\BIM_Tasks\Server. `fluent_9req_c` IS
   installed (release.json 19bd207) -> main can be fast-forwarded to 19bd207 once he confirms the look works.
   Next package: BASE 19bd207 (ships acb8c5d STOP_LAN.cmd + make_test_copy.py path fixes).
+- 2026-12-01: owner showed a Telegram message in MOJIBAKE («â³ Ù‚Ø¨Ù„ Ù†Ù‡Ø§ÙŠØ©...» = «⏳ قبل نهاية الشيفت», workers.py:145).
+  Cause: when he edited the paths, his editor opened UTF-8 files as ANSI and saved them, so Arabic in the 24 edited
+  files (workers.py, routes_backup.py, telegram_media.py, sync_all.py, ps1 tools ...) is garbage. Package `fix_arabic`
+  (commit 7fd54cb, BASE 19bd207, 32 files) = the repo versions with his NEW paths and correct UTF-8 — NOT confirmed.
+  LESSON: never ask the owner to edit files by hand; give a tool.
