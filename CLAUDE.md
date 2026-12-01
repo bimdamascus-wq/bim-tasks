@@ -520,3 +520,9 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   _safe_patch_backups/repair_<time>, restore known-good files, restart 8797/8798 only, auto-undo if /health fails.
   data/ and .env never touched. After a repair app/release.json = dc952b6 (same app code as 19bd207):
   the next package needs --also-base dc952b6. Waiting for the check report.
+- Report 11:21 (2026-12-01): owner MOVED the system: C:\BIM_Tasks_Server -> C:\BIM_Tasks\Server, test copy ->
+  C:\BIM_Tasks\Test, and edited the 24 files that hold the old paths (the only changed files; nothing missing/extra).
+  8797 lan+workers and 8798 external answer on 19bd207. Task \BIM Tasks\LAN NOT found; external task runs
+  C:\BIM_Tasks\Server\RUN_EXTERNAL.cmd. REPAIR withdrawn (it would restore old paths). Given BIM_Repair.zip v2 (check
+  only, shows the changed lines + all BIM tasks). NEXT: mirror his new paths in the repo (backups dir?), make installers
+  and tools find the root instead of hard-coding C:\BIM_Tasks_Server, recreate the LAN task if missing.
