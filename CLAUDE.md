@@ -544,3 +544,8 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
 - 2026-12-01: owner asked for edit + archive on /alerts and a less «formal, like a book» home; approved the picture
   («نفذ»). Package `home_alerts` (commit 91b4408, BASE 19bd207, also 7fd54cb; cumulative incl. fix_arabic) — NOT
   confirmed. Home = tinted icon tiles, task cards under tabs, people list, donut, timeline (#bd block in bim-ds.css).
+- 2026-12-01: owner: «ماني عارف استخدم النظام، كل صفحة شكل، الأحرف صغيرة بدها مجهر» (screenshot of quick edit). Cause:
+  manage.html inline <style> 10.5px !important. Fixed + type ramp +1px (0ca94ab). Package `readable` (commit 0ca94ab,
+  BASE 19bd207, also 7fd54cb/91b4408; cumulative incl. fix_arabic + home_alerts) — NOT confirmed.
+  OPEN (his real complaint): pages still have different structures. Proposed: one page pattern (title + actions bar +
+  filter bar + one list/table) applied to the 6 most-used pages, shown as pictures first.
