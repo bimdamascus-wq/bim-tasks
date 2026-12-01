@@ -541,3 +541,6 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   files (workers.py, routes_backup.py, telegram_media.py, sync_all.py, ps1 tools ...) is garbage. Package `fix_arabic`
   (commit 7fd54cb, BASE 19bd207, 32 files) = the repo versions with his NEW paths and correct UTF-8 — NOT confirmed.
   LESSON: never ask the owner to edit files by hand; give a tool.
+- 2026-12-01: owner asked for edit + archive on /alerts and a less «formal, like a book» home; approved the picture
+  («نفذ»). Package `home_alerts` (commit 91b4408, BASE 19bd207, also 7fd54cb; cumulative incl. fix_arabic) — NOT
+  confirmed. Home = tinted icon tiles, task cards under tabs, people list, donut, timeline (#bd block in bim-ds.css).
