@@ -3,7 +3,7 @@ check : compare every program file with the package's known-good copy (manifest.
 repair: back up the current files, then put the known-good copy back. Never touches data/ (database, attachments,
         logo) or .env. Extra files found inside app/ are MOVED into the backup, not deleted.
 Usage: python -I repair.py check|repair|undo <system root> <package folder> [backup folder]"""
-import hashlib, json, shutil, sys, time
+import hashlib, json, re, shutil, sys, time
 from pathlib import Path
 
 TEXT = {'.py', '.html', '.css', '.js', '.json', '.txt', '.cmd', '.ps1', '.bat', '.vbs', '.sql', '.md', '.webmanifest', '.example', '.yml', '.pem'}
@@ -55,7 +55,18 @@ def main():
     man = json.loads((here / 'manifest.json').read_text(encoding='utf-8'))
     pkg = man.pop('_package')
     if mode == 'check':
-        print(report(root, man, pkg)[0])
+        text, changed, _, _ = report(root, man, pkg)
+        print(text)
+        # The exact changed lines (2026-12-01: the owner moved the folders and edited paths; these files hold no secrets).
+        import difflib
+        for rel in changed:
+            if Path(rel).suffix.lower() not in TEXT:
+                continue
+            new = (root / rel).read_bytes().replace(b'\r\n', b'\n').lstrip(b'\xef\xbb\xbf').decode('utf-8', 'replace').splitlines()
+            old = (here / 'payload' / rel).read_bytes().replace(b'\r\n', b'\n').lstrip(b'\xef\xbb\xbf').decode('utf-8', 'replace').splitlines()
+            diff = [l for l in difflib.unified_diff(old, new, 'known-good', 'server', n=0, lineterm='') if not l.startswith('@@')][2:]
+            diff = [l[:1] + '  (hidden: looks like a key or password)' if re.search(r'(?i)token|secret|passw|api[_-]?key|bot\d{6,}:', l) else l for l in diff]
+            print(f'\n--- {rel}'); print('\n'.join(diff[:30]) + ('\n  ...' if len(diff) > 30 else ''))
         return 0
     if mode == 'undo':  # put back what repair saved (used automatically when the repaired system does not start)
         bk = Path(sys.argv[4])

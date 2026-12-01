@@ -40,6 +40,15 @@ if (-not $Repair) {
         try { $a = (Get-ScheduledTask -TaskPath $t[0] -TaskName $t[1] -ErrorAction Stop).Actions | Select-Object -First 1
               $more += "  $($t[0])$($t[1]): $($a.Execute) $($a.Arguments)  (in: $($a.WorkingDirectory))" } catch { $more += "  $($t[0])$($t[1]): not found" }
     }
+    $more += '', '[all scheduled tasks with BIM in the name or path]'
+    Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { "$($_.TaskPath)$($_.TaskName)" -match 'BIM' } | ForEach-Object {
+        $a = $_.Actions | Select-Object -First 1; $i = $_ | Get-ScheduledTaskInfo -ErrorAction SilentlyContinue
+        $more += "  $($_.TaskPath)$($_.TaskName) [$($_.State), last result $($i.LastTaskResult)]: $($a.Execute) $($a.Arguments) (in: $($a.WorkingDirectory))" }
+    $more += '', '[python processes of our ports]'
+    Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe' OR Name='cmd.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -match '8797|8798|RUN_LAN|RUN_EXTERNAL' } | ForEach-Object { $more += "  pid $($_.ProcessId): $($_.CommandLine)" }
+    $more += '', '[folders under C:\BIM_Tasks]'
+    Get-ChildItem 'C:\BIM_Tasks' -Directory -ErrorAction SilentlyContinue | ForEach-Object { $more += "  $($_.FullName)" }
     $more += '', '[what answers now]'
     foreach ($port in 8797, 8798) {
         try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 4 "http://127.0.0.1:$port/api/release-health" -ErrorAction Stop; $more += "  $port : $($r.Content)" }
