@@ -30,7 +30,7 @@
   --bim-red:#C8102E;
   /* type ramp (Arabic needs a little more than Fluent's 14px body) */
   --font:BIMSans,"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
-  --fs-cap:13px; --fs-sm:14px; --fs-body:15.5px; --fs-lg:17px; --fs-t3:19px; --fs-t2:22px; --fs-t1:26px; --fs-num:30px;
+  --fs-cap:14px; --fs-sm:15px; --fs-body:16.5px; --fs-lg:18px; --fs-t3:20px; --fs-t2:24px; --fs-t1:28px; --fs-num:32px;  /* +1px 2026-12-01: «الأحرف صغيرة» */
   /* spacing (4px grid), radii, elevation */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
   --r-sm:4px; --r:6px; --r-lg:8px; --r-xl:12px;
@@ -248,16 +248,15 @@ body.ds th.ds-col-wrap{white-space:nowrap}
 body.ds .sticky-table thead th{position:sticky;top:0;z-index:2}
 body.ds td :is(.btn-sm,button){min-height:30px;font-size:var(--fs-sm);padding:0 10px}
 body.ds .ar-date{white-space:nowrap}
-/* /manage edits many fields per row: compact */
-body.ds .manage-table :is(td,th){padding:4px 6px;font-size:var(--fs-sm)}
-body.ds .manage-table :is(input,select){min-height:32px;height:32px;font-size:var(--fs-sm);padding:2px 8px}
-body.ds .manage-table .employee-select{max-width:150px}
-body.ds .manage-table .task-input{min-width:170px}
-body.ds .manage-table input.due{min-width:190px}
-body.ds .manage-table :is(select.st,select.pr){min-width:104px}
-body.ds .manage-table select.rem{min-width:96px}
+/* /manage «تعديل سريع»: one row per task, readable text (owner 2026-12-01: «الأحرف صغيرة وبدها مجهر»), no wide gaps */
+body.ds .manage-table :is(td,th){padding:5px 6px}
+body.ds .manage-table :is(input,select){min-height:36px;height:36px;font-size:var(--fs-body);padding:2px 8px;width:auto}
+body.ds .manage-table .employee-select{width:150px}
+body.ds .manage-table .task-input{width:300px}
+body.ds .manage-table input.due{width:270px}
+body.ds .manage-table :is(select.st,select.pr){width:120px}
 body.ds .manage-table .actions{flex-wrap:nowrap;gap:4px}
-body.ds .manage-table :is(.actions .btn-sm,button){min-height:30px;height:30px;padding:0 8px;font-size:13.5px}
+body.ds .manage-table :is(.actions .btn-sm,button){min-height:34px;height:34px;padding:0 10px;font-size:var(--fs-sm)}
 /* column filter (bim-excel-filter-v2.js) and column width grip (bim-colresize.js) */
 body.ds .bim-column-heading{display:inline-flex;align-items:center;gap:6px}
 body.ds .bim-column-label{font-weight:700}

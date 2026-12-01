@@ -2,18 +2,18 @@
 (()=>{
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const css=document.createElement('style');
-  css.textContent=`.bim-origin{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;margin-inline-end:6px;white-space:nowrap;vertical-align:middle}
+  css.textContent=`.bim-origin{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:14px;font-weight:900;margin-inline-end:6px;white-space:nowrap;vertical-align:middle}
 .bim-origin.manager{background:#fff0f1;color:#c8102e;border:1px solid #f4c8ca}.bim-origin.self{background:#edf4ff;color:#235fbf;border:1px solid #cfe0fb}
 .bim-origin.assigned{background:#f2f4f7;color:#475467;border:1px solid #e1e5ea}.bim-origin.system{background:#f6f6f6;color:#7a8594;border:1px solid #ececec}
-.bim-deleg-note{font-size:12px;color:#667085;margin-top:4px}
+.bim-deleg-note{font-size:14px;color:#667085;margin-top:4px}
 .bim-deleg-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:5000;align-items:center;justify-content:center;padding:16px}
 .bim-deleg-modal.show{display:flex}.bim-deleg-card{background:#fff;border-radius:16px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:16px;box-shadow:0 24px 80px rgba(15,23,42,.25)}
-.bim-deleg-card h2{margin:0 0 10px;font-size:18px}.bim-deleg-card label{display:block;font-size:12px;font-weight:900;color:#475467;margin:10px 0 4px}
+.bim-deleg-card h2{margin:0 0 10px;font-size:18px}.bim-deleg-card label{display:block;font-size:14px;font-weight:900;color:#475467;margin:10px 0 4px}
 .bim-deleg-card select,.bim-deleg-card textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #d8dde5;border-radius:10px;font:inherit}
 .bim-deleg-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.bim-deleg-actions button{min-height:46px;font-weight:900;border-radius:12px;border:0;color:#fff;cursor:pointer}
 html body .bim-deleg-modal .bim-deleg-card .bim-deleg-actions button.tg,html body .bim-deleg-modal .bim-deleg-card .bim-deleg-actions button.tg:hover{background:#229ed9!important;color:#fff!important;border:0!important}html body .bim-deleg-modal .bim-deleg-card .bim-deleg-actions button.wa,html body .bim-deleg-modal .bim-deleg-card .bim-deleg-actions button.wa:hover{background:#1fae54!important;color:#fff!important;border:0!important}.bim-deleg-actions button:disabled{opacity:.45;cursor:not-allowed}
 .bim-deleg-close{float:left;background:transparent;border:0;font-size:22px;cursor:pointer;color:#667085}
-.bim-deleg-preview{white-space:pre-wrap;background:#f7f8fa;border:1px solid #e5e9ef;border-radius:10px;padding:9px;font-size:12px;margin-top:10px}`;
+.bim-deleg-preview{white-space:pre-wrap;background:#f7f8fa;border:1px solid #e5e9ef;border-radius:10px;padding:9px;font-size:14px;margin-top:10px}`;
   document.head.appendChild(css);
 
   window.bimOriginBadge=t=>t&&t.origin?`<span class="bim-origin ${esc(t.origin)}">${esc(t.origin_label)}</span>`:'';
