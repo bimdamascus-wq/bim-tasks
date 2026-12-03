@@ -30,7 +30,7 @@ GROUPS = [
 TABS = {
     'tasks': [('cards', 'بطاقات', '/tasks?view=cards', 'tasks.view'), ('table', 'جدول', '/tasks?view=table', 'tasks.view'),
               ('quick', 'تعديل سريع', '/tasks?view=quick', 'tasks.edit'), ('board', 'لوحة', '/tasks?view=board', 'tasks.view')],
-    'telegram': [('/telegram-center', 'المركز وربط الموظفين', '/telegram-center', None), ('/telegram-groups', 'المجموعات', '/telegram-groups', None)],
+    'telegram': [('/telegram-center', 'المركز وربط الموظفين', '/telegram-center', None), ('/telegram-groups', 'المجموعات', '/telegram-groups', None), ('/telegram-members', 'المجموعات والمشتركين', '/telegram-members', None)],
     'logs': [('/activity-log', 'السجل الشامل', '/activity-log', None), ('/audit', 'سجل التغييرات', '/audit', None)],
     'reports': [('/team-performance', 'أداء الفريق', '/team-performance', None), ('/operations-reports', 'التقارير التشغيلية', '/operations-reports', None),
                 ('/workload', 'عبء العمل', '/workload', None)],  # workload merged here (owner 2026-11-23)
@@ -78,10 +78,10 @@ TITLES = {p: l for _, items in GROUPS for p, l, _ in items}
 PAGE_ICON = {p: ic for _, items in GROUPS for p, _, ic in items}
 PAGE_ICON['/account'] = 'account'
 PAGE_ICON['/settings'] = 'gear'
-TITLES.update({'/settings': 'الإعدادات وباقي الصفحات', '/account': 'حسابي', '/telegram-center': 'Telegram', '/telegram-groups': 'Telegram', 
+TITLES.update({'/settings': 'الإعدادات وباقي الصفحات', '/account': 'حسابي', '/telegram-center': 'Telegram', '/telegram-groups': 'Telegram', '/telegram-members': 'Telegram', 
                '/activity-log': 'السجلات', '/audit': 'السجلات',
                '/team-performance': 'التقارير', '/operations-reports': 'التقارير'})
-for _p in ('/telegram-groups',): PAGE_ICON[_p] = 'send'
+for _p in ('/telegram-groups', '/telegram-members'): PAGE_ICON[_p] = 'send'
 PAGE_ICON.update({'/audit': 'history', '/operations-reports': 'chart'})
 
 

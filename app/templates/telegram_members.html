@@ -1,0 +1,77 @@
+{% extends "base.html" %}{% block content %}
+{# «المجموعات والمشتركين» (owner 2026-12-03): every Telegram group the bot is in and the people known in each.
+   Telegram gives a bot only the member COUNT and the admins; everyone else appears once they write, join or leave. #}
+<main class="al" aria-labelledby="tmTitle">
+  <header class="al-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+    <div>
+      <h1 id="tmTitle">المجموعات والمشتركين</h1>
+      <p>كل مجموعات تلغرام يلي فيها البوت، ومين فيها.</p>
+    </div>
+    <button type="button" id="refresh">🔄 تحديث من تلغرام</button>
+  </header>
+
+  <p class="al-facts" id="facts"></p>
+
+  <div class="al-filters">
+    <label><span>المجموعة</span><select id="fGroup"><option value="">كل المجموعات</option></select></label>
+    <label class="grow"><span>بحث</span><input id="fQ" type="search" placeholder="باسم الشخص أو اليوزر أو الموظف"></label>
+  </div>
+
+  <section class="al-panel" aria-label="المجموعات">
+    <div class="al-table-wrap"><table class="al-table">
+      <thead><tr><th>المجموعة</th><th>عدد الأعضاء</th><th>معروفين بالاسم</th><th>البوت</th><th>آخر رسالة</th></tr></thead>
+      <tbody id="groups"></tbody>
+    </table></div>
+  </section>
+
+  <section class="al-panel" aria-label="المشتركين">
+    <div class="al-table-wrap"><table class="al-table">
+      <thead><tr><th>الاسم</th><th>اليوزر</th><th>المجموعة</th><th>الصفة</th><th>موظف بالنظام</th><th>آخر نشاط</th></tr></thead>
+      <tbody id="people"></tbody>
+    </table></div>
+  </section>
+
+  <section class="al-panel"><h2>ليش في ناس ناقصين؟</h2>
+    <p class="al-note">تلغرام ما بيعطي البوت لائحة كل الأعضاء، بيعطيه بس <b>العدد</b> و<b>المشرفين</b>. باقي الناس بيطلعوا هون أول ما حدا منهن
+      يكتب أي رسالة بالمجموعة، أو ينضاف، أو يطلع. لحتى يشوف البوت كل الرسائل: خليه <b>مشرف</b> بالمجموعة.</p></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+{% endblock %}{% block scripts %}
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLE={creator:'مالك المجموعة',admin:'مشرف',member:'عضو',left:'طلع من المجموعة'};
+const BOT={in:'✅ موجود',removed:'⛔ انشال',error:'⚠️ ما رد'};
+let data={groups:[]};
+function toast(t,bad){const x=$('toast');x.textContent=t;x.className='toast show'+(bad?' err':'');setTimeout(()=>x.className='toast',3500)}
+const day=s=>s?String(s).slice(0,16).replace('T',' '):'—';
+function render(){
+  const gSel=$('fGroup'),cur=gSel.value;
+  gSel.innerHTML='<option value="">كل المجموعات</option>'+data.groups.map(g=>`<option value="${esc(g.chat_id)}">${esc(g.title||g.chat_id)}</option>`).join('');
+  gSel.value=cur;
+  const q=$('fQ').value.trim().toLowerCase(), gs=data.groups.filter(g=>!cur||g.chat_id===cur);
+  $('groups').innerHTML=gs.map(g=>`<tr><td><b>${esc(g.title||g.chat_id)}</b></td><td class="num">${g.member_count??'—'}</td><td class="num">${g.known}</td>
+    <td class="nowrap">${g.bot_status?BOT[g.bot_status]||esc(g.bot_status):'—'}${g.error?`<small>${esc(g.error.slice(0,80))}</small>`:''}</td><td class="nowrap">${day(g.last_seen)}</td></tr>`).join('')
+    ||'<tr><td class="al-empty" colspan="5">لسا ما في مجموعات. البوت بيعرف المجموعة أول ما تنكتب فيها رسالة.</td></tr>';
+  const rows=gs.flatMap(g=>g.members.map(m=>({...m,group:g.title||g.chat_id})))
+    .filter(m=>!q||[m.name,m.username,m.employee].some(v=>String(v||'').toLowerCase().includes(q)));
+  $('people').innerHTML=rows.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.is_bot?' <small>بوت</small>':''}</td><td dir="ltr" class="nowrap">${m.username?'@'+esc(m.username):'—'}</td>
+    <td>${esc(m.group)}</td><td class="nowrap">${ROLE[m.status]||esc(m.status)}</td><td>${esc(m.employee||'—')}</td><td class="nowrap">${day(m.last_seen)}</td></tr>`).join('')
+    ||'<tr><td class="al-empty" colspan="6">ما في أسماء بهالبحث.</td></tr>';
+  const people=new Set(data.groups.flatMap(g=>g.members.filter(m=>m.status!=='left').map(m=>m.user_id)));
+  $('facts').textContent=`${data.groups.length} مجموعة · ${people.size} شخص معروف بالاسم`;
+}
+async function load(){
+  try{const r=await fetch('/api/telegram-members',{cache:'no-store'});if(r.status===401){location.href='/login';return}
+    if(!r.ok)throw new Error('ما قدرنا نحمّل المجموعات');data=await r.json();render()}catch(e){toast(e.message,true)}
+}
+$('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;b.textContent='⏳ عم نسأل تلغرام…';
+  try{const r=await fetch('/api/telegram-members/refresh',{method:'POST'});const x=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(x.detail||'ما قدرنا نحدّث');toast(`✓ ${x.checked} مجموعة تحدّثت`+(x.failed?` · ${x.failed} ما ردّت`:''));await load()}
+  catch(e){toast(e.message,true)}finally{b.disabled=false;b.textContent='🔄 تحديث من تلغرام'}};
+$('fGroup').onchange=render;$('fQ').oninput=render;
+load();
+})();
+</script>
+{% endblock %}

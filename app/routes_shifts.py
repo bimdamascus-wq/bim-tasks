@@ -10,6 +10,7 @@ from datetime import datetime, timedelta
 from fastapi import HTTPException, Request
 from fastapi.responses import HTMLResponse
 from .db import connect
+from . import tg_directory
 from .security import now
 from .telegram_queue import send_resilient as send
 from .main import (
@@ -123,6 +124,25 @@ def _next_group_send_at(r, now=None):
     return result
 
 # ---------- Telegram Groups / Phase 3 ----------
+@app.get('/telegram-members', response_class=HTMLResponse)
+def telegram_members_page(req:Request):
+    need(req,'employees.edit')
+    return templates.TemplateResponse(request=req,name='telegram_members.html',context=ctx(req,'المجموعات والمشتركين'))
+
+@app.get('/api/telegram-members')
+def api_telegram_members(req:Request):
+    need(req,'employees.edit'); c=connect()
+    try: return tg_directory.page_data(c)
+    finally: c.close()
+
+@app.post('/api/telegram-members/refresh')
+def api_telegram_members_refresh(req:Request):
+    need(req,'employees.edit'); c=connect()
+    try:
+        ok,failed=tg_directory.refresh(c); c.commit()
+        return {'ok':True,'checked':ok,'failed':failed}
+    finally: c.close()
+
 @app.get('/telegram-groups', response_class=HTMLResponse)
 def telegram_groups_page(req:Request):
     need(req,'employees.edit')

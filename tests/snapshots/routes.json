@@ -356,6 +356,7 @@
      "/team-performance": "str",
      "/telegram-center": "str",
      "/telegram-groups": "str",
+     "/telegram-members": "str",
      "/template-library": "str",
      "/users": "str",
      "/workload": "str"
@@ -1077,6 +1078,13 @@
   },
   "boss /api/telegram-groups": {
    "shape": [],
+   "status": 200,
+   "type": "application/json"
+  },
+  "boss /api/telegram-members": {
+   "shape": {
+    "groups": []
+   },
    "status": 200,
    "type": "application/json"
   },
@@ -2525,6 +2533,48 @@
    "title": "بيم دمشق | مجموعات Telegram",
    "type": "text/html"
   },
+  "boss /telegram-members": {
+   "assets": [
+    "/static/bim-ds.css",
+    "/static/bim-ui-v510.js",
+    "/static/bim-reminder.js",
+    "/static/bim-delegate.js",
+    "/static/bim-v81-center-ar.js",
+    "/static/bim-arabic-date-labels-v1.js",
+    "/static/bim-activity.js",
+    "/static/bim-excel-filter-v2.js",
+    "/static/bim-colresize.js",
+    "/static/bim-shell.js",
+    "/static/bim-logo-trim.png",
+    "/static/record-management.js"
+   ],
+   "ids": [
+    "dsBell",
+    "dsBellAll",
+    "dsBellBtn",
+    "dsBellCount",
+    "dsBellList",
+    "dsBellPanel",
+    "dsMain",
+    "dsMenu",
+    "dsSearch",
+    "dsShade",
+    "dsSide",
+    "dsState",
+    "dsToday",
+    "fGroup",
+    "fQ",
+    "facts",
+    "groups",
+    "people",
+    "refresh",
+    "tmTitle",
+    "toast"
+   ],
+   "status": 200,
+   "title": "بيم دمشق | المجموعات والمشتركين",
+   "type": "text/html"
+  },
   "boss /template-library": {
    "assets": [
     "/static/bim-ds.css",
@@ -3039,6 +3089,7 @@
      "/team-performance": "str",
      "/telegram-center": "str",
      "/telegram-groups": "str",
+     "/telegram-members": "str",
      "/template-library": "str",
      "/users": "str",
      "/workload": "str"
@@ -3760,6 +3811,13 @@
   },
   "dep /api/telegram-groups": {
    "shape": [],
+   "status": 200,
+   "type": "application/json"
+  },
+  "dep /api/telegram-members": {
+   "shape": {
+    "groups": []
+   },
    "status": 200,
    "type": "application/json"
   },
@@ -5208,6 +5266,48 @@
    "title": "بيم دمشق | مجموعات Telegram",
    "type": "text/html"
   },
+  "dep /telegram-members": {
+   "assets": [
+    "/static/bim-ds.css",
+    "/static/bim-ui-v510.js",
+    "/static/bim-reminder.js",
+    "/static/bim-delegate.js",
+    "/static/bim-v81-center-ar.js",
+    "/static/bim-arabic-date-labels-v1.js",
+    "/static/bim-activity.js",
+    "/static/bim-excel-filter-v2.js",
+    "/static/bim-colresize.js",
+    "/static/bim-shell.js",
+    "/static/bim-logo-trim.png",
+    "/static/record-management.js"
+   ],
+   "ids": [
+    "dsBell",
+    "dsBellAll",
+    "dsBellBtn",
+    "dsBellCount",
+    "dsBellList",
+    "dsBellPanel",
+    "dsMain",
+    "dsMenu",
+    "dsSearch",
+    "dsShade",
+    "dsSide",
+    "dsState",
+    "dsToday",
+    "fGroup",
+    "fQ",
+    "facts",
+    "groups",
+    "people",
+    "refresh",
+    "tmTitle",
+    "toast"
+   ],
+   "status": 200,
+   "title": "بيم دمشق | المجموعات والمشتركين",
+   "type": "text/html"
+  },
   "dep /template-library": {
    "assets": [
     "/static/bim-ds.css",
@@ -5949,6 +6049,13 @@
    "status": 403,
    "type": "application/json"
   },
+  "member /api/telegram-members": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
   "member /api/telegram-queue": {
    "shape": {
     "detail": "str"
@@ -6423,6 +6530,13 @@
    "type": "application/json"
   },
   "member /telegram-groups": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
+  "member /telegram-members": {
    "shape": {
     "detail": "str"
    },
@@ -7255,6 +7369,13 @@
    "status": 403,
    "type": "application/json"
   },
+  "samer /api/telegram-members": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
   "samer /api/telegram-queue": {
    "shape": {
     "detail": "str"
@@ -8007,6 +8128,13 @@
    "status": 403,
    "type": "application/json"
   },
+  "samer /telegram-members": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
   "samer /template-library": {
    "shape": {
     "detail": "str"
@@ -8136,6 +8264,7 @@
   "GET /api/team-performance team_performance",
   "GET /api/team-performance.csv team_performance_csv",
   "GET /api/telegram-groups api_telegram_groups",
+  "GET /api/telegram-members api_telegram_members",
   "GET /api/telegram-queue telegram_queue_list",
   "GET /api/telegram-report.csv telegram_report_csv",
   "GET /api/telegram/status telegram_status_api",
@@ -8188,6 +8317,7 @@
   "GET /team-performance team_performance_page",
   "GET /telegram-center telegram_center_page",
   "GET /telegram-groups telegram_groups_page",
+  "GET /telegram-members telegram_members_page",
   "GET /template-library library_page",
   "GET /users users_page",
   "GET /v2 <lambda>",
@@ -8259,6 +8389,7 @@
   "POST /api/telegram-groups add_telegram_group",
   "POST /api/telegram-groups/{gid}/link-code telegram_group_link_code",
   "POST /api/telegram-groups/{gid}/unlink telegram_group_unlink",
+  "POST /api/telegram-members/refresh api_telegram_members_refresh",
   "POST /api/telegram-queue/retry-failed telegram_queue_retry_failed",
   "POST /api/telegram-queue/{qid}/retry telegram_queue_retry",
   "POST /api/telegram/setup-webhook telegram_setup_webhook",

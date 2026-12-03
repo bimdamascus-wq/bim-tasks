@@ -177,7 +177,7 @@ PAGE_PERMS={
  '/manage':'tasks.edit','/my-team':'tasks.edit','/alerts':'tasks.edit','/follow':'tasks.edit',
  '/employees':'employees.view',
  '/recurring':'recurring.view',
- '/telegram-center':'employees.edit','/telegram-groups':'employees.edit',
+ '/telegram-center':'employees.edit','/telegram-groups':'employees.edit','/telegram-members':'employees.edit',
  '/shift-center':'employees.edit','/automation-center':'employees.edit',
  '/audit':'audit.view','/activity-log':'audit.view',
  '/team-performance':'reports.team',
