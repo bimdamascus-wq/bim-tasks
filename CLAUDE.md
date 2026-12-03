@@ -550,3 +550,18 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   OPEN (his real complaint): pages still have different structures. Proposed: one page pattern (title + actions bar +
   filter bar + one list/table) applied to the 6 most-used pages, shown as pictures first.
 - Session 13 ended 2026-12-03. Next: docs/handoff/SESSION_14.md (package `readable` waiting; then one page structure).
+
+## Session 14 (2026-12-03) — branch `claude/clever-euler-1t9t6h` (from claude/blissful-hypatia-k8x8yn)
+- No status report yet; `readable` still not confirmed. `main` NOT moved.
+- Owner: «طلبت فلترة تصاعدي وتنازلي بمراجعة المشتريات، بدي ياها بكل النظام». Purchases live in the OTHER system
+  «الصندوق الموحد» (repo bimdamascus-wq/bim-unified, its handoff docs/NEXT-AR.md). Done there on branch
+  `claude/clever-euler-1t9t6h` (from its claude/relaxed-johnson-zzaz04): 1.18.0 = click any column header to sort
+  asc/desc in every table; package dist/BIM_Unified_v1.18.0.zip (+ UPDATE_1.18.0_AR.txt, install with UPDATE.bat).
+  Here, tables already had sort in the filter menu (bim-excel-filter-v2.js) but Arabic-rendered dates
+  (bim-v81-center-ar.js) and «1,250»/Arabic digits sorted as words — fixed.
+- Owner: a page listing all Telegram groups and their members. /telegram-members (tab next to /telegram-groups,
+  employees.edit; app/tg_directory.py, tables tg_chats / tg_chat_members, webhook `observe`, button «تحديث من تلغرام»
+  = getChat + getChatMemberCount + getChatAdministrators). Telegram has NO API to list all members: the page shows
+  count vs known; people appear when they write/join/leave (bot must see group messages: admin or privacy off).
+- Package `tg_members` (commit ed54bbd, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab; cumulative incl. readable,
+  48 files) — NOT confirmed.
