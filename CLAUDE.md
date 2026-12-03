@@ -549,3 +549,4 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   BASE 19bd207, also 7fd54cb/91b4408; cumulative incl. fix_arabic + home_alerts) — NOT confirmed.
   OPEN (his real complaint): pages still have different structures. Proposed: one page pattern (title + actions bar +
   filter bar + one list/table) applied to the 6 most-used pages, shown as pictures first.
+- Session 13 ended 2026-12-03. Next: docs/handoff/SESSION_14.md (package `readable` waiting; then one page structure).
