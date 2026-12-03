@@ -557,6 +557,8 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   «الصندوق الموحد» (repo bimdamascus-wq/bim-unified, its handoff docs/NEXT-AR.md). Done there on branch
   `claude/clever-euler-1t9t6h` (from its claude/relaxed-johnson-zzaz04): 1.18.0 = click any column header to sort
   asc/desc in every table; package dist/BIM_Unified_v1.18.0.zip (+ UPDATE_1.18.0_AR.txt, install with UPDATE.bat).
+  WITHDRAWN 09:12: the unified box's own conversation pushed its 1.18.0 (7146287, sort + Excel filters, superset) to
+  claude/relaxed-johnson-zzaz04 at the same time; bim-unified#2 closed, owner told to install THAT package, not ours.
   Here, tables already had sort in the filter menu (bim-excel-filter-v2.js) but Arabic-rendered dates
   (bim-v81-center-ar.js) and «1,250»/Arabic digits sorted as words — fixed.
 - Owner: a page listing all Telegram groups and their members. /telegram-members (tab next to /telegram-groups,
