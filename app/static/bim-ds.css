@@ -631,12 +631,22 @@ body.ds .al-acts button{height:32px!important;min-height:32px!important;padding:
 .al-note{color:var(--v-soft);font-size:14px;margin:8px 0 0}
 .al-link{display:inline-block;margin-top:8px;font-size:14px}
 .al-steps{margin:8px 0 0;padding-inline-start:20px;line-height:1.9}
-.al .soft{color:var(--v-soft)}
+#al .soft{color:var(--v-soft)}
 .al-dlg{border:1px solid var(--v-line);border-radius:var(--r-lg);padding:20px;width:min(520px,92vw)}
 .al-dlg textarea{width:100%;box-sizing:border-box;margin:8px 0}
 .al-dlg-actions{display:flex;gap:8px;justify-content:flex-end}
 @media (max-width:1100px){.al-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* alerts inside the workbench rail: the state buttons become a vertical list */
+body.ds .wb-rail .al-states{flex-direction:column;flex-wrap:nowrap;gap:0}
+body.ds .wb-rail .al-states button.ghost{border:0!important;border-radius:var(--r-sm)!important;height:34px;min-height:34px;justify-content:space-between;background:transparent!important}
+body.ds .wb-rail .al-states button.ghost.on{background:var(--brand-bg)!important;color:var(--brand-ink)!important;box-shadow:inset -3px 0 0 var(--brand)}
+body.ds .wb-rail .al-filters{flex-direction:column;align-items:stretch}
+body.ds .wb-rail .al-filters :is(select,input){min-width:0;height:auto}
+body.ds .ph .al-facts{font-size:var(--fs-sm);color:var(--ink-3);max-width:60ch}
+body.ds details.sheet>summary{cursor:pointer;list-style:none}
+body.ds details.sheet:not([open])>summary{border-bottom:0}
+body.ds .sheet--wide{width:auto}
 /* ===== «المتابعة» one-screen follow-up (owner 2026-11-23: «بضيع»، «كبسات كتير»، «الشاشة مليانة») =====
    Ids win over the theme's long button:not() chains; colours on buttons are !important for the same reason. */
 #fw{--f-paper:var(--paper);--f-ink:var(--ink);--f-ink2:var(--ink-2);--f-soft:var(--ink-3);--f-line:var(--line);--f-line2:var(--line-2);--f-act:var(--brand);--f-act-bg:var(--brand-bg);

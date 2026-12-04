@@ -1,43 +1,30 @@
 {% extends "base.html" %}{% block content %}
 {# «التنبيهات» (owner 2026-11-23): everything about the Telegram «تنبيه» alerts on one page, with the old bot's options:
    قيد المعالجة، بانتظار رد، تم الحل، إعادة فتح، سبب المشكلة; counts, groups, message authors, time to solve. #}
-<main class="al" id="al" aria-labelledby="alTitle">
-  <header class="al-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-    <div>
-      <h1 id="alTitle">التنبيهات</h1>
-      <p>كل ما حدا مسموحله يعمل Reply بكلمة «تنبيه» على رسالة بمجموعة تلغرام، بينسجّل هون.</p>
-    </div>
-  </header>
-
-  <nav class="al-states" id="states" aria-label="فلترة حسب الحالة"></nav>
-  <p class="al-facts" id="facts"></p>
-
-  <div class="al-filters">
-    <label><span>المجموعة</span><select id="fGroup"><option value="">كل المجموعات</option></select></label>
-    <label class="grow"><span>بحث</span><input id="fQ" type="search" placeholder="بنص الرسالة، صاحبها، السبب أو يلي سجّلته"></label>
-  </div>
-
-  <div class="al-grid">
-    <section class="al-panel" aria-label="لائحة التنبيهات">
+<main class="wb wb--insp" id="al" aria-labelledby="alTitle">
+  <header class="ph"><div class="ph-t"><h1 id="alTitle">التنبيهات</h1><p>كل ما حدا مسموحله يعمل Reply بكلمة «تنبيه» على رسالة بمجموعة تلغرام، بينسجّل هون.</p></div><p class="al-facts ph-act" id="facts"></p></header>
+  <aside class="wb-rail">
+    <section class="rbox"><h3>الحالة</h3><nav class="al-states rlist" id="states" aria-label="فلترة حسب الحالة"></nav></section>
+    <section class="rbox"><h3>تصفية</h3><div class="rb al-filters"><label><span>المجموعة</span><select id="fGroup"><option value="">كل المجموعات</option></select></label><label class="grow"><span>بحث</span><input id="fQ" type="search" placeholder="بنص الرسالة، صاحبها، السبب أو يلي سجّلته"></label></div></section>
+  </aside>
+  <section class="wb-main" aria-label="لائحة التنبيهات"><div class="sheet sheet--wide"><div class="sheet-bar"><h2>لائحة التنبيهات</h2></div>
       <div class="al-table-wrap">
         <table class="al-table">
           <thead><tr><th>التنبيه</th><th>الحالة</th><th>الإجراءات</th><th>المجموعة وصاحب الرسالة</th><th>الرسالة</th><th>المسؤول</th><th>سبب المشكلة</th><th>آلية الحل</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
-      </div>
-    </section>
-
-    <aside class="al-side">
-      <section class="al-panel"><h2>أكتر المجموعات تنبيهات</h2><ol class="al-top" id="topGroups"></ol></section>
-      <section class="al-panel"><h2>أكتر أصحاب رسائل عليها تنبيه</h2><ol class="al-top" id="topAuthors"></ol>
-        <p class="al-note">صاحب الرسالة مو بالضرورة هو المتسبب. المتسبب الحقيقي بيتكتب بـ«سبب المشكلة».</p></section>
-      <section class="al-panel"><h2>مين بيقدر يسجّل تنبيه</h2><p id="who" class="al-note"></p>
-        <a class="al-link" href="/telegram-groups">تغيير الأسماء من إعدادات مجموعة المتابعة</a></section>
-      <section class="al-panel"><h2>لحتى يشتغل بالمجموعات</h2>
-        <ol class="al-steps"><li>ضيف البوت تبعنا عالمجموعة.</li><li>من @BotFather اكتب <code dir="ltr">/setprivacy</code> واختار <b>Disable</b>.</li><li>شيل البوت من المجموعة وضيفه من جديد.</li></ol></section>
-      <section class="al-panel"><h2>المسؤول وآلية الحل</h2><p class="al-note">بيتحددوا من البوت: بكرت التنبيه بالخاص في زر «👤 المسؤول» (قائمة أسماء فيها بحث و«➕ إضافة اسم») وزر «🛠 آلية الحل». إذا ما انختار حدا، المسؤول هو صاحب الرسالة.</p></section>
-    </aside>
-  </div>
+      </div></div>
+  </section>
+  <aside class="wb-insp al-side">
+      <section class="sheet"><div class="sheet-bar"><h2>أكتر المجموعات تنبيهات</h2></div><div class="sheet-body"><ol class="al-top" id="topGroups"></ol></div></section>
+      <section class="sheet"><div class="sheet-bar"><h2>أكتر أصحاب رسائل عليها تنبيه</h2></div><div class="sheet-body"><ol class="al-top" id="topAuthors"></ol>
+        <p class="al-note">صاحب الرسالة مو بالضرورة هو المتسبب. المتسبب الحقيقي بيتكتب بـ«سبب المشكلة».</p></div></section>
+      <details class="sheet"><summary class="sheet-bar"><h2>مين بيقدر يسجّل تنبيه</h2></summary><div class="sheet-body"><p id="who" class="al-note"></p>
+        <a class="al-link" href="/telegram-groups">تغيير الأسماء من إعدادات مجموعة المتابعة</a></div></details>
+      <details class="sheet"><summary class="sheet-bar"><h2>لحتى يشتغل بالمجموعات</h2></summary><div class="sheet-body">
+        <ol class="al-steps"><li>ضيف البوت تبعنا عالمجموعة.</li><li>من @BotFather اكتب <code dir="ltr">/setprivacy</code> واختار <b>Disable</b>.</li><li>شيل البوت من المجموعة وضيفه من جديد.</li></ol></div></details>
+      <details class="sheet"><summary class="sheet-bar"><h2>المسؤول وآلية الحل</h2></summary><div class="sheet-body"><p class="al-note">بيتحددوا من البوت: بكرت التنبيه بالخاص في زر «👤 المسؤول» (قائمة أسماء فيها بحث و«➕ إضافة اسم») وزر «🛠 آلية الحل». إذا ما انختار حدا، المسؤول هو صاحب الرسالة.</p></div></details>
+  </aside>
 
   <dialog id="reasonDlg" class="al-dlg"><form method="dialog">
     <h2>تعديل التنبيه</h2><p id="reasonFor"></p>
