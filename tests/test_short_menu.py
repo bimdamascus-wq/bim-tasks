@@ -15,7 +15,7 @@ def test_every_page_is_in_menu_or_settings(env):
         page = cl.get('/settings')
         assert page.status_code == 200
         side = set(_hrefs(page.text, 'ds-nav', 'ds-user'))
-        hub = set(_hrefs(page.text, '<main class="hub"', None))
+        hub = set(_hrefs(page.text, 'aria-labelledby="hubTitle"', None))
         # what the account could open from the old long menu
         me = env['m']
         c = me.connect()

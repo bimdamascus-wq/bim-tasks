@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block content %}
 {# «الإعدادات» (owner 2026-11-10: too many pages in the menu). Every page that is not in the short menu, in the
    old menu groups; nothing was removed. Built by shell_nav.hub() with the same permission rules as the menu. #}
-<main class="wb hub" aria-labelledby="hubTitle">
+<main class="hub wb" aria-labelledby="hubTitle">
   <header class="ph"><div class="ph-t"><h1 id="hubTitle">الإعدادات وباقي الصفحات</h1><p>الصفحات يلي بتستعملها كل يوم موجودة بالقائمة. هون كل الباقي.</p></div>
     <div class="ph-facts"><div><b>{{ hub|map(attribute=1)|map('length')|sum }}</b><span>صفحة</span></div><div><b>{{ hub|length }}</b><span>مجموعة</span></div></div>
     <div class="ph-act"><input id="hubQ" type="search" placeholder="ابحث عن صفحة…" aria-label="ابحث عن صفحة" style="min-width:260px"></div></header>
