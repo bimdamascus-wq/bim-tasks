@@ -262,6 +262,7 @@ body.ds .cfg-sec>header{padding:var(--s4);border-inline-end:1px solid var(--line
 body.ds .cfg-sec>header h2{font-size:var(--fs-body);margin:0 0 4px}
 body.ds .cfg-sec>header p{font-size:var(--fs-sm);color:var(--ink-3);margin:0;line-height:1.6}
 body.ds .cfg-sec>.cb{padding:var(--s4);min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+body.ds .tc-form{grid-template-columns:1fr 1fr}
 body.ds .cfg-sec .form-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 body.ds .cfg-sec .cb>.toolbar{justify-content:flex-start}
 /* analysis grid (reports): wide sheet + side summaries */

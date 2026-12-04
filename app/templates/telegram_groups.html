@@ -1,15 +1,24 @@
 {% extends "base.html" %}
 {% block content %}{% if 'users.manage' in permissions %}<p class="ds-lifecycle"><a href="/record-management?entity=telegram_groups">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
-<main class="page-shell">
-<section class="page-title">
-  <div><h1>مجموعات Telegram</h1><p>ربط مجموعات الأقسام وإدارة الرسائل والتذكيرات الجماعية المجدولة.</p></div>
-  <div class="toolbar"><button onclick="openGroup()">＋ مجموعة</button><button class="btn-light" onclick="openReminder()">＋ تذكير جماعي</button></div>
+<main class="wb wb--rec">
+<header class="ph"><div class="ph-t"><h1>مجموعات Telegram</h1><p>ربط مجموعات الأقسام وإدارة الرسائل والتذكيرات الجماعية المجدولة.</p></div>
+ <div class="ph-facts"><div><b id="kGroups">0</b><span>المجموعات</span></div><div class="ok"><b id="kLinked">0</b><span>المربوطة</span></div><div><b id="kReminders">0</b><span>التذكيرات الفعالة</span></div></div>
+ <div class="ph-act"><button onclick="openGroup()">＋ مجموعة</button><button class="btn-light" onclick="openReminder()">＋ تذكير جماعي</button></div></header>
+<section class="wb-main">
+<div class="sheet"><div class="sheet-bar"><h2>المجموعات</h2></div><div class="scroll-box"><table class="sticky-table">
+<thead><tr><th>الاسم</th><th>القسم</th><th>Telegram</th><th>التذكيرات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+<tbody id="groupsBody"></tbody></table></div></div>
+<div class="sheet"><div class="sheet-bar"><h2>التذكيرات الجماعية</h2></div><div class="scroll-box"><table class="sticky-table">
+<thead><tr><th>المجموعة</th><th>العنوان</th><th>التكرار</th><th>الوقت</th><th>آخر إرسال</th><th>الإرسال القادم</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+<tbody id="remBody"></tbody></table></div></div>
+<details class="sheet"><summary class="sheet-bar"><h2>آخر عمليات الإرسال</h2></summary><div class="scroll-box"><table class="sticky-table">
+<thead><tr><th>الوقت</th><th>المجموعة</th><th>التذكير</th><th>الحالة</th><th>الخطأ</th></tr></thead>
+<tbody id="logBody"></tbody></table></div></details>
 </section>
-
-<section class="panel" id="fuPanel">
-<h2>👀 مجموعة المتابعة</h2>
+<aside class="wb-insp">
+<section class="sheet" id="fuPanel"><div class="sheet-bar"><h2>👀 مجموعة المتابعة</h2><span class="grow"></span><b id="fuState"></b></div><div class="sheet-body">
 <p style="margin:0 0 10px">كل ما يصل للموظف أو يراه المدير عن المهمة يُرسل أيضاً إلى هذه المجموعة: المهام الجديدة، كل تغيير حالة، المشاكل والتعليقات، المرفقات، التعديلات، النقل، الأرشفة، التأخير، التذكيرات، وقائمة الصباح. أعضاء المجموعة يتابعون ويذكّرون فقط (زر «🔔 ذكّر الموظف») ولا يغيّرون حالة المهمة.</p>
-<div class="form-grid">
+<div class="form-grid tc-form">
  <div class="field"><label>المجموعة</label><select id="fuGroup"></select><small>يجب أن تكون مربوطة بـ Telegram (زر «🔗 ربط المجموعة» في الجدول أدناه).</small></div>
  <div class="field"><label>الحالة</label><select id="fuEnabled"><option value="1">مفعّلة</option><option value="0">موقوفة</option></select></div>
  <div class="field"><label>وقت قائمة الصباح</label><input id="fuDigestTime" type="time" value="09:00"></div>
@@ -24,39 +33,9 @@
    <div id="fuReminders" style="max-height:200px;overflow:auto;border:1px solid #d8dde4;border-radius:8px;padding:10px;display:flex;flex-wrap:wrap;gap:4px 18px"></div>
    <small>البقية يرون كل شيء ولا يستطيعون التذكير أو التعليق. للتعليق: «رد / Reply» على بطاقة المهمة في المجموعة. يجب أن يكون الشخص مربوطاً بـ Telegram في النظام.</small></div>
 </div>
-<div class="toolbar" style="justify-content:flex-end;margin-top:10px"><span id="fuState" style="margin-inline-end:auto"></span><button class="btn-light" onclick="digestNow()">📋 أرسل قائمة المهام الآن</button><button onclick="saveFollowup()">حفظ</button></div>
-</section>
-
-<div class="kpi-grid">
-  <div class="kpi"><span>المجموعات</span><b id="kGroups">0</b></div>
-  <div class="kpi"><span>المربوطة</span><b id="kLinked">0</b></div>
-  <div class="kpi"><span>التذكيرات الفعالة</span><b id="kReminders">0</b></div>
-</div>
-
-<section class="panel">
-<h2>المجموعات</h2>
-<div class="scroll-box"><table class="sticky-table">
-<thead><tr><th>الاسم</th><th>القسم</th><th>Telegram</th><th>التذكيرات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-<tbody id="groupsBody"></tbody>
-</table></div>
-</section>
-
-<section class="panel">
-<h2>التذكيرات الجماعية</h2>
-<div class="scroll-box"><table class="sticky-table">
-<thead><tr><th>المجموعة</th><th>العنوان</th><th>التكرار</th><th>الوقت</th><th>آخر إرسال</th><th>الإرسال القادم</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-<tbody id="remBody"></tbody>
-</table></div>
-</section>
-
-<section class="panel">
-<h2>آخر عمليات الإرسال</h2>
-<div class="scroll-box"><table class="sticky-table">
-<thead><tr><th>الوقت</th><th>المجموعة</th><th>التذكير</th><th>الحالة</th><th>الخطأ</th></tr></thead>
-<tbody id="logBody"></tbody>
-</table></div>
-</section>
-</main>
+<div class="toolbar" style="justify-content:flex-end;margin-top:10px"><button class="btn-light" onclick="digestNow()">📋 أرسل قائمة المهام الآن</button><button onclick="saveFollowup()">حفظ</button></div>
+</div></section>
+</aside></main>
 
 <div class="modal-backdrop" id="groupModal"><div class="modal-card">
 <div class="modal-head"><h2 id="groupTitle">مجموعة جديدة</h2><button class="xbtn btn-light" onclick="closeGroup()">×</button></div>
@@ -115,7 +94,7 @@ async function load(){
         <button class="btn-sm btn-light" onclick="linkGroup(${g.id})">🔗 ${g.chat_id?'ربط جديد':'ربط المجموعة'}</button>
         ${g.chat_id?`<button class="btn-sm btn-light" onclick="unlinkGroup(${g.id})">⛓️‍💥 فك الربط</button>`:''}
         <button class="btn-sm btn-light" onclick="deleteGroup(${g.id})">🗑️</button>
-      </div></td></tr>`).join('');
+      </div></td></tr>`).join('')||'<tr><td colspan="6" class="muted-mini">لا توجد مجموعات بعد. اضغط «＋ مجموعة».</td></tr>';
     $('remBody').innerHTML=rems.map(r=>`<tr>
       <td>${bimEsc(r.group_name)}</td><td>${bimEsc(r.title||'—')}</td><td>${bimEsc(r.recurrence_type)}</td>
       <td>${bimEsc(r.send_time||r.specific_at||'—')}</td><td>${bimEsc(r.last_sent_at||'—')}</td>
@@ -123,7 +102,7 @@ async function load(){
         <button class="btn-sm" onclick="editReminder(${r.id})">✏️ تعديل</button>
         <button class="btn-sm btn-light" onclick="toggleReminder(${r.id},${r.is_active?0:1})">${r.is_active?'⏸️ إيقاف':'▶️ تفعيل'}</button>
         <button class="btn-sm btn-light" onclick="deleteReminder(${r.id})">🗑️</button>
-      </div></td></tr>`).join('');
+      </div></td></tr>`).join('')||'<tr><td colspan="8" class="muted-mini">لا توجد تذكيرات جماعية.</td></tr>';
     $('logBody').innerHTML=logs.map(x=>`<tr><td>${bimEsc(x.sent_at||x.created_at||'—')}</td>
       <td>${bimEsc(x.group_name||'—')}</td><td>${bimEsc(x.reminder_title||'—')}</td>
       <td>${x.status==='sent'?'✅ تم':'❌ '+bimEsc(x.status)}</td><td>${bimEsc(x.error||'—')}</td></tr>`).join('');

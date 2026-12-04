@@ -1,39 +1,24 @@
 {% extends "base.html" %}{% block content %}
 {# «المجموعات والمشتركين» (owner 2026-12-03): every Telegram group the bot is in and the people known in each.
    Telegram gives a bot only the member COUNT and the admins; everyone else appears once they write, join or leave. #}
-<main class="al" aria-labelledby="tmTitle">
-  <header class="al-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-    <div>
-      <h1 id="tmTitle">المجموعات والمشتركين</h1>
-      <p>كل مجموعات تلغرام يلي فيها البوت، ومين فيها.</p>
-    </div>
-    <button type="button" id="refresh">🔄 تحديث من تلغرام</button>
-  </header>
-
-  <p class="al-facts" id="facts"></p>
-
-  <div class="al-filters">
-    <label><span>المجموعة</span><select id="fGroup"><option value="">كل المجموعات</option></select></label>
-    <label class="grow"><span>بحث</span><input id="fQ" type="search" placeholder="باسم الشخص أو اليوزر أو الموظف"></label>
-  </div>
-
-  <section class="al-panel" aria-label="المجموعات">
-    <div class="al-table-wrap"><table class="al-table">
-      <thead><tr><th>المجموعة</th><th>عدد الأعضاء</th><th>معروفين بالاسم</th><th>البوت</th><th>آخر رسالة</th></tr></thead>
-      <tbody id="groups"></tbody>
-    </table></div>
-  </section>
-
-  <section class="al-panel" aria-label="المشتركين">
-    <div class="al-table-wrap"><table class="al-table">
+<main class="wb" id="al" aria-labelledby="tmTitle">
+  <header class="ph"><div class="ph-t"><h1 id="tmTitle">المجموعات والمشتركين</h1><p>كل مجموعات تلغرام يلي فيها البوت، ومين فيها.</p></div>
+    <div class="ph-facts" id="facts"></div>
+    <div class="ph-act"><button type="button" id="refresh">🔄 تحديث من تلغرام</button></div></header>
+  <aside class="wb-rail">
+    <section class="rbox"><h3>بحث</h3><div class="rb"><input id="fQ" type="search" placeholder="باسم الشخص أو اليوزر أو الموظف" aria-label="بحث"></div></section>
+    <section class="rbox"><h3>المجموعة</h3><select id="fGroup" hidden><option value="">كل المجموعات</option></select><nav class="rlist" id="gRail"></nav></section>
+  <details class="rbox"><summary ><h3>ليش في ناس ناقصين؟</h3></summary><p class="rb" style="margin:0">تلغرام ما بيعطي البوت لائحة كل الأعضاء، بيعطيه بس <b>العدد</b> و<b>المشرفين</b>. باقي الناس بيطلعوا هون أول ما حدا منهن
+      يكتب أي رسالة بالمجموعة، أو ينضاف، أو يطلع. لحتى يشوف البوت كل الرسائل: خليه <b>مشرف</b> بالمجموعة.</p></details>
+  </aside>
+  <section class="wb-main">
+    <section class="sheet"><div class="sheet-bar"><h2>المجموعات</h2></div><div class="scroll-box"><table class="sticky-table">
+      <thead><tr><th>المجموعة</th><th>الأعضاء</th><th>معروفين</th><th>البوت</th><th>آخر رسالة</th></tr></thead>
+      <tbody id="groups"></tbody></table></div></section>
+<div class="sheet"><div class="sheet-bar"><h2>المشتركين</h2><small id="pCount"></small></div>
+    <div class="scroll-box"><table class="sticky-table">
       <thead><tr><th>الاسم</th><th>اليوزر</th><th>المجموعة</th><th>الصفة</th><th>موظف بالنظام</th><th>آخر نشاط</th></tr></thead>
-      <tbody id="people"></tbody>
-    </table></div>
-  </section>
-
-  <section class="al-panel"><h2>ليش في ناس ناقصين؟</h2>
-    <p class="al-note">تلغرام ما بيعطي البوت لائحة كل الأعضاء، بيعطيه بس <b>العدد</b> و<b>المشرفين</b>. باقي الناس بيطلعوا هون أول ما حدا منهن
-      يكتب أي رسالة بالمجموعة، أو ينضاف، أو يطلع. لحتى يشوف البوت كل الرسائل: خليه <b>مشرف</b> بالمجموعة.</p></section>
+      <tbody id="people"></tbody></table></div></div></section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 {% endblock %}{% block scripts %}
@@ -60,7 +45,8 @@ function render(){
     <td>${esc(m.group)}</td><td class="nowrap">${ROLE[m.status]||esc(m.status)}</td><td>${esc(m.employee||'—')}</td><td class="nowrap">${day(m.last_seen)}</td></tr>`).join('')
     ||'<tr><td class="al-empty" colspan="6">ما في أسماء بهالبحث.</td></tr>';
   const people=new Set(data.groups.flatMap(g=>g.members.filter(m=>m.status!=='left').map(m=>m.user_id)));
-  $('facts').textContent=`${data.groups.length} مجموعة · ${people.size} شخص معروف بالاسم`;
+  bimFacts($('facts'),[{n:data.groups.length,label:'مجموعة'},{n:people.size,label:'شخص معروف بالاسم'}]);$('pCount').textContent=bimArDigits(rows.length)+' اسم';
+  bimRail($('gRail'),[{v:'',label:'كل المجموعات',n:data.groups.reduce((a,g)=>a+g.members.length,0)},...data.groups.map(g=>({v:g.chat_id,label:g.title||g.chat_id,n:g.members.length,cls:g.bot_status&&g.bot_status!=='in'?'late':''}))],cur,v=>{gSel.value=v;render()});
 }
 async function load(){
   try{const r=await fetch('/api/telegram-members',{cache:'no-store'});if(r.status===401){location.href='/login';return}
