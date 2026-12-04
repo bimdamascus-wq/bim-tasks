@@ -3,19 +3,17 @@
    «بدي كبسات كتير لأعمل شغلة بسيطة», «الشاشة مليانة أشياء». One search, four big filters, the team as chips, a list and
    the chosen task beside it with every daily action one click away. Uses the existing APIs only; the old pages stay. #}
 <main class="fw" id="fw" aria-labelledby="fwTitle">
-  <header class="fw-top">
-    <h1 id="fwTitle">المتابعة</h1>
+  <header class="fw-top ph">
+    <div class="ph-t"><h1 id="fwTitle">المتابعة</h1></div>
     <label class="fw-search"><span class="sr">بحث</span><input id="q" type="search" placeholder="ابحث: مهمة، موظف، رقم…  (اختصار: /)"></label>
     <form class="fw-add" id="add" autocomplete="off"><input id="newTask" placeholder="مهمة جديدة: «سامر يجرد المستودع بكرا عاجل»" aria-label="مهمة جديدة"><span id="pv"></span><button id="addBtn" disabled>إضافة</button></form>
   </header>
-
-  <nav class="fw-filters" id="filters" aria-label="شو بدك تشوف"></nav>
-  <div class="fw-team" id="team" aria-label="الفريق"></div>
-
-  <div class="fw-body">
-    <section class="fw-list" aria-label="المهام"><div id="list" role="listbox" tabindex="0" aria-label="المهام"></div></section>
-    <section class="fw-detail" id="detail" aria-live="polite"><p class="fw-empty">اختار مهمة من اللائحة.</p></section>
-  </div>
+  <aside class="fw-rail">
+    <section class="rbox"><h3>شو بدك تشوف</h3><nav class="fw-filters" id="filters" aria-label="شو بدك تشوف"></nav></section>
+    <section class="rbox"><h3>الفريق</h3><div class="fw-team" id="team" aria-label="الفريق"></div></section>
+  </aside>
+  <section class="fw-list" aria-label="المهام"><div id="list" role="listbox" tabindex="0" aria-label="المهام"></div></section>
+  <section class="fw-detail" id="detail" aria-live="polite"><p class="fw-empty">اختار مهمة من اللائحة.</p></section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 {% endblock %}{% block scripts %}
