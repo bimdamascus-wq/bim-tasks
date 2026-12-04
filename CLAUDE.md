@@ -567,3 +567,12 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   count vs known; people appear when they write/join/leave (bot must see group messages: admin or privacy off).
 - Package `tg_members` (commit ed54bbd, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab; cumulative incl. readable,
   48 files) — NOT confirmed.
+- 2026-12-04: owner sent an English "FULL SYSTEM UI/UX REDESIGN — ENTERPRISE STANDARD" brief. Done as an enterprise pass
+  on the ONE design system (no new layer, no new pages): page frame tokens `--page-max/--page-pad/--page-gap` in :root
+  (all containers use them; small screens change only the tokens); tables with a long-text column get `.ds-fill`
+  (bim-shell.js fitTables) and fill the card, other columns stay content-width; sticky headers inside table boxes on
+  desktop; the 6 universal/record pages on page-shell + `.u-app` field grid (no inline styles left in universal.js,
+  record-management.js); h1 without emoji. 41 pages + login shot at 1840 and 390 px: no horizontal scroll, no console
+  errors (only /api/iphone/setup 500 = no iPhone secret on the demo, by design). Package `full_width` (commit 3f877c2,
+  BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd; cumulative incl. tg_members, 72 files) — NOT confirmed.
+  Before/after picture: dist/full_width_before_after.png (gitignored).
