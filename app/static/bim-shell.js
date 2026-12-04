@@ -35,6 +35,10 @@ if(location.pathname==='/tasks'&&/^#(cards|table|quick|board)$/.test(location.ha
 }
 /* Employee name -> employee profile (pages build their rows in JS). */
 window.bimEmpLink=(id,name)=>id?`<a class="emp-link" href="/employee/${encodeURIComponent(id)}">${window.bimEsc?bimEsc(name):name}</a>`:(window.bimEsc?bimEsc(name||''):(name||''));
+/* structural layout helpers (2026-12-04): head facts and rail lists. items: [{v,label,n,cls}] */
+window.bimFacts=(el,items)=>{if(el)el.innerHTML=items.map(x=>`<div class="${x.cls||''}"><b>${bimArDigits(x.n)}</b><span>${bimEsc(x.label)}</span></div>`).join('')};
+window.bimRail=(el,items,cur,pick)=>{if(!el)return;el.innerHTML=items.map(x=>`<button type="button" class="${String(x.v)===String(cur)?'on':''}" data-v="${bimEsc(String(x.v))}">${bimEsc(x.label)}${x.n==null?'':`<i class="${x.cls||''}">${bimArDigits(x.n)}</i>`}</button>`).join('');if(!el.dataset.bound){el.dataset.bound='1';el.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)el._pick(b.dataset.v)})}el._pick=pick};
+window.bimCount=(rows,key)=>{const m=new Map();rows.forEach(r=>{const k=typeof key==='function'?key(r):r[key];m.set(k,(m.get(k)||0)+1)});return m};
 /* Notification bell (managers and supervisors): unread count, list, mark as read, click opens the task. */
 function bell(){
   const box=$('dsBell');if(!box)return;

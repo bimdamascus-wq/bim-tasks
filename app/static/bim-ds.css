@@ -156,6 +156,115 @@ body.ds .ds-tab:hover{background:var(--hover);color:var(--ink)}
 body.ds .ds-tab.is-active{color:var(--ink);font-weight:700}
 body.ds .ds-tab.is-active::after{content:"";position:absolute;inset-inline:10px;bottom:-1px;height:3px;background:var(--brand)}
 
+/* ---------------- page layouts (2026-12-04 structural rebuild) ----------------
+   Every page picks the layout that fits its job instead of one stacked column of cards:
+   .wb            workbench: filter/navigation rail + main work area (lists, tables, boards)
+   .wb--insp      + inspector column (detail of the selected row, summaries)
+   .wb--split     master list | detail pane (pick on the right, work on the left)
+   .wb--rec       record: main column (work, history) + facts column
+   .wb--cfg       settings: section index + label/fields sections
+   .wb--full      one full-width work area (still with the compact head)
+   The head (.ph) is one line: title, the page's numbers as inline facts, its actions. No KPI cards, no tall bands. */
+body.ds .wb{max-width:var(--page-max);margin:0 auto;padding:0 var(--page-pad) 40px;display:grid;grid-template-columns:var(--rail,264px) minmax(0,1fr);gap:var(--s4);align-items:start}
+body.ds .wb--insp{grid-template-columns:var(--rail,264px) minmax(0,1fr) var(--insp,400px)}
+body.ds .wb--split{grid-template-columns:minmax(340px,.75fr) minmax(0,1.25fr)}
+body.ds .wb--rec{grid-template-columns:minmax(0,1fr) var(--insp,400px)}
+body.ds .wb--cfg{grid-template-columns:230px minmax(0,1fr)}
+body.ds .wb--full{grid-template-columns:minmax(0,1fr)}
+body.ds .wb>*{min-width:0;margin:0}
+body.ds .wb>.ph{grid-column:1/-1}
+body.ds .ph{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3) var(--s6);background:var(--paper);margin:0 calc(-1 * var(--page-pad));padding:var(--s3) var(--page-pad);border-bottom:1px solid var(--line)}
+body.ds .ph-t{min-width:0}
+body.ds .ph-t h1{margin:0;font-size:var(--fs-t2);line-height:1.25}
+body.ds .ph-t p{margin:2px 0 0;color:var(--ink-3);font-size:var(--fs-sm);max-width:70ch}
+body.ds .ph-facts{display:flex;align-items:stretch;flex-wrap:wrap;margin:0;padding:0}
+body.ds .ph-facts>*{display:flex;flex-direction:column;justify-content:center;padding:0 var(--s4);border-inline-start:1px solid var(--line);line-height:1.2;background:transparent;border-top:0;border-bottom:0;border-inline-end:0;border-radius:0;min-height:0;color:var(--ink);font-weight:500;text-align:start}
+body.ds .ph-facts>* b{font-size:var(--fs-t3);font-weight:700}
+body.ds .ph-facts>* span{font-size:var(--fs-cap);color:var(--ink-3);font-weight:600;white-space:nowrap}
+body.ds .ph-facts>.late b{color:var(--late)}body.ds .ph-facts>.due b{color:var(--due)}body.ds .ph-facts>.ok b{color:var(--done)}
+body.ds .ph-facts>button:hover{background:var(--hover);color:var(--ink)}
+body.ds .ph-facts>button.on{box-shadow:inset 0 -3px 0 var(--brand)}
+body.ds .ph-act{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin-inline-start:auto}
+body.ds .ph-act :is(input,select){width:auto;min-width:0}
+/* rail: filters, saved views, people — always visible, never a collapsed «تصفية» box */
+body.ds .wb-rail{display:flex;flex-direction:column;gap:var(--s3);position:sticky;top:120px;max-height:calc(100vh - 136px);overflow:auto;padding-top:var(--s4)}
+body.ds .wb-main,body.ds .wb-insp{display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s4)}
+body.ds .wb-insp{position:sticky;top:120px;max-height:calc(100vh - 136px);overflow:auto}
+body.ds .rbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg)}
+body.ds .rbox>h3,body.ds .rbox>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);background:var(--paper-2);border-bottom:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;cursor:default;list-style:none}
+body.ds .rbox>.rb{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+body.ds .rbox .rb>label,body.ds .rbox .rb>.field{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-cap)}
+body.ds .rbox .rb>label:has(>input[type=checkbox]){flex-direction:row;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:500}
+body.ds .rbox :is(input:not([type=checkbox]):not([type=radio]),select){min-height:var(--ctl);font-size:var(--fs-sm);padding-block:3px}
+body.ds .rlist{display:flex;flex-direction:column;padding:4px}
+body.ds .rlist>:is(a,button){display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:0 10px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--ink);font-size:var(--fs-sm);font-weight:600;text-decoration:none;text-align:start;white-space:normal}
+body.ds .rlist>:is(a,button):hover{background:var(--hover);color:var(--ink)}
+body.ds .rlist>:is(a,button).on{background:var(--brand-bg);color:var(--brand-ink);box-shadow:inset -3px 0 0 var(--brand)}
+body.ds .rlist i{font-style:normal;font-size:var(--fs-cap);font-weight:700;color:var(--ink-3);background:var(--sunken);border-radius:999px;padding:0 8px;min-width:24px;text-align:center}
+body.ds .rlist i.late{background:var(--late-bg);color:var(--late)}
+body.ds .rlist.row{flex-direction:row;flex-wrap:wrap;gap:4px;padding:0}
+body.ds .rlist.row>button{min-height:30px;border:1px solid var(--line);background:var(--paper);border-radius:999px}
+body.ds .rlist.row>button.on{box-shadow:none;border-color:var(--brand);background:var(--brand);color:#fff}
+body.ds .rlist.row>button.on i{background:rgba(255,255,255,.2);color:#fff}
+body.ds tr.dirty>td{background:var(--due-bg)!important}
+/* sheet: the main data surface — a bar (title, count, actions) over the content */
+body.ds .sheet{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-lg);overflow:hidden;min-width:0}
+body.ds .sheet-bar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s3);padding:8px 12px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+body.ds .sheet-bar :is(h2,h3){margin:0;font-size:var(--fs-body)}
+body.ds .sheet-bar .grow{flex:1}
+body.ds .sheet-bar :is(input,select){width:auto;min-height:32px;font-size:var(--fs-sm)}
+body.ds .sheet-bar small{color:var(--ink-3)}
+body.ds .sheet-body{padding:var(--s3)}
+body.ds .sheet>:is(.scroll-box,.ds-tscroll,.table-wrap){width:100%;border-radius:0;max-height:none}
+body.ds .sheet>:is(.scroll-box,.ds-tscroll,.table-wrap)>table,body.ds .sheet>table{border:0}
+body.ds .sheet .empty{margin:0}
+/* record pages: conversation + timeline */
+body.ds .td-compose{display:flex;gap:var(--s2);margin-top:var(--s3)}
+body.ds .td-compose input{flex:1}
+body.ds .td-tl p{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0;padding:7px 0 7px 0;padding-inline-start:18px;border-inline-start:2px solid var(--line);position:relative}
+body.ds .td-tl p::before{content:"";position:absolute;inset-inline-start:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--brand)}
+body.ds .td-tl time{margin-inline-start:auto;color:var(--ink-3);font-size:var(--fs-sm)}
+body.ds .ph-facts .ds-tag{font-size:var(--fs-sm)}
+/* key/value facts (record pages, inspectors) */
+body.ds dl.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0}
+body.ds dl.kv>:is(dt,dd){margin:0;padding:7px 12px;border-bottom:1px solid var(--line-2)}
+body.ds dl.kv>dt{color:var(--ink-3);font-size:var(--fs-sm);font-weight:600;background:var(--paper-2)}
+body.ds dl.kv>dd{font-weight:600;overflow-wrap:anywhere}
+/* settings sections: label column (what it is) | fields (change it) */
+body.ds .cnav{position:sticky;top:120px;padding-top:var(--s4);display:flex;flex-direction:column}
+body.ds .cnav>b{font-size:var(--fs-cap);color:var(--ink-3);padding:0 10px 6px}
+body.ds .cnav a{display:block;padding:7px 10px;border-inline-start:2px solid var(--line);color:var(--ink-2);text-decoration:none;font-size:var(--fs-sm);font-weight:600}
+body.ds .cnav a:hover{color:var(--ink);border-color:var(--ink-3);background:var(--hover)}
+body.ds .cnav a.on{color:var(--brand-ink);border-color:var(--brand);background:var(--brand-bg)}
+body.ds .cfg-main{display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s4)}
+body.ds .cfg-sec{display:grid;grid-template-columns:280px minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);scroll-margin-top:120px}
+body.ds .cfg-sec>header{padding:var(--s4);border-inline-end:1px solid var(--line);background:var(--paper-2);border-radius:0 var(--r-lg) var(--r-lg) 0}
+body.ds .cfg-sec>header h2{font-size:var(--fs-body);margin:0 0 4px}
+body.ds .cfg-sec>header p{font-size:var(--fs-sm);color:var(--ink-3);margin:0;line-height:1.6}
+body.ds .cfg-sec>.cb{padding:var(--s4);min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+body.ds .cfg-sec .form-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+body.ds .cfg-sec .cb>.toolbar{justify-content:flex-start}
+/* analysis grid (reports): wide sheet + side summaries */
+body.ds .an{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--s3);align-items:start}
+body.ds .an>*{min-width:0}
+/* small bars inside cells (load, rate) */
+body.ds .mbar{display:inline-block;width:90px;height:8px;border-radius:999px;background:var(--sunken);vertical-align:middle;overflow:hidden}
+body.ds .mbar>i{display:block;height:100%;background:var(--brand)}
+body.ds .mbar.late>i{background:var(--late)}
+@media (max-width:1400px){body.ds .wb--insp{grid-template-columns:var(--rail,240px) minmax(0,1fr)}body.ds .wb--insp>.wb-insp{grid-column:2;position:static;max-height:none;padding-top:0}body.ds .an{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){
+  body.ds :is(.wb,.wb--insp,.wb--split,.wb--rec,.wb--cfg){grid-template-columns:minmax(0,1fr)}
+  body.ds :is(.wb-rail,.wb-insp,.cnav){position:static;max-height:none;overflow:visible}
+  body.ds .wb--insp>.wb-insp{grid-column:auto}
+  body.ds .cnav{flex-direction:row;overflow-x:auto;padding-top:var(--s3)}
+  body.ds .cnav>b{display:none}
+  body.ds .cnav a{border-inline-start:0;border-bottom:2px solid var(--line);white-space:nowrap}
+  body.ds .cfg-sec{grid-template-columns:minmax(0,1fr)}
+  body.ds .cfg-sec>header{border-inline-end:0;border-bottom:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0}
+  body.ds .ph-facts>*{padding:0 var(--s3)}
+  body.ds .ph-act{margin-inline-start:0;width:100%}
+}
+
 /* ---------------- surfaces ---------------- */
 body.ds :is(.panel,.detail-card,details.bim-section,.bim-section,.bundle-panel){background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:var(--s5)}
 /* card header strip: a card's first heading becomes its title bar */
@@ -428,6 +537,7 @@ body.ds :is(.comment,.attachment){background:var(--paper-2);border:1px solid var
 
 /* Kanban «لوحة» */
 .kb{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:var(--s3);align-items:start;overflow-x:auto;padding-bottom:6px}
+@media (min-width:901px){.kb--fill .kb-col{display:flex;flex-direction:column;height:calc(100vh - 250px);min-height:420px}.kb--fill .kb-list{overflow:auto;flex:1;align-content:start}}
 .kb-col{background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-lg);min-height:200px;transition:border-color .1s,background .1s}
 .kb-col.kb-over{border-color:var(--brand);background:var(--brand-bg)}
 .kb-col>header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700;border-bottom:1px solid var(--line);border-top:3px solid var(--ink-3);border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--paper)}
@@ -435,7 +545,7 @@ body.ds :is(.comment,.attachment){background:var(--paper-2);border:1px solid var
 .kb-new>header{border-top-color:var(--brand)}.kb-start>header{border-top-color:var(--start)}.kb-prog>header{border-top-color:var(--due)}
 .kb-wait>header{border-top-color:var(--wait)}.kb-done>header{border-top-color:var(--done)}
 .kb-list{display:grid;gap:var(--s2);padding:var(--s2)}
-.kb-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:var(--sh-2);cursor:grab}
+.kb-card{min-width:0;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:var(--sh-2);cursor:grab}
 .kb-card.late{border-inline-start:3px solid var(--late)}
 .kb-card.dragging{opacity:.5}
 body.ds .kb-title{display:block;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.45}
