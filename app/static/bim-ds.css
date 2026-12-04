@@ -506,14 +506,14 @@ body.ds .ds-login-form button{min-height:44px;font-size:var(--fs-lg);width:100%}
 .ds-login-gate{font-size:var(--fs-sm);color:var(--ink-3);text-align:center}
 
 /* «الإعدادات» hub */
-.hub{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--page-pad) 48px;display:flex;flex-direction:column;gap:var(--s5)}
-body.ds .hub-head h1{font-size:var(--fs-t2);margin:0}
-.hub-head p{margin:4px 0 0;color:var(--ink-3)}
-body.ds .hub-group h2{font-size:var(--fs-sm);color:var(--ink-3);margin:0 0 8px}
-.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s2)}
-body.ds .hub-tile{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;min-height:54px;box-shadow:var(--sh-2)}
-body.ds .hub-tile:hover{background:var(--hover);color:var(--ink);box-shadow:var(--sh-8)}
-.hub-tile .ds-line{width:22px;height:22px;color:var(--brand)}
+body.ds .hub-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s3);align-items:start}
+body.ds .hub-group{scroll-margin-top:120px}
+body.ds .hub-group .sheet-bar h2{font-size:var(--fs-body);margin:0}
+.hub-list{display:flex;flex-direction:column}
+body.ds .hub-tile{display:flex;align-items:center;gap:12px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line-2)}
+body.ds .hub-tile:last-child{border-bottom:0}
+body.ds .hub-tile:hover{background:var(--hover);color:var(--ink)}
+.hub-tile .ds-line{width:20px;height:20px;color:var(--brand);flex:none}
 .hub-empty{color:var(--ink-3)}
 
 /* /tasks «بطاقات»: one small sheet per employee, one row per task */
@@ -955,7 +955,7 @@ body.ds .bd-ev:hover{color:var(--brand)}
   body.ds .team-card{grid-template-columns:1fr}
   body.ds .team-card>*{border-inline-end:0}
 }
-@media (max-width:700px){.ds-avatar,.ds-user-text{display:none}.ds-user{padding:0;margin:0;border:0}.ds-bell-panel{position:fixed;top:62px;inset-inline:12px;width:auto}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.ds-avatar,.ds-user-text{display:none}.ds-user{padding:0;margin:0;border:0}.ds-bell-panel{position:fixed;top:62px;inset-inline:12px;width:auto}}
 @media (max-width:640px){
   :root{--page-pad:12px}
   body.ds h1{font-size:22px}

@@ -1,52 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="page-shell">
-<section class="page-title">
-  <div>
-    <h1>مركز المزامنة</h1>
-    <p>مزامنة ثنائية الاتجاه بين BIM Tasks وGoogle Sheet مع كشف التعارضات.</p>
-    <p class="muted"><b>Sync Engine V4.0.6</b></p>
-  </div>
-  <div class="toolbar"><button onclick="refreshSync()">تحديث الحالة</button></div>
+<main class="wb wb--rec">
+<header class="ph"><div class="ph-t"><h1>مركز المزامنة</h1><p>مزامنة ثنائية الاتجاه بين BIM Tasks وGoogle Sheet مع كشف التعارضات. <b>Sync Engine V4.0.6</b></p></div>
+ <div class="ph-facts"><div class="due"><b id="dirty">-</b><span>مهام بانتظار المزامنة</span></div><div class="late"><b id="conflicts">-</b><span>تعارضات مفتوحة</span></div><div><b id="cursor">-</b><span>آخر رقم حدث</span></div><div><b id="instantReady">-</b><span>الدفع الفوري</span></div></div>
+ <div class="ph-act"><button onclick="refreshSync()">تحديث الحالة</button></div></header>
+<section class="wb-main">
+ <div class="sheet"><div class="sheet-bar"><h2>المزامنة الآن</h2><span class="grow"></span><button class="btn-light" id="testBtn" onclick="testWebApp()">فحص فعلي</button><button id="retryBtn" onclick="retryDirty()">فحص ومزامنة المهام المنتظرة</button></div>
+  <div class="sheet-body"><div id="syncProgress" class="notice">جاهز. لم تبدأ إعادة مزامنة المهام المنتظرة بعد.</div>
+  <p class="muted">إعادة المزامنة تتم على دفعات صغيرة، وتعرض عدد المهام المفحوصة والناجحة والفاشلة والمتبقية.</p></div></div>
+ <div class="sheet"><div class="sheet-bar"><h2>التعارضات</h2></div><div class="sheet-body" id="conflictList">لا توجد بيانات بعد.</div></div>
 </section>
-
-<div class="kpi-grid">
-  <div class="kpi"><span>مهام بانتظار المزامنة</span><b id="dirty">-</b></div>
-  <div class="kpi"><span>تعارضات مفتوحة</span><b id="conflicts">-</b></div>
-  <div class="kpi"><span>آخر رقم حدث</span><b id="cursor">-</b></div>
-  <div class="kpi"><span>الدفع الفوري</span><b id="instantReady">-</b></div>
-</div>
-
-<section class="panel">
-  <h2>Google Sheet</h2>
-  <p>مهام الموظفين - بيم دمشق</p>
-
-  <div class="form-grid">
-    <div class="field full">
-      <label>Apps Script Web App URL للدفع الفوري من السيرفر إلى الشيت</label>
-      <input id="webapp" placeholder="https://script.google.com/macros/s/.../exec">
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <button onclick="saveUrl()">حفظ الرابط</button>
-    <button class="btn-light" id="testBtn" onclick="testWebApp()">فحص فعلي</button>
-    <button class="btn-light" id="retryBtn" onclick="retryDirty()">فحص ومزامنة المهام المنتظرة</button>
-  </div>
-
-  <div id="syncProgress" class="notice" style="margin-top:12px">
-    جاهز. لم تبدأ إعادة مزامنة المهام المنتظرة بعد.
-  </div>
-
-  <p class="muted">
-    إعادة المزامنة تتم على دفعات صغيرة، وتعرض عدد المهام المفحوصة والناجحة والفاشلة والمتبقية.
-  </p>
-</section>
-
-<section class="panel">
-  <h2>التعارضات</h2>
-  <div id="conflictList">لا توجد بيانات بعد.</div>
-</section>
+<aside class="wb-insp"><div class="sheet"><div class="sheet-bar"><h2>Google Sheet</h2></div><div class="sheet-body"><p style="margin-top:0">مهام الموظفين - بيم دمشق</p>
+ <div class="field"><label for="webapp">Apps Script Web App URL للدفع الفوري من السيرفر إلى الشيت</label><input id="webapp" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+ <div class="toolbar" style="margin-top:10px"><button onclick="saveUrl()">حفظ الرابط</button></div></div></div></aside>
 </main>
 {% endblock %}
 

@@ -1,22 +1,20 @@
 {% extends "base.html" %}{% block content %}
-{# «الإعدادات» (owner 2026-11-10: too many pages in the menu). Every page that is not in the short side menu, in the
+{# «الإعدادات» (owner 2026-11-10: too many pages in the menu). Every page that is not in the short menu, in the
    old menu groups; nothing was removed. Built by shell_nav.hub() with the same permission rules as the menu. #}
-<main class="hub" aria-labelledby="hubTitle">
-  <header class="hub-head">
-    <h1 id="hubTitle">الإعدادات وباقي الصفحات</h1>
-    <p>الصفحات يلي بتستعملها كل يوم موجودة بالقائمة الجانبية. هون كل الباقي.</p>
-  </header>
+<main class="wb hub" aria-labelledby="hubTitle">
+  <header class="ph"><div class="ph-t"><h1 id="hubTitle">الإعدادات وباقي الصفحات</h1><p>الصفحات يلي بتستعملها كل يوم موجودة بالقائمة. هون كل الباقي.</p></div>
+    <div class="ph-facts"><div><b>{{ hub|map(attribute=1)|map('length')|sum }}</b><span>صفحة</span></div><div><b>{{ hub|length }}</b><span>مجموعة</span></div></div>
+    <div class="ph-act"><input id="hubQ" type="search" placeholder="ابحث عن صفحة…" aria-label="ابحث عن صفحة" style="min-width:260px"></div></header>
+  <aside class="wb-rail"><section class="rbox"><h3>المجموعات</h3><nav class="rlist">{% for group, items in hub %}<a href="#hg{{ loop.index }}">{{ group }}<i>{{ items|length }}</i></a>{% endfor %}</nav></section></aside>
+  <section class="wb-main hub-cols">
   {% for group, items in hub %}
-  <section class="hub-group" aria-labelledby="hg{{ loop.index }}">
-    <h2 id="hg{{ loop.index }}">{{ group }}</h2>
-    <div class="hub-grid">
-      {% for it in items %}
-      <a class="hub-tile" href="{{ it.path }}"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.icon }}"></path></svg><span>{{ it.label }}</span></a>
-      {% endfor %}
-    </div>
+  <section class="sheet hub-group" id="hg{{ loop.index }}" aria-labelledby="hgt{{ loop.index }}">
+    <div class="sheet-bar"><h2 id="hgt{{ loop.index }}">{{ group }}</h2></div>
+    <nav class="hub-list">{% for it in items %}<a class="hub-tile" href="{{ it.path }}"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.icon }}"></path></svg><span>{{ it.label }}</span></a>{% endfor %}</nav>
   </section>
   {% else %}
   <p class="hub-empty">ما في صفحات تانية لحسابك.</p>
   {% endfor %}
+  </section>
 </main>
-{% endblock %}
+{% endblock %}{% block scripts %}<script>hubQ.oninput=()=>{const q=hubQ.value.trim();document.querySelectorAll('.hub-group').forEach(g=>{let n=0;g.querySelectorAll('.hub-tile').forEach(a=>{const ok=!q||a.textContent.includes(q);a.hidden=!ok;n+=ok});g.hidden=!n})};</script>{% endblock %}

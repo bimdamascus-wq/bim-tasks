@@ -1,32 +1,22 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="page-shell">
-<section class="page-title">
-  <div>
-    <h1>إعداد اختصارات iPhone</h1>
-    <p>اختصاران مستقلان: مهمة صوتية ومهمة مكتوبة. لا تحتاج لفتح BIM Tasks عند الاستخدام اليومي.</p>
-  </div>
-</section>
+<main class="wb wb--cfg"><header class="ph"><div class="ph-t"><h1>إعداد اختصارات iPhone</h1><p>اختصاران مستقلان: مهمة صوتية ومهمة مكتوبة. لا تحتاج لفتح BIM Tasks عند الاستخدام اليومي.</p></div></header><nav class="cnav" data-auto aria-label="أقسام الصفحة"><b>الخطوات</b></nav><div class="cfg-main">
 
-<section class="panel">
-<h2>مهامك تذهب إلى الادارة تلقائياً</h2>
+<section class="cfg-sec" id="ip1"><header><h2>مهامك تذهب إلى الادارة تلقائياً</h2></header><div class="cb">
 <p>اختصاراتك الحالية تعمل كما هي. إذا لم تبدأ النص باسم موظف معروف، تُسند المهمة إلى الموظف «الادارة». إذا لم يوجد سجل فعال بهذا الاسم، تظهر رسالة خطأ ولا تُحفظ مهمة بلا موظف.</p>
 <p>لإظهار اسمك في السجل، اربط حساب المدير بالموظف «الادارة» من إدارة المستخدمين، ثم اختره هنا مرة واحدة. قبل هذا الربط يظهر المصدر «اختصار الإدارة — مفتاح مشترك».</p>
 <label for="legacyOwner">صاحب اختصارات الإدارة الحالية</label><select id="legacyOwner"><option value="">اختر حساب المدير</option></select>
 <button id="saveOwner" type="button">حفظ صاحب الاختصارات</button>
-</section>
-<section class="panel">
-<h2>اختصارات الموظفين — إنشاء مهام جديدة</h2>
+</div></section>
+<section class="cfg-sec" id="ip2"><header><h2>اختصارات الموظفين — إنشاء مهام جديدة</h2></header><div class="cb">
 <p>اختر حساباً مرتبطاً بموظف، وأصدر له مفتاحاً مستقلاً. استخدم نفس رابطَي الصوت والكتابة ونفس الحقل text، واستبدل قيمة X-BIM-Secret بمفتاح الموظف في اختصاريه. كل مهمة تُسند إلى الموظف المرتبط مهما ورد في النص من أسماء.</p>
 <p>إصدار المفتاح يمنح هذا الحساب إنشاء مهامه الشخصية عبر الاختصار فقط. لا يمنحه تعديل مهام الآخرين. إذا كان حسابه ممنوعاً من الدخول الخارجي، فلن يعمل الاختصار عبر الدومين.</p>
 <div class="toolbar"><label for="shortcutUser">حساب الموظف</label><select id="shortcutUser"></select><button id="issueKey" type="button">إصدار / تجديد المفتاح</button><button id="revokeKey" type="button" class="btn-light">إلغاء مفتاح الموظف</button></div>
 <p id="keyStatus" role="status"></p><div id="keyResult" hidden><label for="personalKey">مفتاح الموظف — يظهر مرة واحدة</label><textarea id="personalKey" readonly autocomplete="off" style="direction:ltr;width:100%"></textarea><button id="copyPersonalKey" type="button">نسخ مفتاح الموظف</button></div>
 <p>تجديد المفتاح يلغي القديم. تعطيل الحساب أو الموظف يوقف اختصاره، وتغيير الموظف المرتبط يستلزم إصدار مفتاح جديد.</p>
-</section>
-<div class="two-col">
-  <section class="bim-section">
-    <div class="bim-section-head"><h2>🎤 الاختصار الصوتي</h2></div>
-    <div class="bim-section-body">
+</div></section>
+
+  <section class="cfg-sec" id="ip3"><header><h2>🎤 الاختصار الصوتي</h2></header><div class="cb">
       <ol style="line-height:2">
         <li>في تطبيق Shortcuts أنشئ اختصارًا جديدًا باسم <b>BIM مهمة صوتية</b>.</li>
         <li>أضف الإجراء <b>Dictate Text / إملاء النص</b>.</li>
@@ -40,12 +30,9 @@
         <button class="btn-light" onclick="copySecret()">نسخ مفتاح الإدارة</button>
       </div>
       <input id="voiceUrl" readonly onclick="this.select()" style="direction:ltr;width:100%;margin-top:10px;padding:12px" value="">
-    </div>
-  </section>
+    </div></section>
 
-  <section class="bim-section">
-    <div class="bim-section-head"><h2>✍️ الاختصار الكتابي</h2></div>
-    <div class="bim-section-body">
+  <section class="cfg-sec" id="ip4"><header><h2>✍️ الاختصار الكتابي</h2></header><div class="cb">
       <ol style="line-height:2">
         <li>أنشئ اختصارًا جديدًا باسم <b>BIM مهمة مكتوبة</b>.</li>
         <li>أضف <b>Ask for Input / طلب إدخال</b> والنوع Text.</li>
@@ -59,26 +46,22 @@
         <button class="btn-light" onclick="copySecret()">نسخ مفتاح الإدارة</button>
       </div>
       <input id="textUrl" readonly onclick="this.select()" style="direction:ltr;width:100%;margin-top:10px;padding:12px" value="">
-    </div>
-  </section>
-</div>
+    </div></section>
 
-<section class="panel" style="margin-top:12px">
-  <h2>🔐 بيانات ربط الإدارة</h2>
+<section class="cfg-sec" id="ip5"><header><h2>🔐 بيانات ربط الإدارة</h2></header><div class="cb">
   <p>هذا مفتاح اختصارات الإدارة الحالية. لا تستخدمه لاختصارات الموظفين؛ استخدم «نسخ مفتاح الموظف» أعلاه. يظهر هذا القسم لمن لديه صلاحية إدارة المستخدمين.</p>
   <div class="toolbar">
     <button onclick="copySecret()">نسخ مفتاح الإدارة</button>
   </div>
   <textarea id="secretBox" readonly onclick="this.select()" style="direction:ltr;width:100%;min-height:72px;margin-top:10px;padding:12px"></textarea>
-</section>
+</div></section>
 
-<section class="panel">
-  <h2>✅ طريقة الاستخدام بعد الإعداد</h2>
+<section class="cfg-sec" id="ip6"><header><h2>✅ طريقة الاستخدام بعد الإعداد</h2></header><div class="cb">
   <p><b>الصوتي:</b> اضغط الأيقونة، تكلم، ثم تُرسل المهمة مباشرة إلى BIM Tasks.</p>
   <p><b>الكتابي:</b> اضغط الأيقونة، اكتب المهمة، ثم تُرسل مباشرة.</p>
   <p class="muted-mini">يمكن إضافة كل اختصار إلى الشاشة الرئيسية من داخل تطبيق Shortcuts ليصبح عندك زران منفصلان.</p>
-</section>
-</main>
+</div></section>
+</div></main>
 {% endblock %}
 {% block scripts %}
 <script>
