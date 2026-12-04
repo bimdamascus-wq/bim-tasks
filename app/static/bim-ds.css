@@ -231,6 +231,17 @@ body.ds .td-tl p{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0;padding:7px 0
 body.ds .td-tl p::before{content:"";position:absolute;inset-inline-start:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--brand)}
 body.ds .td-tl time{margin-inline-start:auto;color:var(--ink-3);font-size:var(--fs-sm)}
 body.ds .ph-facts .ds-tag{font-size:var(--fs-sm)}
+/* «مهامي» (employee): three lanes by what to do next */
+body.ds .mw-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);align-items:start}
+body.ds .mw-lane{background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+body.ds .mw-lane>h2{font-size:var(--fs-body);margin:4px 6px;display:flex;justify-content:space-between}
+body.ds .mw-lane>h2 i{font-style:normal;background:var(--paper);border-radius:999px;padding:0 10px;font-size:var(--fs-cap)}
+body.ds .mw-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+body.ds .mw-card.late{border-inline-start:3px solid var(--late)}
+body.ds .mw-card h3{font-size:var(--fs-lg);margin:0 0 4px}
+body.ds .mw-notes{font-size:var(--fs-sm);color:var(--ink-2)}
+body.ds .mw-meta{font-size:var(--fs-sm);color:var(--ink-3)}
+@media (max-width:1000px){body.ds .mw-lanes{grid-template-columns:minmax(0,1fr)}}
 /* key/value facts (record pages, inspectors) */
 body.ds dl.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0}
 body.ds dl.kv>:is(dt,dd){margin:0;padding:7px 12px;border-bottom:1px solid var(--line-2)}

@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="page-shell" dir="rtl">
-  <section class="page-title"><div><h1>مهامي</h1><p>مهامك الشخصية فقط. أنجز العمل ثم اضغط «مكتملة» مرة واحدة.</p></div><div class="toolbar"><button type="button" onclick="reloadMine()" class="btn-light">تحديث</button><a href="/logout">تسجيل الخروج</a></div></section>
+<main class="wb wb--full" dir="rtl">
+  <header class="ph"><div class="ph-t"><h1>مهامي</h1><p>مهامك الشخصية فقط. أنجز العمل ثم اضغط «مكتملة» مرة واحدة.</p></div><div class="ph-facts" id="mineFacts"></div><div class="ph-act"><button type="button" onclick="reloadMine()" class="btn-light">تحديث</button><a href="/logout">تسجيل الخروج</a></div></header>
+  <section class="wb-main">
   <div id="mineNotice" role="status" class="notice">جاري تحميل مهامك...</div>
   {% include 'employee_work_panel.html' %}
-  <div id="mineCards" class="grid-cards"></div>
+  <div id="mineCards" class="mw-lanes"></div></section>
 </main>
 {% endblock %}
 {% block scripts %}<script>
@@ -18,15 +19,18 @@ async function reloadMine(silent=false){
   if(!r.ok)throw Error('تعذر جلب مهامك ('+r.status+')');
   const rows=await r.json();const signature=JSON.stringify(rows);if(silent&&signature===lastMineData)return;lastMineData=signature;
   n.style.display=rows.length?'none':'block';n.textContent='لا توجد مهام حالياً';
-  cards.innerHTML=rows.map(t=>`<article class="employee-card" style="padding:16px;min-width:0">
+const card=t=>`<article class="mw-card ${t.due_at&&!["تم","ملغاة"].includes(t.status)&&new Date(String(t.due_at).replace(" ","T"))<new Date()?"late":""}">
   <div style="margin-bottom:6px">${window.bimOriginBadge?bimOriginBadge(t):''}</div>
-  <h3 style="font-size:18px;font-weight:800">${mineEsc(t.title)}</h3>
-  <p style="font-size:15px">${mineEsc(t.notes||'')}</p>
-  <p>الحالة: <strong>${mineEsc(t.status)}</strong> · الأولوية: ${mineEsc(t.priority)}</p>
+  <h3>${mineEsc(t.title)}</h3>
+  <p class="mw-notes">${mineEsc(t.notes||'')}</p>
+  <p class="mw-meta">الحالة: <strong>${mineEsc(t.status)}</strong> · الأولوية: ${mineEsc(t.priority)}${t.due_at?' · ⏰ '+bimDate(t.due_at):''}</p>
   ${window.bimDelegationText&&t.last_delegation?`<p class="muted-mini">${bimDelegationText(t)}</p>`:''}
   <div class="toolbar"><a href="/task/${Number(t.id)}">تفاصيل المهمة</a>${['تم','ملغاة'].includes(t.status)?'':`<button type="button" class="btn-light" onclick="bimDelegate(${Number(t.id)})">↪ توزيع</button>`}
   ${['تم','ملغاة'].includes(t.status)?'':t.is_group?' <a href="/task/'+Number(t.id)+'">تحديث المشاركة</a>':`<button type="button" onclick="finishMine(${Number(t.id)},this,'بدأت')">بدأت</button><button type="button" onclick="finishMine(${Number(t.id)},this,'قيد التنفيذ')">جاري العمل</button><button type="button" onclick="finishMine(${Number(t.id)},this)">مكتملة</button>`}</div>
-  </article>`).join('');
+  </article>`;
+  const LANES=[['ابدأ فيها',x=>x.status==='جديدة'],['شغال عليها',x=>['بدأت','قيد التنفيذ','بانتظار'].includes(x.status)],['خلصت',x=>['تم','ملغاة'].includes(x.status)]];
+  bimFacts(document.getElementById('mineFacts'),LANES.map(([l,f],k)=>({n:rows.filter(f).length,label:l,cls:k===2?'ok':''})));
+  cards.innerHTML=LANES.map(([l,f])=>{const a=rows.filter(f);return `<section class="mw-lane"><h2>${l} <i>${bimArDigits(a.length)}</i></h2>${a.map(card).join('')||'<p class="empty">ما في</p>'}</section>`}).join('');
  }catch(e){n.style.display='block';n.textContent=e.message;}
 }
 async function finishMine(id,btn,status="تم"){

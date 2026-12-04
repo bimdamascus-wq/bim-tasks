@@ -18,8 +18,7 @@ function init(){
   async function health(){
     if(!st)return;
     try{const c=new AbortController(),h=setTimeout(()=>c.abort(),7000);
-      let r=await fetch('/api/client-status',{cache:'no-store',signal:c.signal});
-      if(r.status===403)r=await fetch('/api/me',{cache:'no-store',signal:c.signal});
+      const r=await fetch('/api/me',{cache:'no-store',signal:c.signal});  // any role; /api/client-status is admin-only (403 noise for employees)
       clearTimeout(h);
       if(r.status===401){location.href='/login';return}
       if(r.ok){st.className='ds-state is-on';st.lastElementChild.textContent='متصل';return}
