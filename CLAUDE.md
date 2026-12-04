@@ -584,4 +584,13 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   dead v510 code. Details + verification: docs/audit/AUDIT_2026-12-04.md. Checkpoint tag `pre-reinvention-2026-12-04`.
   Package `command_bar` (commit 09e1bfb, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd/3f877c2; cumulative incl.
   full_width + tg_members, 76 files) — NOT confirmed. Replaces `full_width` (never installed).
-
+- 2026-12-04 (cont.): owner rejected `command_bar` as "only the outside changed" and demanded a STRUCTURAL rebuild of
+  every page. Done: every page (except /login) re-composed with layout components in bim-ds.css (`.wb` rail+data,
+  `.wb--insp` inspector, `.wb--rec`, `.wb--cfg` indexed settings sections, `.ph` header with facts, `.rlist` count
+  filters, `.sheet`, `dl.kv`) + bim-shell.js helpers `bimFacts`/`bimRail`/`bimCount`/auto `nav.cnav[data-auto]`.
+  All element ids kept (snapshot: only ids ADDED). Moved, not removed: /employees and /users row buttons now in the
+  inspector of the selected row; workload task links per selected employee. Restored: Telegram queue (+ retry) in
+  /automation-center (no page since home_v4); fixed dead /telegram-health links and the employee 403 ping.
+  Matrix, unverified list, rollback: docs/audit/STRUCTURAL_2026-12-04.md. Before/after: dist/structural_before_after.pdf.
+  Package `structural` (commit 89b8856, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd/3f877c2/09e1bfb; cumulative
+  incl. command_bar, 90 files) — NOT confirmed. Session ended -> docs/handoff/SESSION_15.md.
