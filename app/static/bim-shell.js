@@ -34,6 +34,10 @@ if(location.pathname==='/tasks'&&/^#(cards|table|quick|board)$/.test(location.ha
 }
 /* Employee name -> employee profile (pages build their rows in JS). */
 window.bimEmpLink=(id,name)=>id?`<a class="emp-link" href="/employee/${encodeURIComponent(id)}">${window.bimEsc?bimEsc(name):name}</a>`:(window.bimEsc?bimEsc(name||''):(name||''));
+/* settings pages: <nav class="cnav" data-auto> lists every .cfg-sec[id] and marks the one in view */
+document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('nav.cnav[data-auto]');if(!n)return;const secs=[...document.querySelectorAll('.cfg-sec[id]')];
+ n.insertAdjacentHTML('beforeend',secs.map(x=>`<a href="#${x.id}">${bimEsc((x.querySelector('header h2')||{}).textContent||x.id)}</a>`).join(''));
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)n.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-130px 0px -60% 0px'});secs.forEach(x=>io.observe(x))}});
 /* structural layout helpers (2026-12-04): head facts and rail lists. items: [{v,label,n,cls}] */
 window.bimFacts=(el,items)=>{if(el)el.innerHTML=items.map(x=>`<div class="${x.cls||''}"><b>${bimArDigits(x.n)}</b><span>${bimEsc(x.label)}</span></div>`).join('')};
 window.bimRail=(el,items,cur,pick)=>{if(!el)return;el.innerHTML=items.map(x=>`<button type="button" class="${String(x.v)===String(cur)?'on':''}" data-v="${bimEsc(String(x.v))}">${bimEsc(x.label)}${x.n==null?'':`<i class="${x.cls||''}">${bimArDigits(x.n)}</i>`}</button>`).join('');if(!el.dataset.bound){el.dataset.bound='1';el.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)el._pick(b.dataset.v)})}el._pick=pick};
