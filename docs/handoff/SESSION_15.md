@@ -4,8 +4,10 @@
 > اتبع الملف المرفق.
 
 بأول رسالة قول:
-- نصّبت **`BIM_Update_structural.zip`**؟ (فيها كل شي من قبل: الخط الكبير، الشريط العلوي، مجموعات تلغرام، وهيكل الصفحات الجديد). إذا إي، ابعت «تقرير حالة BIM».
-- أي صفحة لسا ما عجبتك، وشو بالضبط (صورة + جملة)؟
+- نصّبت **`BIM_Update_overlap_fix.zip`** (تصليح الصناديق الفايتة ببعضها)؟ ابعت «تقرير حالة BIM».
+- بعد التصليح: لسا في صفحة فايتة ببعضها؟ ابعت صورتها. بدك ترجع الصفحات للشكل القديم؟ قول «رجّعها».
+- كبست **Start** عند البوت الجديد بالتلغرام؟ (النسخة الاحتياطية اليومية ما عم توصلك من 25 تشرين الثاني)
+- بدك 3 صور لرئيسية جديدة كلياً تختار منها؟
 
 ---
 
@@ -16,11 +18,20 @@ docs/dev/README.md + docs/manual/seed_demo.py; his screen ~1840 px). Read `CLAUD
 sessions 13-14 and the "2026-12-04" entries). Branch to start from: `claude/clever-euler-1t9t6h` (draft PR
 bimdamascus-wq/bim-tasks#4).
 
-### State at handoff (2026-12-04)
-- Server code = 19bd207 (last report 2026-12-01). `main` still 2be6883: fast-forward it to whatever the next report shows.
-- Packages given since, all cumulative, NONE confirmed: `readable`, `tg_members`, `full_width`, `command_bar`,
-  and the last one **`structural`** (commit 89b8856, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd/3f877c2/09e1bfb).
-  If the installer refuses, read the release it reports and rebuild with that commit as --also-base.
+### State at handoff (2026-12-04 night)
+- Report 21:17: server = 89b8856 (`structural`) on 8797/8798; `main` fast-forwarded to 89b8856.
+- Owner was ANGRY after `structural`: «كله فايت ببعضه»; «نسخة الآن» on /security appeared then got covered. Cause:
+  boxes in the height-limited sticky side column shrank (flex) and spilled over the next box — invisible on the small
+  demo data. Package **`overlap_fix`** (commit 98aa66d, BASE 89b8856, 2 files: bim-ds.css + security.html) — NOT
+  confirmed. Next report showing 98aa66d -> fast-forward `main`.
+- If he says «رجّعها»: build a package that restores the pre-structural templates/static (tag
+  `pre-structural-2026-12-04` = 5114578) while keeping the fixes (automation-center queue, /telegram-health links,
+  bim-shell `/api/me` ping, overlap fix). BASE = whatever the report shows.
+- Before every new look change: seed the demo with HIS volume (~80 open tasks, long titles; POST /api/tasks needs an
+  Origin header) and check that no column child is squeezed (scrollHeight > clientHeight without overflow:auto).
+- OPEN on his side: off-site backup + hourly security alerts fail since 2026-11-25 with «chat not found» for admin
+  ابومحمدكريم = he never pressed Start on the NEW bot (526 failed queue rows; do NOT tell him to «retry all failed»).
+- Desktop shortcut «تقرير حالة BIM» still not created by the installer; ask for logs\update_*.log to see why.
 - Test copy data is still from 2026-10-31: he should run TEST_COPY_CREATE.cmd before INSTALL_TO_TEST.
 
 ### What `structural` did (details: docs/audit/STRUCTURAL_2026-12-04.md)
