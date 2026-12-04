@@ -1,19 +1,14 @@
 {% extends "base.html" %}
 {% block content %}{% if 'users.manage' in permissions %}<p class="ds-lifecycle"><a href="/record-management?entity=employees">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
-<main class="page-shell">
-<section class="page-title">
-  <div><h1>الموظفون</h1><p>بيانات الموظف، وظائفه وتعليماته، والمهام الثابتة.</p><small>تحديث الموظفين R4</small></div>
-  {% if 'employees.edit' in permissions %}<button onclick="openAdd()">＋ موظف جديد</button>{% endif %}
-</section>
-<div class="toolbar" style="margin-bottom:14px">
-{% if 'recurring.view' in permissions %}<a class="btn" href="/recurring">المهام الثابتة / المتكررة</a>{% endif %}
-{% if 'users.manage' in permissions %}<a class="btn btn-light" href="/job-profiles">تعريف الوظائف والتعليمات</a>{% endif %}
-</div>
-<div class="bim-section"><div class="scroll-box">
-<table class="sticky-table">
-<thead><tr><th>الاسم</th><th>القسم</th><th>المهام المفتوحة</th><th>Telegram</th><th>WhatsApp</th><th>الشيفت</th><th>الحالة</th>{% if 'employees.edit' in permissions %}<th>الإجراءات</th>{% endif %}</tr></thead>
+<main class="wb wb--insp">
+<header class="ph"><div class="ph-t"><h1>الموظفون</h1><p>اختر موظفاً من الجدول لتظهر بياناته وكل إجراءاته بالعمود الأيسر.</p></div><div class="ph-facts" id="eFacts"></div><div class="ph-act">{% if 'recurring.view' in permissions %}<a class="btn btn-light" href="/recurring">المهام الثابتة / المتكررة</a>{% endif %}{% if 'users.manage' in permissions %}<a class="btn btn-light" href="/job-profiles">تعريف الوظائف والتعليمات</a>{% endif %}{% if 'employees.edit' in permissions %}<button onclick="openAdd()">＋ موظف جديد</button>{% endif %}</div></header>
+<aside class="wb-rail"><section class="rbox"><h3>بحث</h3><div class="rb"><input id="eq" placeholder="اسم الموظف"></div></section><section class="rbox"><h3>الحالة</h3><nav class="rlist" id="eState"></nav></section><section class="rbox"><h3>الأقسام</h3><nav class="rlist" id="eDept"></nav></section></aside>
+<section class="wb-main"><div class="sheet"><div class="sheet-bar"><h2>قائمة الموظفين</h2><small id="eCount"></small></div><div class="scroll-box">
+<table class="sticky-table emp-table">
+<thead><tr><th>الاسم</th><th>القسم</th><th>المهام المفتوحة</th><th>Telegram</th><th>الحالة</th></tr></thead>
 <tbody id="body"></tbody>
-</table></div></div>
+</table></div></div></section>
+<aside class="wb-insp" id="empInsp"><div class="sheet"><div class="sheet-body empty">اختر موظفاً من الجدول</div></div></aside>
 </main>
 
 <div class="modal-backdrop" id="modal">
@@ -64,31 +59,46 @@ function selectedDays(){
   return [...document.querySelectorAll('.wd:checked')].map(x=>x.value).join(',');
 }
 
+let EQ={state:'',dept:'',sel:null};
+const tgText=e=>e.telegram_chat_id?(e.telegram_enabled?'✅ مربوط':'⚠️ مربوط · الإرسال موقوف'):'غير مربوط';
+function renderList(){
+  const q=$('eq').value.trim(),base=rows.filter(e=>!q||String(e.name||'').includes(q)),
+   st={'':()=>1,active:e=>e.is_active,off:e=>!e.is_active,linked:e=>e.telegram_chat_id,unlinked:e=>!e.telegram_chat_id},
+   a=base.filter(e=>st[EQ.state](e)&&(!EQ.dept||(e.department||'—')===EQ.dept)),max=Math.max(1,...rows.map(e=>e.open_tasks||0));
+  bimRail($('eState'),[['','الكل'],['active','نشط'],['off','موقوف'],['linked','مربوط بتلغرام'],['unlinked','غير مربوط']].map(([v,label])=>({v,label,n:base.filter(st[v]).length})),EQ.state,v=>{EQ.state=v;renderList()});
+  const dc=bimCount(base,e=>e.department||'—');bimRail($('eDept'),[{v:'',label:'كل الأقسام',n:base.length},...[...dc].map(([v,n])=>({v,label:v,n}))],EQ.dept,v=>{EQ.dept=v;renderList()});
+  bimFacts($('eFacts'),[{n:rows.filter(e=>e.is_active).length,label:'نشط'},{n:rows.filter(e=>!e.telegram_chat_id).length,label:'غير مربوط بتلغرام',cls:'due'},{n:rows.reduce((s,e)=>s+(e.open_tasks||0),0),label:'مهمة مفتوحة'}]);
+  $('eCount').textContent=bimArDigits(a.length)+' موظف';
+  $('body').innerHTML=a.map(e=>`<tr data-id="${e.id}" class="${+EQ.sel===+e.id?'is-sel':''}">
+      <td class="name-red">${bimEmpLink(e.id,e.name)}</td>
+      <td>${bimEsc(e.department||'—')}</td>
+      <td><span class="mbar"><i style="width:${Math.round((e.open_tasks||0)/max*100)}%"></i></span> ${bimArDigits(e.open_tasks||0)}</td>
+      <td>${tgText(e)}</td>
+      <td><span class="ds-tag" data-v="${e.is_active?'نشط':'معطل'}">${e.is_active?'نشط':'موقوف'}</span></td>
+    </tr>`).join('')||'<tr><td colspan="5" class="empty">لا يوجد موظفون</td></tr>';
+  if(EQ.sel)showEmp(EQ.sel);
+}
+function showEmp(id){const e=rows.find(x=>+x.id===+id);if(!e)return;EQ.sel=id;document.querySelectorAll('#body tr').forEach(r=>r.classList.toggle('is-sel',+r.dataset.id===+id));
+  $('empInsp').innerHTML=`<div class="sheet"><div class="sheet-bar"><h2>${bimEsc(e.name)}</h2><a class="grow" style="text-align:end" href="/employee/${e.id}">ملف الموظف ←</a></div><dl class="kv">
+   <dt>القسم</dt><dd>${bimEsc(e.department||'—')}</dd><dt>المهام المفتوحة</dt><dd>${bimArDigits(e.open_tasks||0)}</dd>
+   <dt>Telegram</dt><dd>${tgText(e)}${e.telegram_chat_id?`<small style="display:block">${bimEsc(e.telegram_chat_id)}</small>`:''}</dd>
+   <dt>WhatsApp</dt><dd>${bimEsc(e.whatsapp||'—')}</dd><dt>الشيفت</dt><dd>${bimEsc(e.shift_type||'بدون')}<small style="display:block">${bimEsc(e.shift_start||'—')} → ${bimEsc(e.shift_end||'—')}</small></dd>
+   <dt>الحالة</dt><dd>${e.is_active?'نشط':'موقوف'}</dd></dl>
+   {% if 'employees.edit' in permissions %}<div class="sheet-body insp-acts">
+        <button onclick="openEdit(${e.id})">✏️ تعديل</button>
+        {% if 'recurring.view' in permissions %}<a class="btn btn-light" href="/recurring?employee_id=${e.id}">المهام الثابتة</a>{% endif %}
+        <button class="btn-light" onclick="makeLink(${e.id})">🔗 ${e.telegram_chat_id?'رابط ربط جديد':'ربط Telegram'}</button>
+        ${e.telegram_chat_id?`<button class="btn-light" onclick="unlinkTelegram(${e.id})">⛓️‍💥 فك الربط</button>`:''}
+        <button class="btn-danger" onclick="deleteEmployee(${e.id})">🗑 حذف</button></div>{% endif %}</div>`}
 async function load(){
   try{
     rows=await bimRequest('/api/employees?all=1');
-    $('body').innerHTML=rows.map(e=>`<tr>
-      <td class="name-red">${bimEmpLink(e.id,e.name)}</td>
-      <td>${bimEsc(e.department||'—')}</td>
-      <td>${bimArDigits(e.open_tasks||0)}</td>
-      <td>${e.telegram_chat_id?(e.telegram_enabled?'✅ مربوط':'⚠️ مربوط · الإرسال موقوف'):'غير مربوط'}${e.telegram_chat_id?`<small style="display:block">${bimEsc(e.telegram_chat_id)}</small>`:''}</td>
-      <td>${bimEsc(e.whatsapp||'—')}</td>
-      <td>${bimEsc(e.shift_type||'بدون')}<small style="display:block">${bimEsc(e.shift_start||'—')} → ${bimEsc(e.shift_end||'—')}</small></td>
-      <td>${e.is_active?'نشط':'موقوف'}</td>
-      {% if 'employees.edit' in permissions %}
-      <td><div class="toolbar">
-        <button class="btn-sm" onclick="openEdit(${e.id})">✏️ تعديل</button>
-        {% if 'recurring.view' in permissions %}<a class="btn btn-sm" href="/recurring?employee_id=${e.id}">المهام الثابتة</a>{% endif %}
-        <button class="btn-sm btn-light" onclick="makeLink(${e.id})">🔗 ${e.telegram_chat_id?'رابط ربط جديد':'ربط Telegram'}</button>
-        ${e.telegram_chat_id?`<button class="btn-sm btn-light" onclick="unlinkTelegram(${e.id})">⛓️‍💥 فك الربط</button>`:''}
-        <button class="btn-sm btn-danger" onclick="deleteEmployee(${e.id})">🗑 حذف</button>
-      </div></td>
-      {% endif %}
-    </tr>`).join('');
+    renderList();
   }catch(e){
     bimToast(e.message||'تعذر تحميل الموظفين','err');
   }
 }
+$('eq').addEventListener('input',renderList);$('body').addEventListener('click',ev=>{if(ev.target.closest('a'))return;const tr=ev.target.closest('tr[data-id]');if(tr)showEmp(tr.dataset.id)});
 async function deleteEmployee(id){const e=(rows||[]).find(x=>+x.id===+id)||{};if(await bimDeleteEmployee(id,e.name||'',{{ 'true' if 'users.manage' in permissions else 'false' }}))load()}
 function closeModal(){$('modal').classList.remove('show')}
 function openAdd(){

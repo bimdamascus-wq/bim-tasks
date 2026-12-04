@@ -1,22 +1,13 @@
 {% extends "base.html" %}{% block content %}
-<style>
-.team-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.team-card{border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:12px;background:var(--card,#fff)}
-.team-card.late{border-color:#c62828}
-.team-card h3{margin:0 0 6px;font-size:1rem}
-.team-card .meta{font-size:.85rem;opacity:.8;margin-bottom:8px;line-height:1.6}
-.team-card .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.team-card select{flex:1 1 120px;min-height:40px}
-.team-card button{min-height:40px}
-.team-filter button.on{outline:2px solid currentColor}
-</style>
-<main class="page-shell"><section class="page-title"><div><h1>متابعة الفريق</h1><p>مهام فريقك المفتوحة والمتأخرة، مع تغيير الحالة أو تحويل المهمة لموظف آخر أو إرسال تذكير على Telegram.</p></div></section>
-<div class="kpi-grid"><div class="kpi"><span>مفتوحة</span><b id="teamOpen">0</b></div><div class="kpi"><span>متأخرة</span><b id="teamLate">0</b></div><div class="kpi"><span>لم تُفتح بعد</span><b id="teamUnseen">0</b></div></div>
-<section class="panel">
-<div class="toolbar team-filter" id="teamFilter"><button class="btn-sm on" data-f="all">الكل</button><button class="btn-sm btn-light" data-f="late">المتأخرة</button><button class="btn-sm btn-light" data-f="unseen">لم تُفتح</button></div>
-<div class="form-grid"><div class="field"><label>الموظف</label><select id="teamMember"><option value="">كل الفريق</option></select></div><div class="field"><label>بحث</label><input id="teamSearch" type="search" placeholder="عنوان المهمة"></div></div>
-</section>
-<section class="panel"><div class="team-cards" id="teamCards"></div><p class="notice" id="teamEmpty" style="display:none">لا توجد مهام مطابقة.</p></section>
+
+<main class="wb">
+<header class="ph"><div class="ph-t"><h1>متابعة الفريق</h1><p>مهام فريقك المفتوحة والمتأخرة، مع تغيير الحالة أو تحويل المهمة لموظف آخر أو إرسال تذكير على Telegram.</p></div><div class="ph-facts"><div><b id="teamOpen">0</b><span>مفتوحة</span></div><div class="late"><b id="teamLate">0</b><span>متأخرة</span></div><div class="due"><b id="teamUnseen">0</b><span>لم تُفتح بعد</span></div></div></header>
+<aside class="wb-rail">
+<section class="rbox"><h3>بحث</h3><div class="rb"><input id="teamSearch" type="search" placeholder="عنوان المهمة"></div></section>
+<section class="rbox"><h3>عرض</h3><nav class="rlist" id="teamFilter"><button class="on" data-f="all">الكل</button><button data-f="late">المتأخرة</button><button data-f="unseen">لم تُفتح</button></nav></section>
+<section class="rbox"><h3>الموظف</h3><nav class="rlist" id="teamPeopleList"></nav><select id="teamMember" hidden><option value="">كل الفريق</option></select></section>
+</aside>
+<section class="wb-main"><div class="sheet"><div class="sheet-bar"><h2 id="teamTitle">مهام الفريق المفتوحة</h2><small id="teamCount"></small></div><div class="team-cards" id="teamCards"></div><p class="notice" id="teamEmpty" style="display:none">لا توجد مهام مطابقة.</p></div></section>
 </main>
 {% endblock %}{% block scripts %}<script>
 const TEAM_STATUSES=['جديدة','بدأت','قيد التنفيذ','بانتظار','تم','ملغاة'];
@@ -30,6 +21,7 @@ async function loadTeam(){try{const [ts,es]=await Promise.all([bimRequest('/api/
 function renderTeam(){const q=teamSearch.value.trim(),m=teamMember.value;
  let a=teamTasks.filter(t=>(!m||String(t.employee_id)===m)&&(!q||String(t.title).includes(q))&&(teamF==='all'||(teamF==='late'&&isLate(t))||(teamF==='unseen'&&!t.viewed_at)));
  a.sort((x,y)=>(isLate(y)-isLate(x))||String(x.due_at||'9').localeCompare(String(y.due_at||'9')));
+ const pc=bimCount(teamTasks,t=>String(t.employee_id||''));bimRail(teamPeopleList,[{v:'',label:'كل الفريق',n:teamTasks.length},...teamPeople.filter(e=>pc.get(String(e.id))).map(e=>({v:e.id,label:e.name,n:pc.get(String(e.id)),cls:teamTasks.some(t=>+t.employee_id===+e.id&&isLate(t))?'late':''}))],m,v=>{teamMember.value=v;renderTeam()});teamCount.textContent=bimArDigits(a.length)+' مهمة';
  teamEmpty.style.display=a.length?'none':'block';
  teamCards.innerHTML=a.map(t=>`<div class="team-card ${isLate(t)?'late':''}" id="team-task-${t.id}"><h3><a href="/task/${t.id}">${bimEsc(t.title)}</a></h3>
  <div class="meta">👤 ${t.employee_id?bimEmpLink(t.employee_id,t.employee_name):bimEsc(t.employee_name)} · ${bimEsc(t.priority)}${t.due_at?' · ⏰ '+bimDate(t.due_at):''}${isLate(t)?' · <b>متأخرة</b>':''}${t.viewed_at?'':' · 👁️ لم تُفتح'}</div>
@@ -39,6 +31,6 @@ function renderTeam(){const q=teamSearch.value.trim(),m=teamMember.value;
 async function teamStatus(id,status){try{await bimRequest('/api/tasks/'+id+'/status',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});bimToast('تم تغيير الحالة');loadTeam()}catch(e){bimToast(e.message,'err');loadTeam()}}
 async function teamAssign(id,eid){const name=(teamPeople.find(e=>String(e.id)===String(eid))||{}).name||'';if(!confirm('تحويل المهمة إلى '+name+'؟'))return loadTeam();try{await bimRequest('/api/tasks/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({employee_id:+eid})});bimToast('تم تحويل المهمة');loadTeam()}catch(e){bimToast(e.message,'err');loadTeam()}}
 async function teamRemind(id,btn){btn.disabled=true;try{const r=await bimRequest('/api/tasks/'+id+'/telegram',{method:'POST'});bimToast(r.ok?(r.queued?'التذكير بالطابور وسيُرسل قريباً':'تم إرسال التذكير'):'تعذر الإرسال: '+(r.error||'الموظف غير مربوط بـ Telegram'),r.ok?'ok':'err')}catch(e){bimToast(e.message,'err')}finally{btn.disabled=false}}
-teamFilter.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;teamF=b.dataset.f;teamFilter.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('btn-light',x!==b)});renderTeam()});
+teamFilter.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;teamF=b.dataset.f;teamFilter.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);0});renderTeam()});
 teamMember.onchange=renderTeam;teamSearch.oninput=renderTeam;loadTeam();
 </script>{% endblock %}
