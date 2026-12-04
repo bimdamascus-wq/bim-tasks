@@ -594,3 +594,11 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   Matrix, unverified list, rollback: docs/audit/STRUCTURAL_2026-12-04.md. Before/after: dist/structural_before_after.pdf.
   Package `structural` (commit 89b8856, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd/3f877c2/09e1bfb; cumulative
   incl. command_bar, 90 files) — NOT confirmed. Session ended -> docs/handoff/SESSION_15.md.
+- Report 21:17 (2026-12-04): `full_width` 18:51, `command_bar` 19:39, `structural` 21:11 installed; 8797 lan+workers and
+  8798 external on 89b8856. `main` fast-forwarded to 89b8856. Owner: "home did not change" — true, the home only got a
+  rearrangement (same pieces); offered 3 pictures of a truly new home, waiting. Desktop report shortcut still missing
+  after install (cause unknown; read logs\update_structural_*.log if he sends it).
+  OPEN: off-site backup FAILING since 2026-11-25 ("chat not found" for admin ابومحمدكريم = he never pressed Start on the
+  NEW bot); hourly security_alert to him fails too (526 failed queue rows). Fix is on his phone: open the new bot, Start.
+  Usage now: deputies use the site a lot (/tasks 226, /employees 134); never opened: /my-work, /operations-reports, /backup.
+
