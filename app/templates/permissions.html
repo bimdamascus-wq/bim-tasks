@@ -14,7 +14,7 @@
 </div></details>
 </aside>
 <section class="wb-main"><div class="sheet"><div class="sheet-bar"><h2>الصلاحيات حسب الدور</h2><span class="grow"></span><small>✓ مسموح · ◐ يتفعّل لشخص · — ممنوع</small></div>
-<div class="scroll-box pm-matrix"><table class="sticky-table" data-plain>
+<div class="scroll-box pm-matrix"><table class="sticky-table">
 <thead><tr><th>الصلاحية</th>{% for code,name,_ in A.ROLES %}<th style="text-align:center">{{ name }}</th>{% endfor %}<th>الصفحات المرتبطة</th></tr></thead>
 <tbody>{% for code,label,group in A.PERMISSIONS %}<tr><td>{{ label }}<br><small><code>{{ code }}</code></small></td>
 {% for role,_,_ in A.ROLES %}<td style="text-align:center;font-size:18px">{% if code in A.MATRIX[role] %}✓{% elif code in A.OPTIONAL[role] %}◐{% else %}<span style="opacity:.35">—</span>{% endif %}</td>{% endfor %}

@@ -295,6 +295,11 @@ body.ds .mbar.late>i{background:var(--late)}
   body.ds .cfg-sec>header{border-inline-end:0;border-bottom:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0}
   body.ds .ph-facts>*{padding:0 var(--s3)}
   body.ds .ph-act{margin-inline-start:0;width:100%}
+  /* phone: rail lists become one scrollable chip row so the data stays near the top */
+  body.ds .wb-rail{display:flex;flex-direction:column;gap:var(--s2)}
+  body.ds .wb-rail .rlist{flex-direction:row;overflow-x:auto;gap:4px;padding:4px}
+  body.ds .wb-rail .rlist>:is(a,button){flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;min-height:32px}
+  body.ds .wb-rail .rlist>:is(a,button).on{box-shadow:none;border-color:var(--brand)}
 }
 
 /* ---------------- surfaces ---------------- */
@@ -792,10 +797,10 @@ body.ds .bd-add button{border-radius:var(--r-sm);padding:0 20px}
 /* number tiles: tinted by meaning, icon in a circle */
 .bd-kpis{display:flex;flex-wrap:wrap;gap:0;background:transparent;border:0;overflow:visible}
 body.ds .bd-top .bd-kpi{padding:2px 14px;border:0;border-inline-start:1px solid var(--line);border-top:0;border-radius:0;background:transparent;min-height:0;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:8px}
-body.ds .bd-top .bd-kpi .ic{grid-row:1/3;width:28px;height:28px}
+body.ds .bd-top .bd-kpi .ic{grid-row:1/4;width:28px;height:28px}
 body.ds .bd-top .bd-kpi b{font-size:var(--fs-t2);grid-row:1;grid-column:2}
 body.ds .bd-top .bd-kpi span{grid-row:2;grid-column:2;font-size:var(--fs-cap)}
-body.ds .bd-top .bd-kpi small{display:none}
+body.ds .bd-top .bd-kpi small{grid-row:3;grid-column:2;font-size:12px;color:var(--ink-3);white-space:nowrap}
 body.ds .bd-top .bd-kpi.on{background:var(--bg)}
 body.ds .bd-kpi{--c:var(--brand);--bg:var(--brand-bg);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;
   min-height:0;height:auto;padding:12px 18px;background:var(--paper);color:var(--ink);border:0;border-inline-start:1px solid var(--line);border-top:3px solid var(--c);border-radius:0;
