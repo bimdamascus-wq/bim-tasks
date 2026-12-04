@@ -1,31 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="page-shell">
-<section class="page-title">
-  <div><h1>النسخ الاحتياطي والطوارئ</h1><p>حماية قاعدة البيانات والمرفقات، مع Google Sheet كخطة تشغيل طوارئ مستقلة.</p></div>
-  <div class="toolbar">
-    {% if 'users.manage' in permissions %}
-    <button onclick="runBackup('db')">💾 نسخة قاعدة البيانات الآن</button>
-    <button class="btn-light" onclick="runBackup('full')">📦 نسخة كاملة الآن</button>
-    {% endif %}
-  </div>
-</section>
-<div class="kpi-grid">
-  <div class="kpi"><span>آخر نسخة قاعدة بيانات</span><b id="lastDb">—</b></div>
-  <div class="kpi"><span>آخر نسخة كاملة</span><b id="lastFull">—</b></div>
-  <div class="kpi"><span>مجلد النسخ</span><b style="font-size:14px" id="backupDir">—</b></div>
-</div>
-<section class="panel">
-  <h2>خطة الطوارئ</h2>
-  <div class="notice">
-    <b>إذا توقف BIM Tasks:</b> استمروا بالعمل على Google Sheet. عند عودة النظام تتم إعادة المزامنة، وتبقى نسخ قاعدة البيانات والمرفقات محفوظة بشكل مستقل.
-  </div>
-</section>
-<section class="panel">
-  <h2>آخر النسخ المحفوظة</h2>
-  <div id="backupList">جاري القراءة...</div>
-</section>
-</main>
+<main class="wb wb--rec">
+<header class="ph"><div class="ph-t"><h1>النسخ الاحتياطي والطوارئ</h1><p>حماية قاعدة البيانات والمرفقات، مع Google Sheet كخطة تشغيل طوارئ مستقلة.</p></div>
+  <div class="ph-facts"><div><b id="lastDb">—</b><span>آخر نسخة قاعدة بيانات</span></div><div><b id="lastFull">—</b><span>آخر نسخة كاملة</span></div><div><b id="bCount">—</b><span>نسخة محفوظة</span></div></div>
+  <div class="ph-act">{% if 'users.manage' in permissions %}<button onclick="runBackup('db')">💾 نسخة قاعدة البيانات الآن</button><button class="btn-light" onclick="runBackup('full')">📦 نسخة كاملة الآن</button>{% endif %}</div></header>
+<section class="wb-main"><div class="sheet"><div class="sheet-bar"><h2>آخر النسخ المحفوظة</h2></div><div class="scroll-box" id="backupList">جاري القراءة...</div></div></section>
+<aside class="wb-insp">
+<div class="sheet"><div class="sheet-bar"><h2>مجلد النسخ</h2></div><p class="sheet-body" dir="ltr" style="margin:0;word-break:break-all" id="backupDir">—</p></div>
+<div class="sheet"><div class="sheet-bar"><h2>خطة الطوارئ</h2></div><p class="sheet-body" style="margin:0"><b>إذا توقف BIM Tasks:</b> استمروا بالعمل على Google Sheet. عند عودة النظام تتم إعادة المزامنة، وتبقى نسخ قاعدة البيانات والمرفقات محفوظة بشكل مستقل.</p></div>
+</aside></main>
 {% endblock %}
 {% block scripts %}
 <script>
@@ -36,10 +19,10 @@ async function loadBackups(){
     const s=await bimRequest('/api/backup/status');
     lastDb.textContent=s.latest_db?new Date(s.latest_db.modified).toLocaleString('ar'):'لا توجد';
     lastFull.textContent=s.latest_full?new Date(s.latest_full.modified).toLocaleString('ar'):'لا توجد';
-    backupDir.textContent=s.backup_dir||'—';
-    backupList.innerHTML=(s.files||[]).length?`<table class="table"><thead><tr><th>الملف</th><th>الحجم</th><th>التاريخ</th></tr></thead><tbody>${
+    backupDir.textContent=s.backup_dir||'—';bCount.textContent=bimArDigits((s.files||[]).length);
+    backupList.innerHTML=(s.files||[]).length?`<table class="sticky-table"><thead><tr><th>الملف</th><th>الحجم</th><th>التاريخ</th></tr></thead><tbody>${
       s.files.map(x=>`<tr><td>${e(x.name)}</td><td>${humanSize(x.size)}</td><td>${e(new Date(x.modified).toLocaleString('ar'))}</td></tr>`).join('')
-    }</tbody></table>`:'لا توجد نسخ بعد.';
+    }</tbody></table>`:'<p class="sheet-body muted-mini">لا توجد نسخ بعد.</p>';
   }catch(err){backupList.innerHTML='<div class="notice error">'+e(err.message)+'</div>'}
 }
 async function runBackup(kind){

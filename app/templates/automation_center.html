@@ -1,5 +1,24 @@
 {% extends "base.html" %}{% block content %}
-<main class="page-shell"><section class="page-title"><div><h1>مركز الأتمتة</h1><p>نقطة واحدة لكل الأتمتة: الشيفتات، التذكيرات الفردية، الجماعية، المهام المتكررة وQueue.</p></div><div class="toolbar"><button onclick="load()">تحديث</button></div></section>
-<div class="kpi-grid"><div class="kpi"><span>رسائل شيفت فعالة</span><b id="aShift">0</b></div><div class="kpi"><span>إجازات/استثناءات</span><b id="aEx">0</b></div><div class="kpi"><span>تذكيرات مهام</span><b id="aTask">0</b></div><div class="kpi"><span>تذكيرات مجموعات</span><b id="aGroup">0</b></div><div class="kpi"><span>مهام متكررة</span><b id="aRecurring">0</b></div><div class="kpi"><span>Queue انتظار</span><b id="aQueue">0</b></div></div>
-<section class="panel"><h2>إدارة الأتمتة</h2><div class="toolbar"><a class="btn" href="/shift-center">الشيفتات ورسائل البداية والنهاية</a><a class="btn-light" href="/telegram-center">إعدادات Telegram</a><a class="btn-light" href="/telegram-groups">التذكيرات الجماعية</a><a class="btn-light" href="/telegram-health">Queue / Health</a><a class="btn-light" href="/recurring">المهام المتكررة</a></div></section></main>
-{% endblock %}{% block scripts %}<script>const $=id=>document.getElementById(id);async function load(){try{const d=await bimRequest('/api/automation-summary');$('aShift').textContent=d.shift_messages||0;$('aEx').textContent=d.shift_exceptions||0;$('aTask').textContent=d.task_reminders||0;$('aGroup').textContent=d.group_reminders||0;$('aRecurring').textContent=d.recurring_tasks||0;$('aQueue').textContent=d.queue_pending||0}catch(e){bimToast(e.message,'err')}}load();</script>{% endblock %}
+<main class="wb wb--rec"><header class="ph"><div class="ph-t"><h1>مركز الأتمتة</h1><p>نقطة واحدة لكل الأتمتة: الشيفتات، التذكيرات الفردية، الجماعية، المهام المتكررة وطابور Telegram.</p></div>
+<div class="ph-facts" id="aFacts"></div><div class="ph-act"><button class="btn-light" onclick="load()">تحديث</button></div></header>
+<section class="wb-main"><div class="sheet"><div class="sheet-bar"><h2>طابور رسائل Telegram</h2><span class="grow"></span><nav class="rlist row" id="qState"></nav><button class="btn-sm" onclick="retryFailed()">↻ إعادة كل المتعثرة</button></div>
+<div class="scroll-box"><table class="sticky-table"><thead><tr><th>الوقت</th><th>الحالة</th><th>المحاولات</th><th>النوع</th><th>الرسالة</th><th>الخطأ</th><th></th></tr></thead><tbody id="qRows"></tbody></table></div></div></section>
+<aside class="wb-insp"><div class="sheet"><div class="sheet-bar"><h2>خريطة الأتمتة</h2></div><table class="sticky-table" data-plain><thead><tr><th>الأتمتة</th><th>فعّال</th><th>تُدار من</th></tr></thead><tbody>
+<tr><td>رسائل الشيفت</td><td id="aShift">0</td><td><a href="/shift-center#scMsgs">الشيفتات</a></td></tr>
+<tr><td>إجازات واستثناءات</td><td id="aEx">0</td><td><a href="/shift-center#scEx">الشيفتات</a></td></tr>
+<tr><td>تذكيرات المهام</td><td id="aTask">0</td><td><a href="/tasks">المهام</a></td></tr>
+<tr><td>تذكيرات المجموعات</td><td id="aGroup">0</td><td><a href="/telegram-groups">المجموعات</a></td></tr>
+<tr><td>مهام متكررة</td><td id="aRecurring">0</td><td><a href="/recurring">المتكررة</a></td></tr>
+<tr><td>رسائل بالانتظار</td><td id="aQueue">0</td><td><a href="/telegram-center">إعدادات Telegram</a></td></tr>
+</tbody></table></div></aside></main>
+{% endblock %}{% block scripts %}<script>const $=id=>document.getElementById(id);
+const QS={pending:'بالانتظار',retrying:'إعادة محاولة',failed:'متعثرة',sent:'أُرسلت'};let Q=[],QF='';
+function drawQ(){const n=k=>Q.filter(x=>x.status===k).length;
+ bimRail($('qState'),[{v:'',label:'الكل',n:Q.length},...['failed','retrying','pending','sent'].map(k=>({v:k,label:QS[k],n:n(k),cls:k==='failed'?'late':''}))],QF,v=>{QF=v;drawQ()});
+ $('qRows').innerHTML=Q.filter(x=>!QF||x.status===QF).map(x=>`<tr><td>${bimDate(x.created_at)}</td><td>${bimEsc(QS[x.status]||x.status)}</td><td>${bimArDigits(x.attempts)}/${bimArDigits(x.max_attempts)}</td><td>${bimEsc(x.source_type||'')}</td><td>${bimEsc((x.message_text||'').slice(0,90))}</td><td>${bimEsc((x.last_error||'—').slice(0,80))}</td><td>${x.status!=='sent'?`<button class="btn-sm btn-light" onclick="retryOne(${x.id})">↻ إعادة</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="muted-mini">الطابور فارغ.</td></tr>'}
+async function load(){try{const [d,q]=await Promise.all([bimRequest('/api/automation-summary'),bimRequest('/api/telegram-queue?limit=300')]);
+ $('aShift').textContent=d.shift_messages||0;$('aEx').textContent=d.shift_exceptions||0;$('aTask').textContent=d.task_reminders||0;$('aGroup').textContent=d.group_reminders||0;$('aRecurring').textContent=d.recurring_tasks||0;$('aQueue').textContent=d.queue_pending||0;
+ Q=q;bimFacts($('aFacts'),[{n:d.queue_pending||0,label:'رسالة بالانتظار'},{n:Q.filter(x=>x.status==='failed').length,label:'متعثرة',cls:'late'},{n:(d.task_reminders||0)+(d.group_reminders||0),label:'تذكير فعّال'},{n:d.recurring_tasks||0,label:'مهمة متكررة'}]);drawQ()}catch(e){bimToast(e.message,'err')}}
+async function retryOne(id){try{await bimRequest('/api/telegram-queue/'+id+'/retry',{method:'POST'});bimToast('رجعت للطابور');load()}catch(e){bimToast(e.message,'err')}}
+async function retryFailed(){try{await bimRequest('/api/telegram-queue/retry-failed',{method:'POST'});bimToast('أُعيدت المتعثرة للطابور');load()}catch(e){bimToast(e.message,'err')}}
+load();</script>{% endblock %}
