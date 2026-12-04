@@ -262,7 +262,7 @@ body.ds .cfg-sec>.cb{padding:var(--s4);min-width:0;display:flex;flex-direction:c
 body.ds .cfg-sec .form-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 body.ds .cfg-sec .cb>.toolbar{justify-content:flex-start}
 /* analysis grid (reports): wide sheet + side summaries */
-body.ds .an{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--s3);align-items:start}
+body.ds .an{display:grid;grid-template-columns:fit-content(100%) minmax(320px,1fr);gap:var(--s3);align-items:start}
 body.ds .an>*{min-width:0}
 body.ds .an>.an-span{grid-column:1}
 body.ds .an-side{display:flex;flex-direction:column;gap:var(--s3);grid-row:1/span 2;grid-column:2}
@@ -543,6 +543,18 @@ body.ds .u-app fieldset legend{font-weight:700;padding:0 var(--s2)}
 body.ds .u-app .u-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:0;padding:var(--s2) 0;border-bottom:1px solid var(--line)}
 body.ds .u-app .u-check{display:inline-flex;align-items:center;gap:6px;padding:4px var(--s3) 4px 0;font-weight:500}
 body.ds .u-app button{margin:2px}
+body.ds .u-split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);gap:var(--s3);align-items:start}
+body.ds .u-split--wide{grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr)}
+body.ds .u-app form.u-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);align-items:stretch;margin:0}
+body.ds .u-app form.u-steps>section{grid-column:auto}
+body.ds .u-steps .sheet-body{display:flex;flex-direction:column;gap:var(--s2)}
+body.ds .u-app .u-steps .u-check{display:flex}
+body.ds .u-perm{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s2) var(--s3);margin:0}
+body.ds .u-perm>.full{grid-column:1/-1}
+body.ds .u-app .cfg-main form{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:var(--s3)}
+body.ds .u-app .cfg-sec .form-grid{display:grid}
+body.ds .sheet-bar .field{flex-direction:row;align-items:center;gap:6px}
+@media (max-width:1000px){body.ds :is(.u-split,.u-split--wide),body.ds .u-app form.u-steps{grid-template-columns:minmax(0,1fr)}}
 body.ds .team-card{display:grid;grid-template-columns:minmax(220px,1.3fr) 1.7fr auto;align-items:stretch;border-bottom:1px solid var(--line);background:var(--paper)}
 body.ds .team-card:nth-child(even){background:var(--paper-2)}
 body.ds .team-card:last-child{border-bottom:0}

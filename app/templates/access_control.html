@@ -1,3 +1,3 @@
 {% extends "base.html" %}
-{% block content %}<main class="page-shell"><section class="page-title"><div><h1>{{ title }}</h1></div><p id="uMessage" class="u-msg" role="status" aria-live="polite"></p></section><section class="panel u-app"><div id="universalApp" data-page="access_control"></div></section></main>{% endblock %}
+{% block content %}<main class="wb wb--full"><header class="ph"><div class="ph-t"><h1>{{ title }}</h1><p>استثناءات صلاحيات حساب معيّن، وقناة الموظف وسعته.</p></div><p id="uMessage" class="u-msg ph-act" role="status" aria-live="polite"></p></header><section class="wb-main u-app"><div id="universalApp" data-page="access_control"></div></section></main>{% endblock %}
 {% block scripts %}<script src="/static/universal.js?v={{ asset_v }}"></script>{% endblock %}

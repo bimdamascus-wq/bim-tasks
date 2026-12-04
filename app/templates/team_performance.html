@@ -5,7 +5,7 @@
 <section class="wb-main"><div class="an">
 <div class="sheet"><div class="sheet-bar"><h2>الموظفون</h2></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>الموظف</th><th>القسم</th><th>جديدة</th><th>مكتملة</th><th>مكتملة متأخرة</th><th>متأخرة الآن</th><th>متوسط الإنجاز / ساعة</th></tr></thead><tbody id="perfRows"></tbody></table></div></div><div class="sheet an-span" id="perfTeamsPanel"><div class="sheet-bar"><h2>الفرق</h2></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>المسؤول</th><th>الموظفون</th><th>جديدة</th><th>مكتملة</th><th>مكتملة متأخرة</th><th>متأخرة الآن</th><th>متوسط الإنجاز / ساعة</th></tr></thead><tbody id="perfTeams"></tbody></table></div></div>
 
-<div class="an-side"><div class="sheet"><div class="sheet-bar"><h2>مكتملة مقابل متأخرة الآن</h2></div><div class="sheet-body" id="perfBars"></div></div><p class="notice">تُحسب المهام المسندة مباشرة للموظف. «متأخرة الآن» = مفتوحة وتجاوزت موعدها لحظة فتح التقرير.</p></div></div>
+<div class="an-side"><div class="sheet"><div class="sheet-bar"><h2>مكتملة مقابل متأخرة الآن</h2></div><div class="sheet-body" id="perfBars"></div></div><p class="notice">تُحسب المهام المسندة مباشرة للموظف. «متأخرة الآن» = مفتوحة وتجاوزت موعدها لحظة فتح التقرير.</p></div>
 </div></section></main>
 {% endblock %}{% block scripts %}<script>
 const perfQ=()=>'date_from='+encodeURIComponent(perfFrom.value)+'&date_to='+encodeURIComponent(perfTo.value);
