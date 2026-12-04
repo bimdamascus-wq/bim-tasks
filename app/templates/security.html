@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block content %}
 <main class="wb wb--rec">
 <header class="ph"><div class="ph-t"><h1>الأمان والحماية</h1><p>فحص حي لنقاط الدخول، النسخ خارج السيرفر، وسجل العمليات الحساسة.</p></div><div class="ph-facts" id="secFacts"></div>
-<div class="ph-act"><a class="btn btn-light" href="/permissions">جدول الصلاحيات</a><a class="btn btn-light" href="/account">حسابي</a></div></header>
+<div class="ph-act"><button type="button" onclick="backupNow()">💾 نسخة الآن</button><a class="btn btn-light" href="/permissions">جدول الصلاحيات</a><a class="btn btn-light" href="/account">حسابي</a></div></header>
 <section class="wb-main">
 <div class="sheet"><div class="sheet-bar"><h2>سجل العمليات الحساسة</h2></div><div class="sheet-body" id="chain" style="padding-bottom:0"></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>الوقت</th><th>العملية</th><th>المستخدم</th><th>على</th><th>تفاصيل</th><th>البوابة / العنوان</th></tr></thead><tbody id="sens"></tbody></table></div></div>
 <div class="sheet"><div class="sheet-bar"><h2>آخر محاولات دخول مرفوضة</h2></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>الوقت</th><th>الحساب المُدّعى</th><th>السبب</th><th>البوابة / العنوان</th></tr></thead><tbody id="denied"></tbody></table></div></div>

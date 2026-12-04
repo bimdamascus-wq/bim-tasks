@@ -192,7 +192,9 @@ body.ds .ph-act :is(input,select){width:auto;min-width:0}
 /* rail: filters, saved views, people — always visible, never a collapsed «تصفية» box */
 body.ds .wb-rail{display:flex;flex-direction:column;gap:var(--s3);position:sticky;top:120px;max-height:calc(100vh - 136px);overflow:auto;padding-top:var(--s4)}
 body.ds .wb-main,body.ds .wb-insp{display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s4)}
-body.ds .wb-insp{position:sticky;top:120px;max-height:calc(100vh - 136px);overflow:auto}
+/* boxes in a column never shrink: a squeezed box let its content spill over the next one (owner 2026-12-04, /security) */
+body.ds :is(.wb-rail,.wb-main,.wb-insp)>*{flex-shrink:0}
+body.ds .wb-insp{align-self:start}
 body.ds .rbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg)}
 body.ds .rbox>h3,body.ds .rbox>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);background:var(--paper-2);border-bottom:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;cursor:default;list-style:none}
 body.ds .rbox>.rb{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
