@@ -576,3 +576,12 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   errors (only /api/iphone/setup 500 = no iPhone secret on the demo, by design). Package `full_width` (commit 3f877c2,
   BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd; cumulative incl. tg_members, 72 files) — NOT confirmed.
   Before/after picture: dist/full_width_before_after.png (gitignored).
+- 2026-12-04 (cont.): owner sent a second English brief («COMPLETE SYSTEM UI/UX REINVENTION, CODE AUDIT»). Done:
+  COMMAND BAR design — base.html has NO side menu any more: dark `.ds-bar` on top (brand, ds_nav links, search, bell,
+  state, account/logout; id dsSide kept for the drawer <=1280px), white `.ds-context` strip (crumb + tabs + date), page
+  titles on a white header band. Tokens: warm stone bg, petrol-navy `--brand`, ink `--bar*`, BIM red `--accent` (identity
+  only, never for actions), `--th` table headers. Audit: /docs+/openapi off, task field validation (500 on bad priority),
+  dead v510 code. Details + verification: docs/audit/AUDIT_2026-12-04.md. Checkpoint tag `pre-reinvention-2026-12-04`.
+  Package `command_bar` (commit 09e1bfb, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd/3f877c2; cumulative incl.
+  full_width + tg_members, 76 files) — NOT confirmed. Replaces `full_width` (never installed).
+
