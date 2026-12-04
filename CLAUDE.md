@@ -608,3 +608,14 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   scratchpad squeeze idea = for every column child, scrollHeight > clientHeight without overflow:auto => squeezed.
   Offered: a package that brings back the pre-structural layout if he still wants it.
 
+- 2026-12-04 night (session 15): owner sent a THIRD English brief («ENTERPRISE COMMAND CENTER») + a reference picture
+  (ERP Pro dashboard: navy side menu on the right, white top bar, 5 tinted KPI cards, donut | line chart | alerts,
+  bar charts, tasks, recent-operations table with tabs). Built (not shipped): shell = navy side menu (`.ds-side`, groups,
+  report card, collapses to icons via #dsMenu, `bimNavMini` in localStorage; drawer below 1100px) + white top bar
+  (date, round search, state, bell, account); tokens = blue `--brand` #1D5FD6, cool grey bg, radii 8/12; page heads on
+  the background, `.ph-facts` as small tinted cards; home (`#bd`) re-laid as the reference: tinted KPI cards, donut,
+  smooth 14-day lines, alerts, team, «المفتوحة لكل موظف» bars, «بنظرة سريعة», feed, work queue with tabs/table head.
+  Checks: pytest 78, snapshot ids only added, cmp boss/samer/ahmad clean (only the renamed menu button and the logo
+  link now inside the side menu), squeeze/overlap/HSCROLL clean on 40 pages at 1840/1280/390, contrast clean.
+  Pictures sent; waiting for «تمام» before building the package (BASE = what the next status report shows).
+  Demo here needs fastapi/httpx/h11/httpcore/annotated-doc cloned from GitHub on PYTHONPATH + an argon2 stub (no pip).

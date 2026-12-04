@@ -5,7 +5,10 @@ function init(){
   const side=$('dsSide'),menu=$('dsMenu'),shade=$('dsShade');
   if(menu&&side){
     const set=open=>{document.body.classList.toggle('ds-nav-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');if(shade)shade.hidden=!open};
-    menu.addEventListener('click',()=>set(!document.body.classList.contains('ds-nav-open')));
+    const wide=matchMedia('(min-width:1101px)');  // wide screens: the button shrinks the side menu to icons (remembered); narrow: drawer
+    const mini=on=>{document.body.classList.toggle('ds-nav-mini',on);menu.setAttribute('aria-expanded',String(!on));menu.setAttribute('aria-label',on?'توسيع القائمة':'تصغير القائمة');try{localStorage.setItem('bimNavMini',on?'1':'0')}catch(e){}};
+    if(wide.matches)mini(document.body.classList.contains('ds-nav-mini'));else menu.setAttribute('aria-expanded','false');
+    menu.addEventListener('click',()=>wide.matches?mini(!document.body.classList.contains('ds-nav-mini')):set(!document.body.classList.contains('ds-nav-open')));
     shade&&shade.addEventListener('click',()=>set(false));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ds-nav-open')){set(false);menu.focus()}});
     const act=side.querySelector('.is-active');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest'});
