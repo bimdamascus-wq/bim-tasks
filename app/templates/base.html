@@ -21,12 +21,15 @@
 {% if user %}
 <a class="ds-skip" href="#dsMain">تخطي إلى المحتوى</a>
 <div class="ds-app">
-  <aside class="ds-side" id="dsSide" aria-label="القائمة الرئيسية">
-    <div class="ds-brand">
+  {# 2026-12-04 «شريط القيادة»: one dark command bar on top (brand, every page, search, bell, connection, account);
+     the whole width below belongs to the page. On phones the page links open as a drawer (bim-shell.js, #dsMenu). #}
+  <header class="ds-bar">
+    <button type="button" class="ds-menu" id="dsMenu" aria-controls="dsSide" aria-expanded="false" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+    <a class="ds-brand" href="/" aria-label="{{ company.name }} — الرئيسية">
       <span class="ds-brand-logo"><img src="{{ '/company-logo' if company.logo else '/static/bim-logo-trim.png' }}" alt=""></span>
       <span class="ds-brand-text"><b>{{ company.name }}</b><small>إدارة المهام</small></span>
-    </div>
-    <nav class="ds-nav" aria-label="صفحات النظام">
+    </a>
+    <nav class="ds-side" id="dsSide" aria-label="صفحات النظام">
       {% for group, links in ds_nav(user, permissions, request.url.path) %}
       <div class="ds-nav-group">
         {% if group %}<div class="ds-nav-label">{{ group }}</div>{% endif %}
@@ -38,20 +41,8 @@
       </div>
       {% endfor %}
     </nav>
-    <div class="ds-user">
-      <span class="ds-avatar" aria-hidden="true">{{ (user['full_name'] or user['username'] or 'ب')[:1] }}</span>
-      <span class="ds-user-text"><b>{{ user['full_name'] or user['username'] }}</b><small>{{ {'admin':'المدير','deputy':'نائب المدير','supervisor':'المسؤول','employee':'الموظف'}.get(user['role_code'], '') }}</small></span>
-      <a class="ds-user-link{% if request.url.path == '/account' %} is-active{% endif %}" href="/account" title="حسابي" aria-label="حسابي"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></a>
-      <a class="ds-user-link" href="/logout" title="تسجيل الخروج" aria-label="تسجيل الخروج"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a>
-    </div>
-  </aside>
-  <div class="ds-shade" id="dsShade" hidden></div>
-  <div class="ds-body">
-    <header class="ds-top">
-      <button type="button" class="ds-menu" id="dsMenu" aria-controls="dsSide" aria-expanded="false" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
-      {% set pg = ds_page(request.url.path) %}<div class="ds-top-title"><svg class="ds-line lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ pg.icon }}"></path></svg><span>{{ ds_titles.get(request.url.path, title) }}</span></div>
+    <div class="ds-bar-tools">
       <label class="ds-search"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input id="dsSearch" type="search" placeholder="ابحث عن مهمة أو موظف" aria-label="بحث في المهام"></label>
-      <span class="ds-today" id="dsToday"></span>
       {% if user['role_code'] in ('admin','deputy','supervisor') %}
       <div class="ds-bell" id="dsBell">
         <button type="button" class="ds-bell-btn" id="dsBellBtn" aria-haspopup="true" aria-expanded="false" aria-controls="dsBellPanel" aria-label="التنبيهات"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg><span class="ds-bell-count" id="dsBellCount" hidden>0</span></button>
@@ -61,11 +52,25 @@
         </div>
       </div>
       {% endif %}
-      <span class="ds-state" id="dsState"><i></i><span>جاري التحقق</span></span>
-    </header>
+      <span class="ds-state" id="dsState" title="الاتصال بالخادم"><i></i><span>جاري التحقق</span></span>
+      <div class="ds-user">
+        <span class="ds-avatar" aria-hidden="true">{{ (user['full_name'] or user['username'] or 'ب')[:1] }}</span>
+        <span class="ds-user-text"><b>{{ user['full_name'] or user['username'] }}</b><small>{{ {'admin':'المدير','deputy':'نائب المدير','supervisor':'المسؤول','employee':'الموظف'}.get(user['role_code'], '') }}</small></span>
+        <a class="ds-user-link{% if request.url.path == '/account' %} is-active{% endif %}" href="/account" title="حسابي" aria-label="حسابي"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"></path></svg></a>
+        <a class="ds-user-link" href="/logout" title="تسجيل الخروج" aria-label="تسجيل الخروج"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="ds-shade" id="dsShade" hidden></div>
+  <div class="ds-body">
     <div class="ds-main" id="dsMain">
+      {% set pg = ds_page(request.url.path) %}
       {% set dtabs = ds_tabs(request, permissions, task_view) %}
-      {% if dtabs %}<div class="ds-tabs-wrap"><nav class="ds-tabs" aria-label="أقسام الصفحة">{% for t in dtabs %}<a href="{{ t.href }}" data-tab="{{ t.key }}" class="ds-tab{% if t.active %} is-active{% endif %}"{% if t.active %} aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}</nav></div>{% endif %}
+      <div class="ds-context"><div class="ds-context-in">
+        <span class="ds-crumb"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ pg.icon }}"></path></svg><span>{{ ds_titles.get(request.url.path, title) }}</span></span>
+        {% if dtabs %}<nav class="ds-tabs" aria-label="أقسام الصفحة">{% for t in dtabs %}<a href="{{ t.href }}" data-tab="{{ t.key }}" class="ds-tab{% if t.active %} is-active{% endif %}"{% if t.active %} aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}</nav>{% endif %}
+        <span class="ds-today" id="dsToday"></span>
+      </div></div>
 {% endif %}
 {% block content %}{% endblock %}
 {% if user %}
@@ -74,7 +79,6 @@
 </div>
 {% endif %}
 <script>window.companyBrand={{ company|tojson }};</script>
-<script src="/static/record-management.js?v={{ asset_v }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

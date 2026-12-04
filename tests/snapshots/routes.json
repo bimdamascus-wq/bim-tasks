@@ -12,8 +12,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "alH",
@@ -93,7 +92,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -129,8 +127,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -174,7 +171,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/bim-activity-labels.js",
     "/static/bim-activity-view.js"
    ],
@@ -227,8 +223,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "al",
@@ -1223,8 +1218,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -1258,8 +1252,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -1293,8 +1286,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "aEx",
@@ -1333,8 +1325,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "backupDir",
@@ -1372,7 +1363,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -1415,8 +1405,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1467,8 +1456,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -1523,8 +1511,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "add",
@@ -1574,7 +1561,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -1623,8 +1609,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1659,8 +1644,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "copyPersonalKey",
@@ -1774,8 +1758,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1821,8 +1804,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "adminEnabled",
@@ -1860,8 +1842,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "avgComplete",
@@ -1912,8 +1893,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1981,8 +1961,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2032,8 +2011,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "bkAttempt",
@@ -2085,8 +2063,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2125,8 +2102,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "audience_type",
@@ -2193,8 +2169,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "conflictList",
@@ -2236,8 +2211,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2271,8 +2245,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "archiveTask",
@@ -2319,8 +2292,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
@@ -2381,8 +2353,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2425,8 +2396,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "botId",
@@ -2471,8 +2441,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2545,8 +2514,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2624,8 +2592,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "active",
@@ -2709,7 +2676,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -2745,8 +2711,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "alH",
@@ -2826,7 +2791,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -2862,8 +2826,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2907,7 +2870,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/bim-activity-labels.js",
     "/static/bim-activity-view.js"
    ],
@@ -2960,8 +2922,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "al",
@@ -3956,8 +3917,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -3991,8 +3951,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -4026,8 +3985,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "aEx",
@@ -4066,8 +4024,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "backupDir",
@@ -4105,7 +4062,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -4148,8 +4104,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4200,8 +4155,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -4256,8 +4210,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "add",
@@ -4307,7 +4260,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -4356,8 +4308,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4392,8 +4343,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "copyPersonalKey",
@@ -4507,8 +4457,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4554,8 +4503,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "adminEnabled",
@@ -4593,8 +4541,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "avgComplete",
@@ -4645,8 +4592,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4714,8 +4660,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4765,8 +4710,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "bkAttempt",
@@ -4818,8 +4762,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4858,8 +4801,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "audience_type",
@@ -4926,8 +4868,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "conflictList",
@@ -4969,8 +4910,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -5004,8 +4944,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "archiveTask",
@@ -5052,8 +4991,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
@@ -5114,8 +5052,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -5158,8 +5095,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "botId",
@@ -5204,8 +5140,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -5278,8 +5213,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -5357,8 +5291,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "active",
@@ -5442,7 +5375,6 @@
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -5490,8 +5422,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsMain",
@@ -6138,8 +6069,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -6299,8 +6229,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsMain",
@@ -6378,8 +6307,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsMain",
@@ -6429,8 +6357,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "attachments",
@@ -6471,8 +6398,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
@@ -6611,8 +6537,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "alH",
@@ -6698,8 +6623,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -6749,8 +6673,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "al",
@@ -7489,8 +7412,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -7559,8 +7481,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7610,8 +7531,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -7660,8 +7580,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "add",
@@ -7779,8 +7698,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7854,8 +7772,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7916,8 +7833,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7973,8 +7889,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "attachments",
@@ -8020,8 +7935,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
@@ -8082,8 +7996,7 @@
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
     "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -8281,8 +8194,6 @@
   "GET /backup backup_page",
   "GET /company company_page",
   "GET /company-logo logo",
-  "GET /docs swagger_ui_html",
-  "GET /docs/oauth2-redirect swagger_ui_redirect",
   "GET /employee/{eid} employee_page",
   "GET /employees employees_page",
   "GET /follow follow_page",
@@ -8299,12 +8210,10 @@
   "GET /my-team my_team_page",
   "GET /my-work my_work",
   "GET /notification-center notification_center",
-  "GET /openapi.json openapi",
   "GET /operations-reports operations_reports_page",
   "GET /permissions permissions_page",
   "GET /record-management page",
   "GET /recurring recurring_page",
-  "GET /redoc redoc_html",
   "GET /security security_page",
   "GET /service-worker.js sw",
   "GET /settings settings_hub",
@@ -8328,10 +8237,6 @@
   "GET /v2/tasks <lambda>",
   "GET /v2/team <lambda>",
   "GET /workload workload_page",
-  "HEAD /docs swagger_ui_html",
-  "HEAD /docs/oauth2-redirect swagger_ui_redirect",
-  "HEAD /openapi.json openapi",
-  "HEAD /redoc redoc_html",
   "PATCH /api/bim-job-profiles/{jid} bim_job_profiles_update",
   "PATCH /api/employees/{eid} edit_employee",
   "PATCH /api/group-reminders/{rid} edit_group_reminder",

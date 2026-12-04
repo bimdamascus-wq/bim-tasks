@@ -26,7 +26,7 @@ function init(){
     }catch(e){}
     st.className='ds-state is-off';st.lastElementChild.textContent='غير متصل';
   }
-  health();setInterval(health,15000);
+  health();setInterval(()=>{if(!document.hidden)health()},15000);  // no pings from background tabs
   bell();
 }
 /* /tasks#table, #quick, #board, #cards open that view of "المهام" (old links and bookmarks). */
