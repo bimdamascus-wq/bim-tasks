@@ -37,6 +37,8 @@
   --sh-2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);
   --sh-8:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.14);
   --sh-28:0 0 8px rgba(0,0,0,.12),0 14px 28px rgba(0,0,0,.14);
+  /* page frame (2026-12-04 enterprise pass): every page uses the full window, one gutter */
+  --page-max:2200px; --page-pad:var(--s6); --page-gap:var(--s4);
   --ctl:36px; --ctl-lg:40px; --focus:0 0 0 2px var(--paper),0 0 0 4px var(--ink);
   /* old names still read by page blocks (alerts page, «المتابعة») */
   --v-paper:var(--paper); --v-ink:var(--ink); --v-ink2:var(--ink-2); --v-soft:var(--ink-3); --v-line:var(--line); --v-line2:var(--line-2);
@@ -123,7 +125,7 @@ body.ds .ds-bell-btn:hover{background:var(--hover);color:var(--ink);border-color
 .ds-bell-empty{padding:22px 16px;text-align:center;color:var(--ink-3);margin:0}
 
 /* ---------------- page frame ---------------- */
-body.ds .page-shell{max-width:1480px;margin:0 auto;padding:var(--s6) var(--s6) 48px;display:flex;flex-direction:column;gap:var(--s4)}
+body.ds .page-shell{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--page-pad) 48px;display:flex;flex-direction:column;gap:var(--page-gap)}
 body.ds .page-shell>*{margin:0}
 body.ds .page-title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4);padding:0}
 body.ds .page-title h1{margin:0;font-size:var(--fs-t2)}
@@ -131,9 +133,9 @@ body.ds .page-title p{margin:4px 0 0;color:var(--ink-3);max-width:80ch}
 body.ds .section-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
 body.ds .section-head h2{margin:0}
 body.ds .section-head p{margin:2px 0 0;color:var(--ink-3);font-size:var(--fs-sm)}
-body.ds>p,body.ds .ds-main>p{max-width:1480px;margin:var(--s4) auto 0;padding:0 var(--s6)}
+body.ds>p,body.ds .ds-main>p{max-width:var(--page-max);margin:var(--s4) auto 0;padding:0 var(--page-pad)}
 /* tab bar of merged pages (Fluent TabList: text tabs, brand underline on the selected one) */
-body.ds .ds-tabs-wrap{max-width:1480px;margin:0 auto;padding:var(--s3) var(--s6) 0}
+body.ds .ds-tabs-wrap{max-width:var(--page-max);margin:0 auto;padding:var(--s3) var(--page-pad) 0}
 body.ds .ds-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line)}
 body.ds .ds-tab{position:relative;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;font-size:var(--fs-body);font-weight:500;color:var(--ink-2);text-decoration:none;white-space:nowrap;border-radius:var(--r) var(--r) 0 0}
 body.ds .ds-tab:hover{background:var(--hover);color:var(--ink)}
@@ -156,6 +158,11 @@ body.ds .green{color:var(--done)!important}
 body.ds .blue{color:var(--brand)!important}
 body.ds .num{font-variant-numeric:tabular-nums}
 body.ds :is(.two-col,.detail-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+body.ds .detail-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+body.ds .comments{max-height:420px;overflow:auto}
+body.ds .attachment{display:flex;justify-content:space-between;gap:var(--s2);align-items:center}
+body.ds .comment b{display:block}body.ds .comment small{color:var(--ink-3)}body.ds .voice-player{width:100%;margin-top:6px}
+body.ds .ds-main>p.ds-lifecycle{margin:var(--s3) auto calc(-1 * var(--s3));text-align:end;font-size:var(--fs-sm)}
 body.ds .detail-row{display:flex;justify-content:space-between;gap:var(--s3);padding:8px 12px;border:1px solid var(--line-2);border-top:0}
 body.ds .detail-row:first-of-type{border-top:1px solid var(--line-2)}
 body.ds .detail-row:nth-child(even){background:var(--paper-2)}
@@ -246,6 +253,17 @@ body.ds :where(tbody tr:hover){background:var(--brand-bg)}
 body.ds :is(th,td).ds-col-wrap{white-space:normal;min-width:180px;max-width:440px;overflow-wrap:anywhere}
 body.ds th.ds-col-wrap{white-space:nowrap}
 body.ds .sticky-table thead th{position:sticky;top:0;z-index:2}
+/* enterprise pass 2026-12-04: a table with a long-text column fills the card; every other column keeps its content width
+   (standing rule 2026-11-02) and only the long-text column takes the spare space. Headers stay visible while scrolling. */
+body.ds table.ds-fill:not(.bim-colw-fixed){width:100%}
+body.ds table.ds-fill:not(.bim-colw-fixed) :is(th,td):not(.ds-col-wrap){width:1%}
+body.ds table.ds-fill :is(th,td).ds-col-wrap{max-width:none}
+body.ds td>.toolbar{flex-wrap:nowrap}
+body.ds .scroll-box:has(>table.ds-fill){width:100%}
+@media (min-width:1001px){
+  body.ds :is(.scroll-box,.ds-tscroll,.table-wrap,.al-table-wrap){max-height:calc(100vh - 150px);overflow:auto}
+  body.ds :is(.scroll-box,.ds-tscroll,.table-wrap,.al-table-wrap)>table>thead th{position:sticky;top:0;z-index:2}
+}
 body.ds td :is(.btn-sm,button){min-height:30px;font-size:var(--fs-sm);padding:0 10px}
 body.ds .ar-date{white-space:nowrap}
 /* /manage «تعديل سريع»: one row per task, readable text (owner 2026-12-01: «الأحرف صغيرة وبدها مجهر»), no wide gaps */
@@ -326,7 +344,7 @@ body.ds .ds-login-form button{min-height:44px;font-size:var(--fs-lg);width:100%}
 .ds-login-gate{font-size:var(--fs-sm);color:var(--ink-3);text-align:center}
 
 /* «الإعدادات» hub */
-.hub{max-width:1480px;margin:0 auto;padding:var(--s6) var(--s6) 40px;display:flex;flex-direction:column;gap:var(--s5)}
+.hub{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--page-pad) 48px;display:flex;flex-direction:column;gap:var(--s5)}
 body.ds .hub-head h1{font-size:var(--fs-t2);margin:0}
 .hub-head p{margin:4px 0 0;color:var(--ink-3)}
 body.ds .hub-group h2{font-size:var(--fs-sm);color:var(--ink-3);margin:0 0 8px}
@@ -357,6 +375,19 @@ body.ds .employee-job{font-size:var(--fs-sm);color:var(--ink-3)}
 /* «متابعة الفريق» and profile task lists: one lined row per task (title | details | status, move, remind) */
 body.ds .team-cards{display:block;border:1px solid var(--line-strong);border-radius:var(--r-lg);overflow:hidden;background:var(--paper)}
 body.ds .panel:has(> .team-cards){background:transparent;border:0;box-shadow:none;padding:0}
+/* universal pages (company, access, handover, templates, workload, records): forms as a field grid, rows as a list */
+body.ds .u-msg{margin:0;color:var(--ink-3);font-size:var(--fs-sm);min-height:1.2em}
+body.ds .u-app>div>p:first-child{margin-top:0;color:var(--ink-3)}
+body.ds .u-app :is(form,.bundle-grid){display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s3) var(--s4);align-items:end;margin:var(--s3) 0}
+body.ds .u-app form>:not(.field,label){grid-column:1/-1}
+body.ds .u-app form>:is(button,a){justify-self:start}
+body.ds .u-app :is(form,.bundle-grid)>label:has(textarea){grid-column:1/-1}
+body.ds .u-app :is(form,.bundle-grid)>label:not(.u-check){display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:600;font-size:var(--fs-sm)}
+body.ds .u-app :is(.u-card,fieldset,article.bundle-panel){border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4);margin:var(--s3) 0;background:var(--paper-2);box-shadow:none}
+body.ds .u-app fieldset legend{font-weight:700;padding:0 var(--s2)}
+body.ds .u-app .u-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:0;padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+body.ds .u-app .u-check{display:inline-flex;align-items:center;gap:6px;padding:4px var(--s3) 4px 0;font-weight:500}
+body.ds .u-app button{margin:2px}
 body.ds .team-card{display:grid;grid-template-columns:minmax(220px,1.3fr) 1.7fr auto;align-items:stretch;border-bottom:1px solid var(--line);background:var(--paper)}
 body.ds .team-card:nth-child(even){background:var(--paper-2)}
 body.ds .team-card:last-child{border-bottom:0}
@@ -426,7 +457,7 @@ body.ds .ep-tasks{background:transparent;box-shadow:none;padding:0;border:0}
 .ep-perf b{font-size:22px}
 @media (max-width:900px){.ep-two{grid-template-columns:1fr}}
 /* ===== «التنبيهات» page ===== */
-.al{max-width:1600px;margin:0 auto;padding:24px 28px 48px;display:flex;flex-direction:column;gap:16px}
+.al{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--page-pad) 48px;display:flex;flex-direction:column;gap:var(--page-gap)}
 .al-head p{margin:4px 0 0;color:var(--v-soft)}
 .al-states{display:flex;flex-wrap:wrap;gap:8px}
 body.ds .al-states button.ghost{background:var(--v-paper)!important;border:1px solid var(--v-line)!important;color:var(--v-ink)!important;border-radius:999px!important;
@@ -469,13 +500,12 @@ body.ds .al-acts button{height:32px!important;min-height:32px!important;padding:
 .al-dlg textarea{width:100%;box-sizing:border-box;margin:8px 0}
 .al-dlg-actions{display:flex;gap:8px;justify-content:flex-end}
 @media (max-width:1100px){.al-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:700px){.al{padding:14px 12px 32px}}
 
 /* ===== «المتابعة» one-screen follow-up (owner 2026-11-23: «بضيع»، «كبسات كتير»، «الشاشة مليانة») =====
    Ids win over the theme's long button:not() chains; colours on buttons are !important for the same reason. */
 #fw{--f-paper:var(--paper);--f-ink:var(--ink);--f-ink2:var(--ink-2);--f-soft:var(--ink-3);--f-line:var(--line);--f-line2:var(--line-2);--f-act:var(--brand);--f-act-bg:var(--brand-bg);
   --f-late:var(--late);--f-late-bg:var(--late-bg);--f-due:var(--due);--f-due-bg:var(--due-bg);--f-done:var(--done);--f-done-bg:var(--done-bg);
-  font-size:var(--fs-body);color:var(--f-ink);padding:18px 24px 30px;display:flex;flex-direction:column;gap:14px;max-width:1700px;margin:0 auto}
+  font-size:var(--fs-body);color:var(--f-ink);padding:var(--s5) var(--page-pad) 48px;display:flex;flex-direction:column;gap:var(--page-gap);max-width:var(--page-max);margin:0 auto}
 #fw .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #fw .soft{color:var(--f-soft)}#fw .late{color:var(--f-late);font-weight:700}#fw .due{color:var(--f-due);font-weight:700}#fw .ok{color:var(--f-done);font-weight:700}
 #fw .fw-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -540,14 +570,14 @@ body.ds .al-acts button{height:32px!important;min-height:32px!important;padding:
 #fw .fw-cmt{display:flex;gap:8px;margin-top:10px}
 #fw .fw-cmt input{flex:1;height:46px;border:1px solid var(--f-line)!important;border-radius:var(--r)!important;font-size:16px!important;padding:0 14px!important}
 #fw .fw-cmt button{height:46px!important;min-height:46px!important;padding:0 18px!important;border-radius:var(--r)!important;background:var(--f-act)!important;border:0!important;color:#fff!important;font-weight:700!important}
-@media (max-width:1000px){#fw{padding:12px}#fw .fw-filters{grid-template-columns:repeat(3,minmax(0,1fr))}#fw .fw-body{grid-template-columns:1fr}#fw .fw-list{position:static;max-height:none}}
+@media (max-width:1000px){#fw .fw-filters{grid-template-columns:repeat(3,minmax(0,1fr))}#fw .fw-body{grid-template-columns:1fr}#fw .fw-list{position:static;max-height:none}}
 @media (max-width:600px){#fw .fw-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#fw .fw-f b{font-size:22px}}
 
 
 /* =============================== «الرئيسية» (command_center.html) =============================== */
 /* 2026-12-01 owner: the lined-sheet home felt «رسمي، متل كتاب». Same data and actions, friendlier: tinted number
    tiles with icons, coloured avatars, task cards with tabs, a donut, a timeline. Colour still means something. */
-.bd{max-width:1560px;margin:0 auto;padding:var(--s5) var(--s6) 48px;display:flex;flex-direction:column;gap:var(--s4)}
+.bd{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--page-pad) 48px;display:flex;flex-direction:column;gap:var(--s4)}
 .bd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bd .soft{color:var(--ink-3)}
 .bd-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);
@@ -678,7 +708,6 @@ body.ds .bd-ev:hover{color:var(--brand)}
 @media (max-width:1280px){.bd-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1100px){.bd-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
-  .bd{padding:var(--s4) 12px 40px}
   .bd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bd-kpi b{font-size:26px}.bd-kpi .ic{width:36px;height:36px}
   .bd-tools,.bd-pick{width:100%}
@@ -700,8 +729,7 @@ body.ds .bd-ev:hover{color:var(--brand)}
   .ds-top{padding:8px 16px;gap:8px}
   .ds-search{order:5;width:100%}
   .ds-today{display:none}
-  body.ds .page-shell,.hub,.al{padding:var(--s4) 16px 40px}
-  body.ds .ds-tabs-wrap{padding:var(--s3) 16px 0}
+  :root{--page-pad:16px;--page-gap:var(--s3)}
   body.ds .grid-cards{grid-template-columns:1fr}
   body.ds :is(.two-col,.detail-grid){grid-template-columns:1fr}
   .ds-login-card{grid-template-columns:1fr}
@@ -713,6 +741,7 @@ body.ds .bd-ev:hover{color:var(--brand)}
 }
 @media (max-width:700px){.ds-bell-panel{position:fixed;top:60px;inset-inline:12px;width:auto}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
+  :root{--page-pad:12px}
   body.ds h1{font-size:22px}
   body.ds .kpi :is(b,strong){font-size:24px}
   body.ds .toolbar :is(input,select){min-width:0;flex:1 1 100%}

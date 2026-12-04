@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block content %}
-<main class="page-shell"><section class="page-title"><div><h1>📊 أداء الفريق</h1><p>لكل موظف ولكل فريق خلال الفترة: المهام الجديدة، المكتملة، المكتملة بعد موعدها، المتأخرة الآن، ومتوسط وقت الإنجاز. المسؤول يرى فريقه فقط.</p></div></section>
+<main class="page-shell"><section class="page-title"><div><h1>أداء الفريق</h1><p>لكل موظف ولكل فريق خلال الفترة: المهام الجديدة، المكتملة، المكتملة بعد موعدها، المتأخرة الآن، ومتوسط وقت الإنجاز. المسؤول يرى فريقه فقط.</p></div></section>
 <section class="panel"><div class="form-grid"><div class="field"><label>من تاريخ</label><input id="perfFrom" type="date"></div><div class="field"><label>إلى تاريخ</label><input id="perfTo" type="date"></div></div>
 <div class="toolbar" style="justify-content:flex-end"><button onclick="loadPerf()">تحديث التقرير</button><button class="btn-light" onclick="exportPerf()">تصدير Excel (CSV)</button></div>
 <p class="notice">تُحسب المهام المسندة مباشرة للموظف. «متأخرة الآن» = مفتوحة وتجاوزت موعدها لحظة فتح التقرير.</p></section>

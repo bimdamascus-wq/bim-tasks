@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="page-shell" style="max-width:1180px;margin:auto;padding:20px" dir="rtl">
+<main class="page-shell" dir="rtl">
   <section class="page-title"><div><h1>مهامي</h1><p>مهامك الشخصية فقط. أنجز العمل ثم اضغط «مكتملة» مرة واحدة.</p></div><div class="toolbar"><button type="button" onclick="reloadMine()" class="btn-light">تحديث</button><a href="/logout">تسجيل الخروج</a></div></section>
   <div id="mineNotice" role="status" class="notice">جاري تحميل مهامك...</div>
   {% include 'employee_work_panel.html' %}

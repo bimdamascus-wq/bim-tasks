@@ -101,13 +101,15 @@ function fitTables(root){
     const p=t.parentElement;
     if(p&&!t.closest('.scroll-box,.ds-tscroll,.table-wrap')&&getComputedStyle(p).overflowX==='visible'){const w=document.createElement('div');w.className='ds-tscroll';p.insertBefore(w,t);w.append(t)}
     const heads=[...(t.tHead?.rows[0]?.cells||[])];const body=t.tBodies[0];if(!body)continue;
-    const n=Math.max(heads.length,...[...body.rows].slice(0,60).map(r=>r.cells.length),0);
+    const n=Math.max(heads.length,...[...body.rows].slice(0,60).map(r=>r.cells.length),0);let anyLong=false;
     for(let i=0;i<n;i++){
-      const h=heads[i];let long=h&&LONG.test(h.textContent||'');
-      if(!long){let max=0;for(const r of [...body.rows].slice(0,80)){const c=r.cells[i];if(c&&c.colSpan===1&&!c.querySelector('input,select,textarea,button')){max=Math.max(max,(c.textContent||'').trim().length)}}long=max>48}
+      const h=heads[i];let max=0;for(const r of [...body.rows].slice(0,80)){const c=r.cells[i];if(c&&c.colSpan===1&&!c.querySelector('input,select,textarea,button')){max=Math.max(max,(c.textContent||'').trim().length)}}
+      const long=max>48||(h&&LONG.test(h.textContent||'')&&max>14);  // a header like «المهام المفتوحة» over short numbers is not a text column
+      if(long)anyLong=true;
       if(h)h.classList.toggle('ds-col-wrap',!!long);
       for(const r of body.rows){const c=r.cells[i];if(c&&c.colSpan===1)c.classList.toggle('ds-col-wrap',!!long)}
     }
+    if(!t.hasAttribute('data-plain'))t.classList.toggle('ds-fill',anyLong);
   }
 }
 let pending=null;

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block content %}{% if 'users.manage' in permissions %}<p style="padding:12px"><a href="/record-management?entity=recurring">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
+{% block content %}{% if 'users.manage' in permissions %}<p class="ds-lifecycle"><a href="/record-management?entity=recurring">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
 <main class="page-shell">
 <section class="page-title"><div><h1>المهام الثابتة / المتكررة</h1><p>أضف المهمة مرة واحدة، وسيُنشئ النظام مهمة جديدة للموظف في كل موعد محدد.</p></div>
 {% if 'recurring.edit' in permissions %}<button onclick="openRecurring()">＋ مهمة ثابتة</button>{% endif %}</section>

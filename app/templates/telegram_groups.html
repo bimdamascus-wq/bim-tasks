@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block content %}{% if 'users.manage' in permissions %}<p style="padding:12px"><a href="/record-management?entity=telegram_groups">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
+{% block content %}{% if 'users.manage' in permissions %}<p class="ds-lifecycle"><a href="/record-management?entity=telegram_groups">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
 <main class="page-shell">
 <section class="page-title">
-  <div><h1>👥 مجموعات Telegram</h1><p>ربط مجموعات الأقسام وإدارة الرسائل والتذكيرات الجماعية المجدولة.</p></div>
+  <div><h1>مجموعات Telegram</h1><p>ربط مجموعات الأقسام وإدارة الرسائل والتذكيرات الجماعية المجدولة.</p></div>
   <div class="toolbar"><button onclick="openGroup()">＋ مجموعة</button><button class="btn-light" onclick="openReminder()">＋ تذكير جماعي</button></div>
 </section>
 
