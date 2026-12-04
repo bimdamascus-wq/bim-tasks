@@ -141,9 +141,9 @@ body.ds .page-shell>*{margin:0}
 body.ds .page-title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4);padding:0}
 body.ds .page-title h1{margin:0;font-size:var(--fs-t2)}
 /* page header band: every page's title + actions sit on one white band that joins the context strip (no floating titles) */
-body.ds :is(.page-shell>.page-title,.hub>.hub-head,.bd>.bd-top){background:var(--paper);margin-inline:calc(-1 * var(--page-pad));padding:var(--s3) var(--page-pad) var(--s4);border-bottom:1px solid var(--line)}
-body.ds :is(.page-shell>.page-title,.hub>.hub-head,.bd>.bd-top):first-child{margin-top:calc(-1 * var(--s5))}
-body.ds :is(.page-title,.hub-head,.bd-top) h1{font-size:var(--fs-t2)!important;line-height:1.3}
+body.ds :is(.page-shell>.page-title,.hub>.hub-head){background:var(--paper);margin-inline:calc(-1 * var(--page-pad));padding:var(--s3) var(--page-pad) var(--s4);border-bottom:1px solid var(--line)}
+body.ds :is(.page-shell>.page-title,.hub>.hub-head):first-child{margin-top:calc(-1 * var(--s5))}
+body.ds :is(.page-title,.hub-head) h1{font-size:var(--fs-t2)!important;line-height:1.3}
 body.ds .page-title p{margin:4px 0 0;color:var(--ink-3);max-width:80ch}
 body.ds .section-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
 body.ds .section-head h2{margin:0}
@@ -729,7 +729,7 @@ body.ds .sheet--wide{width:auto}
 /* =============================== «الرئيسية» (command_center.html) =============================== */
 /* 2026-12-01 owner: the lined-sheet home felt «رسمي، متل كتاب». Same data and actions, friendlier: tinted number
    tiles with icons, coloured avatars, task cards with tabs, a donut, a timeline. Colour still means something. */
-.bd{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--page-pad) 48px;display:flex;flex-direction:column;gap:var(--s4)}
+.bd{max-width:var(--page-max);margin:0 auto;padding:0 var(--page-pad) 40px;display:flex;flex-direction:column;gap:var(--s4)}
 .bd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bd .soft{color:var(--ink-3)}
 .bd-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);
@@ -751,7 +751,13 @@ body.ds .bd-add input:focus{border:0;padding:0}
 .bd-add kbd{font:inherit;font-size:12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:0 6px;color:var(--ink-3)}
 body.ds .bd-add button{border-radius:var(--r-sm);padding:0 20px}
 /* number tiles: tinted by meaning, icon in a circle */
-.bd-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.bd-kpis{display:flex;flex-wrap:wrap;gap:0;background:transparent;border:0;overflow:visible}
+body.ds .bd-top .bd-kpi{padding:2px 14px;border:0;border-inline-start:1px solid var(--line);border-top:0;border-radius:0;background:transparent;min-height:0;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:8px}
+body.ds .bd-top .bd-kpi .ic{grid-row:1/3;width:28px;height:28px}
+body.ds .bd-top .bd-kpi b{font-size:var(--fs-t2);grid-row:1;grid-column:2}
+body.ds .bd-top .bd-kpi span{grid-row:2;grid-column:2;font-size:var(--fs-cap)}
+body.ds .bd-top .bd-kpi small{display:none}
+body.ds .bd-top .bd-kpi.on{background:var(--bg)}
 body.ds .bd-kpi{--c:var(--brand);--bg:var(--brand-bg);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;
   min-height:0;height:auto;padding:12px 18px;background:var(--paper);color:var(--ink);border:0;border-inline-start:1px solid var(--line);border-top:3px solid var(--c);border-radius:0;
   text-align:start;text-decoration:none;white-space:normal;font-weight:500;cursor:pointer;transition:transform .12s,box-shadow .12s}
@@ -774,7 +780,9 @@ body.ds .bd-kpi.alert{--c:var(--start);--bg:var(--start-bg)}
 .bd-facts .warn{background:var(--due-bg);border-color:var(--due-line)}.bd-facts .warn b{color:var(--due)}
 .bd-filter{display:inline-flex;align-items:center;gap:8px;background:var(--brand-bg);border:1px solid var(--brand-line);border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;color:var(--brand-ink)}
 /* layout */
-.bd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:var(--s4);align-items:start}
+.bd-grid{display:grid;grid-template-columns:290px minmax(0,1fr) minmax(320px,400px);gap:var(--s4);align-items:start}
+.bd-team{position:sticky;top:120px;min-width:0}
+.bd-team .bd-panel{max-height:calc(100vh - 140px);overflow:auto}
 .bd-main,.bd-side{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
 .bd-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:0 var(--s5) var(--s4);min-width:0}
 .bd-ph{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin:0 calc(-1 * var(--s5)) var(--s3);padding:var(--s3) var(--s5);background:var(--paper-2);border-bottom:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0}
@@ -859,8 +867,8 @@ body.ds .bd-ev:hover{color:var(--brand)}
 .bd-live i{width:7px;height:7px;border-radius:50%;background:var(--done);animation:bdpulse 2s infinite}
 @keyframes bdpulse{50%{opacity:.3}}
 .bd-more{display:inline-block;margin-top:var(--s2);font-size:var(--fs-sm);font-weight:600}
-@media (max-width:1280px){.bd-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:1100px){.bd-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1500px){.bd-grid{grid-template-columns:260px minmax(0,1fr)}.bd-side{grid-column:2}}
+@media (max-width:1100px){.bd-grid{grid-template-columns:minmax(0,1fr)}.bd-side{grid-column:auto}.bd-team{position:static}.bd-team .bd-panel{max-height:none}}
 @media (max-width:640px){
   .bd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bd-kpi b{font-size:26px}.bd-kpi .ic{width:36px;height:36px}
