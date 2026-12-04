@@ -601,4 +601,10 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   OPEN: off-site backup FAILING since 2026-11-25 ("chat not found" for admin ابومحمدكريم = he never pressed Start on the
   NEW bot); hourly security_alert to him fails too (526 failed queue rows). Fix is on his phone: open the new bot, Start.
   Usage now: deputies use the site a lot (/tasks 226, /employees 134); never opened: /my-work, /operations-reports, /backup.
+- 2026-12-04 late: owner angry: «كله فايت ببعضه» + «نسخة الآن» shows then something covers it. CAUSE (reproduced with
+  his data volume): flex boxes inside the sticky, height-limited side column shrank, so their content spilled over the
+  next box. Fix 98aa66d: `:is(.wb-rail,.wb-main,.wb-insp)>*{flex-shrink:0}`, side column no longer sticky, «نسخة الآن»
+  in the /security header. Package `overlap_fix` (BASE 89b8856, 2 files) — NOT confirmed. Check after install:
+  scratchpad squeeze idea = for every column child, scrollHeight > clientHeight without overflow:auto => squeezed.
+  Offered: a package that brings back the pre-structural layout if he still wants it.
 
