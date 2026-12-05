@@ -619,3 +619,14 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   link now inside the side menu), squeeze/overlap/HSCROLL clean on 40 pages at 1840/1280/390, contrast clean.
   Pictures sent; waiting for «تمام» before building the package (BASE = what the next status report shows).
   Demo here needs fastapi/httpx/h11/httpcore/annotated-doc cloned from GitHub on PYTHONPATH + an argon2 stub (no pip).
+- 2026-12-05 (session 15 cont.): owner sent a FOURTH brief («DARNA MALL — NEXT GENERATION SAAS WORKSPACE»; the name
+  is from another project, kept the BIM identity) + a reference VIDEO (app «Invelo»: grey page, floating dark pill dock
+  in the top centre, orange active pill/actions, bento home, approval cards, calendar, dark invoice master-detail).
+  Replaced the 12-04 navy side menu (never shipped) by the DOCK: base.html `.ds-top` = logo | `nav.ds-dock#dsSide`
+  (icons, active = orange pill with label, title tooltips, scrolls sideways when narrow, own row <=1180px) | search,
+  state, bell, account, logout. dsMenu/dsShade removed (no drawer). Tokens: grey #EDEDEF bg, `--brand` #C2410C orange,
+  near-black `--bar`, radii 9/14. Home = bento: chart (done solid orange / added dashed) | «صحة الشغل» on-time ring +
+  facts | donut; 5 coloured action tiles with «تابعها ←» pills; queue | alerts, team bars, feed. Vertical load chart dropped.
+  BUG FIXED (live since `structural`): bim-shell.js was deferred, but page scripts call bimFacts/bimRail/bimCount from
+  fetch callbacks that can run first -> "bimRail is not defined" (seen on /archive, /integrations); now not deferred.
+  Other pages only inherit the shell/tokens: their inner layout is unchanged (told the owner; page-by-page next).

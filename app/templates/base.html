@@ -7,6 +7,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/static/bim-ds.css?v={{ asset_v }}">
 <script src="/static/bim-ui-v510.js?v={{ asset_v }}"></script>
+{# not deferred: page scripts call bimFacts/bimRail/bimCount from fetch callbacks that can finish before deferred scripts run #}
+<script src="/static/bim-shell.js?v={{ asset_v }}"></script>
 <script src="/static/bim-reminder.js?v={{ asset_v }}" defer></script>
 <script defer src="/static/bim-delegate.js?v={{ asset_v }}"></script>
 {% block head %}{% endblock %}
@@ -15,26 +17,24 @@
 <script defer src="/static/bim-activity.js?v={{ asset_v }}"></script>
 <script defer src="/static/bim-excel-filter-v2.js?v={{ asset_v }}"></script>
 <script defer src="/static/bim-colresize.js?v={{ asset_v }}"></script>
-<script defer src="/static/bim-shell.js?v={{ asset_v }}"></script>
 </head>
 <body class="ds" data-bim-page="{{ title|default('') }}">
-<script>try{if(localStorage.getItem('bimNavMini')==='1')document.body.classList.add('ds-nav-mini')}catch(e){}</script>
 {% if user %}
 <a class="ds-skip" href="#dsMain">تخطي إلى المحتوى</a>
 <div class="ds-app">
-  {# 2026-12-04 «لوحة القيادة» (owner's reference picture): dark navy side menu on the right (collapses to icons),
-     white top bar (menu button, date, search, bell, connection, account). On phones the menu opens as a drawer. #}
-  <aside class="ds-side" id="dsSide" aria-label="صفحات النظام">
+  {# 2026-12-05 «مساحة عمل» (owner's reference video): no side menu. One top row on the page background:
+     logo | floating dark dock with every page (icons; the open page shows its name on a coloured pill; names as
+     tooltips and for screen readers) | search, connection, bell, account. Narrow screens: the dock scrolls sideways. #}
+  <header class="ds-top">
     <a class="ds-brand" href="/" aria-label="{{ company.name }} — الرئيسية">
       <span class="ds-brand-logo"><img src="{{ '/company-logo' if company.logo else '/static/bim-logo-trim.png' }}" alt=""></span>
-      <span class="ds-brand-text"><b>{{ company.name }}</b><small>نظام إدارة المهام</small></span>
+      <span class="ds-brand-text"><b>{{ company.name }}</b><small>المهام</small></span>
     </a>
-    {% set ns = namespace(rep=false) %}
-    <nav class="ds-nav" aria-label="القائمة">
+    <nav class="ds-dock" id="dsSide" aria-label="صفحات النظام">
       {% for group, links in ds_nav(user, permissions, request.url.path) %}
-      <div class="ds-nav-group">
-        {% if group %}<div class="ds-nav-label">{{ group }}</div>{% endif %}
-        {% for l in links %}{% if l.path == '/team-performance' %}{% set ns.rep = true %}{% endif %}
+      {% if not loop.first %}<span class="ds-dock-sep" aria-hidden="true"></span>{% endif %}
+      <div class="ds-nav-group" role="group"{% if group %} aria-label="{{ group }}"{% endif %}>
+        {% for l in links %}
         <a href="{{ l.path }}" class="ds-nav-link{% if l.active %} is-active{% endif %}" title="{{ l.label }}"{% if l.active %} aria-current="page"{% endif %}>
           <svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ l.icon }}"></path></svg><span>{{ l.label }}</span>
         </a>
@@ -42,38 +42,24 @@
       </div>
       {% endfor %}
     </nav>
-    {% if ns.rep %}
-    <a class="ds-side-card" href="/team-performance">
-      <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="2" y="24" width="8" height="14" rx="2"/><rect x="14" y="16" width="8" height="22" rx="2"/><rect x="26" y="9" width="8" height="29" rx="2"/><rect x="38" y="2" width="8" height="36" rx="2"/></svg>
-      <b>تقرير أداء الفريق</b><small>مين أنجز، مين متأخر، ونسبة الإنجاز بالوقت</small><span>عرض التقرير ‹</span>
-    </a>
-    {% endif %}
-  </aside>
-  <div class="ds-shade" id="dsShade" hidden></div>
-  <div class="ds-body">
-    <header class="ds-bar">
-      <button type="button" class="ds-menu" id="dsMenu" aria-controls="dsSide" aria-expanded="true" aria-label="تصغير القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
-      <span class="ds-today"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg><span id="dsToday"></span></span>
-      <label class="ds-search"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input id="dsSearch" type="search" placeholder="ابحث في المهام (عنوان، موظف...)" aria-label="بحث في المهام"></label>
-      <div class="ds-bar-tools">
+    <div class="ds-bar-tools">
+      <label class="ds-search"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg><input id="dsSearch" type="search" placeholder="ابحث في المهام" aria-label="بحث في المهام"></label>
       <span class="ds-state" id="dsState" title="الاتصال بالخادم"><i></i><span>جاري التحقق</span></span>
       {% if user['role_code'] in ('admin','deputy','supervisor') %}
       <div class="ds-bell" id="dsBell">
-        <button type="button" class="ds-bell-btn" id="dsBellBtn" aria-haspopup="true" aria-expanded="false" aria-controls="dsBellPanel" aria-label="التنبيهات"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg><span class="ds-bell-count" id="dsBellCount" hidden>0</span></button>
+        <button type="button" class="ds-bell-btn" id="dsBellBtn" aria-haspopup="true" aria-expanded="false" aria-controls="dsBellPanel" aria-label="التنبيهات" data-tip="التنبيهات"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg><span class="ds-bell-count" id="dsBellCount" hidden>0</span></button>
         <div class="ds-bell-panel" id="dsBellPanel" role="dialog" aria-label="التنبيهات" hidden>
           <div class="ds-bell-head"><b>التنبيهات</b><button type="button" class="btn-light btn-sm" id="dsBellAll">تعليم الكل كمقروء</button></div>
           <div class="ds-bell-list" id="dsBellList"><p class="ds-bell-empty">لا توجد تنبيهات</p></div>
         </div>
       </div>
       {% endif %}
-      <div class="ds-user">
-        <span class="ds-avatar" aria-hidden="true">{{ (user['full_name'] or user['username'] or 'ب')[:1] }}</span>
-        <span class="ds-user-text"><b>{{ user['full_name'] or user['username'] }}</b><small>{{ {'admin':'المدير','deputy':'نائب المدير','supervisor':'المسؤول','employee':'الموظف'}.get(user['role_code'], '') }}</small></span>
-        <a class="ds-user-link{% if request.url.path == '/account' %} is-active{% endif %}" href="/account" title="حسابي" aria-label="حسابي"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"></path></svg></a>
-        <a class="ds-user-link" href="/logout" title="تسجيل الخروج" aria-label="تسجيل الخروج"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a>
-      </div>
-      </div>
-    </header>
+      <a class="ds-user-link{% if request.url.path == '/account' %} is-active{% endif %}" href="/account" aria-label="حسابي: {{ user['full_name'] or user['username'] }}" data-tip="{{ user['full_name'] or user['username'] }}"><span class="ds-avatar" aria-hidden="true">{{ (user['full_name'] or user['username'] or 'ب')[:1] }}</span></a>
+      <a class="ds-user-link" href="/logout" aria-label="تسجيل الخروج" data-tip="تسجيل الخروج"><svg class="ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a>
+    </div>
+  </header>
+  <span id="dsToday" hidden></span>
+  <div class="ds-body">
     <div class="ds-main" id="dsMain">
       {% set dtabs = ds_tabs(request, permissions, task_view) %}
       {% if dtabs %}<div class="ds-context"><div class="ds-context-in">

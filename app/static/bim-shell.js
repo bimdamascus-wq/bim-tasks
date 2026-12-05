@@ -2,17 +2,8 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 function init(){
-  const side=$('dsSide'),menu=$('dsMenu'),shade=$('dsShade');
-  if(menu&&side){
-    const set=open=>{document.body.classList.toggle('ds-nav-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');if(shade)shade.hidden=!open};
-    const wide=matchMedia('(min-width:1101px)');  // wide screens: the button shrinks the side menu to icons (remembered); narrow: drawer
-    const mini=on=>{document.body.classList.toggle('ds-nav-mini',on);menu.setAttribute('aria-expanded',String(!on));menu.setAttribute('aria-label',on?'توسيع القائمة':'تصغير القائمة');try{localStorage.setItem('bimNavMini',on?'1':'0')}catch(e){}};
-    if(wide.matches)mini(document.body.classList.contains('ds-nav-mini'));else menu.setAttribute('aria-expanded','false');
-    menu.addEventListener('click',()=>wide.matches?mini(!document.body.classList.contains('ds-nav-mini')):set(!document.body.classList.contains('ds-nav-open')));
-    shade&&shade.addEventListener('click',()=>set(false));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ds-nav-open')){set(false);menu.focus()}});
-    const act=side.querySelector('.is-active');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest'});
-  }
+  const side=$('dsSide');  // the dock scrolls sideways on narrow screens: keep the open page in view
+  const act=side&&side.querySelector('.is-active');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'nearest'});
   const q=$('dsSearch');
   if(q)q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim())location.href='/tasks?view=table&q='+encodeURIComponent(q.value.trim())});
   const t=$('dsToday');
@@ -107,7 +98,7 @@ function refreshDate(inp){const w=inp.parentNode;if(!w||!w.classList||!w.classLi
 const LONG=/المهمة|المهام|العنوان|ملاحظ|الرسالة|النص|الوصف|التفاصيل|السبب|التعليق|الخطأ|الإجراء الذي|البيان|المحتوى|التعليمات/;
 function fitTables(root){
   for(const t of root.querySelectorAll('table')){
-    if(t.closest('.ds-side,.bim-excel-menu'))continue;
+    if(t.closest('.ds-dock,.bim-excel-menu'))continue;
     const p=t.parentElement;
     if(p&&!t.closest('.scroll-box,.ds-tscroll,.table-wrap')&&getComputedStyle(p).overflowX==='visible'){const w=document.createElement('div');w.className='ds-tscroll';p.insertBefore(w,t);w.append(t)}
     const heads=[...(t.tHead?.rows[0]?.cells||[])];const body=t.tBodies[0];if(!body)continue;

@@ -6,9 +6,9 @@
    figure of the written briefing (open, late, due, done, working now, on-time %, done in 7 days, unopened, unassigned).
    From /v2: KPI cards, open «تنبيه» alerts (count + list), «ذكّر» per task, «＋ مهمة جديدة». #}
 <main class="bd" id="bd" aria-labelledby="bdHello" data-no-date-format>
-  {# 2026-12-04 layout from the owner's reference picture: greeting + tools, five tinted number cards, then a grid:
-     status donut | 14-day chart | open alerts ; team | load per employee | at a glance | live activity ;
-     the work queue (tabs + quick add) across the main columns. Same data, ids and actions as before. #}
+  {# 2026-12-05 bento home from the owner's reference video: greeting + actions; the 14-day chart beside «صحة الشغل»
+     (on-time ring + what needs a look) and the status donut; five coloured action tiles; then the work queue beside
+     alerts, team (bars) and live activity. Same data, ids and actions as before. #}
   <header class="bd-top">
     <div>
       <h1 id="bdHello">أهلاً {{ (user['full_name'] or user['username']).split(' ')[0] }}</h1>
@@ -20,46 +20,28 @@
       <a class="btn bd-new" href="/tasks?new=1">＋ مهمة جديدة</a>
     </div>
   </header>
-  <section class="bd-kpis" aria-label="الأرقام الأساسية" aria-live="polite">
-    <button type="button" class="bd-kpi late" data-jump="A"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg></i><span>متأخرة</span><b id="kLate">٠</b><small>لازم تتابعها هلأ</small></button>
-    <button type="button" class="bd-kpi due" data-jump="D"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></i><span id="kDueL">مستحقة اليوم</span><b id="kDue">٠</b><small id="kDueS">موعدها قبل آخر النهار</small></button>
-    <button type="button" class="bd-kpi done" data-jump="O"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3"/></svg></i><span id="kDoneL">أُنجزت اليوم</span><b id="kDone">٠</b><small id="kDoneS"></small></button>
-    <a class="bd-kpi open" href="/tasks"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></i><span>مفتوحة</span><b id="kOpen">٠</b><small id="kOpenS"></small></a>
-    <a class="bd-kpi alert" href="/alerts"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></i><span>تنبيهات مفتوحة</span><b id="kAlerts">٠</b><small>من مجموعات تلغرام</small></a>
-  </section>
 
   <div class="bd-grid">
+    <section class="bd-panel bd-c-trend" aria-labelledby="trendH">
+      <div class="bd-ph"><div><h2 id="trendH" class="bd-cap">حركة المهام · آخر ١٤ يوم</h2><b class="bd-big" id="trendBig">٠</b><p class="bd-note" id="trendSum"></p></div><span class="bd-key"><i class="k2"></i>أُنجزت <i class="k1"></i>أُضيفت</span></div>
+      <div class="bd-chart" id="trend"></div>
+    </section>
+    <section class="bd-panel bd-c-health" aria-labelledby="factsH">
+      <div class="bd-ph"><div><h2 id="factsH">صحة الشغل</h2><p class="bd-note">الإنجاز بالوقت بآخر ٧ أيام</p></div></div>
+      <div class="bd-health"><div class="bd-ring" id="ring" role="img"></div><div class="bd-facts" id="facts"></div></div>
+    </section>
     <section class="bd-panel bd-c-mix" aria-labelledby="mixH">
       <div class="bd-ph"><h2 id="mixH">المفتوحة حسب الحالة</h2><span class="bd-note" id="mixTotal"></span></div>
       <div class="bd-donut-wrap"><div class="bd-donut" id="mixBar" role="img"></div><div class="bd-mix" id="mixList"></div></div>
     </section>
-    <section class="bd-panel bd-c-trend" aria-labelledby="trendH">
-      <div class="bd-ph"><h2 id="trendH">حركة المهام آخر ١٤ يوم</h2><span class="bd-key"><i class="k1"></i>أُضيفت <i class="k2"></i>أُنجزت</span></div>
-      <div class="bd-chart" id="trend"></div>
-      <p class="bd-note" id="trendSum"></p>
-    </section>
-    <section class="bd-panel bd-c-alerts" aria-labelledby="alH">
-      <div class="bd-ph"><h2 id="alH">تنبيهات مفتوحة</h2><a href="/alerts">كل التنبيهات ‹</a></div>
-      <div id="alerts"></div>
-    </section>
 
-    <section class="bd-panel bd-c-team" aria-labelledby="teamH">
-      <div class="bd-ph"><h2 id="teamH">الفريق</h2><span class="bd-note">اكبس على اسم لتشوف مهامه بس</span></div>
-      <div class="bd-people" id="team"></div>
-    </section>
-    <section class="bd-panel bd-c-load" aria-labelledby="loadH">
-      <div class="bd-ph"><h2 id="loadH">المفتوحة لكل موظف</h2><span class="bd-key"><i class="k1"></i>بوقتها <i class="k3"></i>متأخرة</span></div>
-      <div class="bd-load" id="loadChart"></div>
-    </section>
-    <section class="bd-panel bd-c-facts" aria-labelledby="factsH">
-      <div class="bd-ph"><h2 id="factsH">بنظرة سريعة</h2></div>
-      <div class="bd-facts" id="facts"></div>
-    </section>
-    <section class="bd-panel bd-c-feed" aria-labelledby="feedH">
-      <div class="bd-ph"><h2 id="feedH">آخر الحركات</h2><span class="bd-live"><i></i>مباشر</span></div>
-      <div id="feed"></div>
-      <a class="bd-more" href="/activity-log">السجل الكامل ‹</a>
-    </section>
+    <section class="bd-kpis bd-c-kpis" aria-label="الأرقام الأساسية" aria-live="polite">
+    <button type="button" class="bd-kpi late" data-jump="A"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg></i><em class="go">تابعها ←</em><span>متأخرة</span><b id="kLate">٠</b><small>لازم تتابعها هلأ</small></button>
+    <button type="button" class="bd-kpi due" data-jump="D"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></i><em class="go">افتحها ←</em><span id="kDueL">مستحقة اليوم</span><b id="kDue">٠</b><small id="kDueS">موعدها قبل آخر النهار</small></button>
+    <button type="button" class="bd-kpi done" data-jump="O"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3"/></svg></i><em class="go">شوفها ←</em><span id="kDoneL">أُنجزت اليوم</span><b id="kDone">٠</b><small id="kDoneS"></small></button>
+    <a class="bd-kpi open" href="/tasks"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></i><em class="go">كل المهام ←</em><span>مفتوحة</span><b id="kOpen">٠</b><small id="kOpenS"></small></a>
+    <a class="bd-kpi alert" href="/alerts"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></i><em class="go">افتح ←</em><span>تنبيهات مفتوحة</span><b id="kAlerts">٠</b><small>من مجموعات تلغرام</small></a>
+  </section>
 
     <section class="bd-panel bd-c-queue" aria-labelledby="qH">
       <div class="bd-ph"><h2 id="qH">قائمة الشغل</h2><a href="/tasks">كل المهام ‹</a></div>
@@ -71,12 +53,25 @@
       </form>
       <div id="filter"></div>
       <div class="bd-tabs" role="tablist" aria-label="أقسام قائمة الشغل">
-        <button type="button" role="tab" data-sec="A" class="late" aria-selected="true" aria-controls="gA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg><span>متأخرة</span><b id="cA">٠</b></button>
-        <button type="button" role="tab" data-sec="D" class="due" aria-selected="false" aria-controls="gD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span id="dueLabel">مستحقة اليوم</span><b id="cD">٠</b></button>
-        <button type="button" role="tab" data-sec="O" class="done" aria-selected="false" aria-controls="gO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3"/></svg><span id="doneLabel">أُنجزت اليوم</span><b id="cO">٠</b></button>
+        <button type="button" role="tab" data-sec="A" class="late" aria-selected="true" aria-controls="gA"><span>متأخرة</span><b id="cA">٠</b></button>
+        <button type="button" role="tab" data-sec="D" class="due" aria-selected="false" aria-controls="gD"><span id="dueLabel">مستحقة اليوم</span><b id="cD">٠</b></button>
+        <button type="button" role="tab" data-sec="O" class="done" aria-selected="false" aria-controls="gO"><span id="doneLabel">أُنجزت اليوم</span><b id="cO">٠</b></button>
       </div>
       <div class="bd-qhead" aria-hidden="true"><span></span><span>المهمة والموظف</span><span>الحالة</span><span>الموعد</span><span>إجراء</span></div>
       <div class="bd-list" id="gA" role="tabpanel"></div><div class="bd-list" id="gD" role="tabpanel" hidden></div><div class="bd-list" id="gO" role="tabpanel" hidden></div>
+    </section>
+    <section class="bd-panel bd-c-alerts" aria-labelledby="alH">
+      <div class="bd-ph"><h2 id="alH">تنبيهات مفتوحة</h2><a href="/alerts">الكل ‹</a></div>
+      <div id="alerts"></div>
+    </section>
+    <section class="bd-panel bd-c-team" aria-labelledby="teamH">
+      <div class="bd-ph"><div><h2 id="teamH">الفريق</h2><p class="bd-note">المفتوحة لكل موظف · اكبس على اسم لتشوف مهامه</p></div></div>
+      <div class="bd-people" id="team"></div>
+    </section>
+    <section class="bd-panel bd-c-feed" aria-labelledby="feedH">
+      <div class="bd-ph"><h2 id="feedH">آخر الحركات</h2><span class="bd-live"><i></i>مباشر</span></div>
+      <div id="feed"></div>
+      <a class="bd-more" href="/activity-log">السجل الكامل ‹</a>
     </section>
   </div>
   <div class="bd-tip" id="tip" role="tooltip" hidden></div>
@@ -143,10 +138,12 @@ function kpis(){
   $('kOpenS').textContent=`${tasks(working)} قيد الشغل هلأ`;
   document.querySelector('.bd-kpi.late').classList.toggle('on',s.late>0);
   document.querySelector('.bd-kpi.alert').classList.toggle('on',(s.alerts||0)>0);
-  const f=(n,txt,ic,cls='')=>`<div class="${cls}"><i aria-hidden="true">${ic}</i><span>${txt}</span><b>${n}</b></div>`;
-  $('facts').innerHTML=[f(ar(s.done_week??0),'أُنجزت بآخر ٧ أيام','✅'),f(s.on_time==null?'—':ar(s.on_time)+'٪','الإنجاز بالوقت (٧ أيام)','⏱️'),
-    f(ar(working),'قيد الشغل هلأ','🛠️'),f(ar(s.unseen),'ما فتحها الموظف بعد','👁️',s.unseen?'warn':''),
-    f(ar(s.unassigned),'بلا موظف','❔',s.unassigned?'warn':'')].join('');
+  const f=(n,txt,cls='')=>`<div class="${cls}"><span>${txt}</span><b>${n}</b></div>`;
+  $('facts').innerHTML=[f(ar(s.done_week??0),'أُنجزت بآخر ٧ أيام'),f(ar(working),'قيد الشغل هلأ'),
+    f(ar(s.unseen),'ما فتحها الموظف بعد',s.unseen?'warn':''),f(ar(s.unassigned),'بلا موظف',s.unassigned?'warn':'')].join('');
+  const pc=s.on_time==null?null:Math.max(0,Math.min(100,s.on_time)),C=2*Math.PI*42;
+  $('ring').setAttribute('aria-label',pc==null?'ما في إنجاز بآخر ٧ أيام':`الإنجاز بالوقت ${pc}٪`);
+  $('ring').innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="tr"/><circle cx="50" cy="50" r="42" class="pv" stroke-dasharray="${C*(pc||0)/100} ${C}" transform="rotate(-90 50 50)"/></svg><div><b>${pc==null?'—':ar(pc)+'٪'}</b><small>بالوقت</small></div>`;
   const member=data.team.find(m=>m.id===emp);
   $('filter').innerHTML=member?`<span class="bd-filter">${av(member.name,22)} عم تشوف مهام ${esc(member.name)} بس <button type="button" class="btn-light btn-sm" id="clr">رجوع للكل</button></span>`:'';
   if(member)$('clr').onclick=()=>{emp=null;load()};
@@ -173,20 +170,13 @@ function trendChart(){
     dots+=`<circle class="d1" cx="${cx}" cy="${y(d.created)}" r="3.5"/><circle class="d2" cx="${cx}" cy="${y(d.done)}" r="3.5"/>`;
     hits+=`<rect class="hit" x="${cx-gw/2}" y="${padT}" width="${gw}" height="${plotH}" data-i="${i}"/>`});
   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="المهام المضافة والمنجزة آخر ١٤ يوم">
-    <defs><linearGradient id="ga1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".28"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></linearGradient>
-    <linearGradient id="ga2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".22"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="ga1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C9DA6" stop-opacity=".12"/><stop offset="1" stop-color="#9C9DA6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ga2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".22"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></linearGradient></defs>
     ${g}<path d="${area('created')}" fill="url(#ga1)"/><path d="${area('done')}" fill="url(#ga2)"/>
     <path d="${path('created')}" class="l1"/><path d="${path('done')}" class="l2"/>${dots}${lab}${hits}</svg>`;
   el.querySelectorAll('.hit').forEach(r=>{r.onmousemove=e=>{const d=T[+r.dataset.i];r.classList.add('on');showTip(e,`<b>${fmtDay(new Date(d.day+'T12:00'))}</b><span><i class="k1"></i>أُضيفت: ${ar(d.created)}</span><span><i class="k2"></i>أُنجزت: ${ar(d.done)}</span>`)};r.onmouseleave=()=>{r.classList.remove('on');hideTip()}});
   const sc=T.reduce((a,d)=>a+d.created,0),sd=T.reduce((a,d)=>a+d.done,0);
-  $('trendSum').textContent=`بآخر ١٤ يوم انضافت ${tasks(sc)} وأُنجزت ${tasks(sd)}.`;
-}
-function loadChart(){  // open tasks per employee (the busiest 6): on time + late, like the reference's branch bars
-  const el=$('loadChart'),T=[...data.team].filter(m=>m.open).sort((a,b)=>b.open-a.open).slice(0,6);
-  if(!T.length){el.innerHTML='<p class="bd-empty">ما في مهام مفتوحة.</p>';return}
-  const top=Math.max(...T.map(m=>m.open));
-  el.innerHTML=T.map(m=>{const late=m.late||0,ok=m.open-late;return `<button type="button" class="bd-lc" data-emp="${m.id}" title="${esc(m.name)}: ${ar(m.open)} مفتوحة، ${ar(late)} متأخرة">
-    <b>${ar(m.open)}</b><span class="col" style="height:${Math.max(6,100*m.open/top)}%"><i class="lt" style="flex:${late}"></i><i class="ok" style="flex:${ok}"></i></span><small>${esc(m.name)}</small></button>`}).join('');
+  $('trendBig').textContent=ar(sd);$('trendSum').textContent=`مهمة أُنجزت مقابل ${tasks(sc)} انضافت`;
 }
 const MIX=[['جديدة','var(--brand)'],['بدأت','var(--start)'],['قيد التنفيذ','var(--due)'],['بانتظار','var(--wait-line)']];
 function mixChart(){
@@ -220,7 +210,6 @@ function render(){
     <a class="pf" href="/employee/${m.id}" aria-label="ملف ${esc(m.name)}">الملف ›</a></div>`}).join('')||'<p class="bd-empty">اربط حسابات الموظفين بأسمائهم ليطلعوا هون.</p>';
   $('alerts').innerHTML=(data.alerts||[]).map(t=>`<a class="bd-ev" href="/task/${t.id}"><i class="al" aria-hidden="true">⚠️</i><span><span>${esc(t.title)}</span><time>${esc(t.employee_name)} · ${dueText(t,'due')}</time></span></a>`).join('')||'<p class="bd-empty"><span>✅</span>ما في تنبيهات مفتوحة.</p>';
   $('feed').innerHTML=data.feed.slice(0,8).map(e=>`<a class="bd-ev" href="/task/${e.task_id}">${av(e.name||'إ',24)}<span><span>${esc(e.text)}</span><time>${ago(e.at)}</time></span></a>`).join('')||'<p class="bd-empty">لسا ما في حركات.</p>';
-  loadChart();
   document.querySelectorAll('[data-emp]').forEach(b=>b.onclick=()=>{emp=+b.dataset.emp===emp?null:+b.dataset.emp;load()});
   document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>done(+b.dataset.done,b));
   document.querySelectorAll('[data-remind]').forEach(b=>b.onclick=()=>remind(+b.dataset.remind,b));
