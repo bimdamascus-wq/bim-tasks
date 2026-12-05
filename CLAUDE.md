@@ -642,3 +642,12 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   details, quick status via PATCH /api/tasks/{id}/status, Telegram remind, «فتح المهمة كاملة»). Alert tasks and
   accounts without tasks.edit get no quick actions. Browser-tested: status change, remind, filters, new-task window.
   Next pages in order: /alerts (cards with actions), /employees, /recurring, reports, settings.
+- 2026-12-05 08:36 «اكمل كل النظام»: (1) RAIL -> CONTROL BAR for every page with `.wb-rail` (14 pages: activity-log,
+  archive, operations-reports, alerts, audit, employees, job-profiles, my-team, permissions, recurring, settings,
+  tasks?view=table, telegram-members, users): the rail is now one dark bar across the top of the work area (rbox =
+  inline group, rlist = chips, fields inline), `.wb` has no rail column, so tables get the full width; `.wb--insp`
+  inspector sticky beside the main area. (2) /alerts = approval CARDS (`.al-cards`, old table + its CSS removed; same
+  actions). (3) /task/{id}: progress track (`.td-track` + `.tk-steps`). (4) dock lights «المهام»/«الموظفين» on
+  /task/N and /employee/N (shell_nav.RECORD_OF). Pages without a rail (cfg/security/company/backup/sync/...) only
+  inherit shell, tokens, bold type and the new head — not rebuilt individually (told the owner).
+  Package `workspace` (BASE 89b8856, also 98aa66d) = everything of session 15 — NOT confirmed.

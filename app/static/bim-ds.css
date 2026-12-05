@@ -164,17 +164,17 @@ body.ds .ds-tab.is-active::after{content:"";position:absolute;inset-inline:10px;
    .wb--cfg       settings: section index + label/fields sections
    .wb--full      one full-width work area (still with the compact head)
    The head (.ph) is one line: title, the page's numbers as inline facts, its actions. No KPI cards, no tall bands. */
-body.ds .wb{max-width:var(--page-max);margin:0 auto;padding:0 var(--page-pad) 40px;display:grid;grid-template-columns:var(--rail,264px) minmax(0,1fr);gap:var(--s4);align-items:start}
-body.ds .wb--insp{grid-template-columns:var(--rail,264px) minmax(0,1fr) var(--insp,400px)}
+body.ds .wb{max-width:var(--page-max);margin:0 auto;padding:0 var(--page-pad) 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3) var(--s4);align-items:start}
+body.ds .wb--insp{grid-template-columns:minmax(0,1fr) var(--insp,400px)}
 body.ds .wb--split{grid-template-columns:minmax(340px,.75fr) minmax(0,1.25fr)}
 body.ds .wb--rec{grid-template-columns:minmax(0,1fr) var(--insp,400px)}
 body.ds .wb--cfg{grid-template-columns:230px minmax(0,1fr)}
 body.ds .wb--full{grid-template-columns:minmax(0,1fr)}
 body.ds .wb>*{min-width:0;margin:0}
 /* .wb--auto: the inspector column only exists while it shows something */
-body.ds .wb--auto:not(:has(>.wb-insp>:not([hidden]))){grid-template-columns:var(--rail,264px) minmax(0,1fr)}
+body.ds .wb--auto:not(:has(>.wb-insp>:not([hidden]))){grid-template-columns:minmax(0,1fr)}
 body.ds .wb--auto:not(:has(>.wb-insp>:not([hidden])))>.wb-insp{display:none}
-body.ds .wb>.ph{grid-column:1/-1}
+body.ds .wb>:is(.ph,.wb-rail){grid-column:1/-1}
 body.ds .ph{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3) var(--s5);margin:0;padding:var(--s4) 0 0}
 body.ds .ph-t{min-width:0}
 body.ds .ph-t h1{margin:0;font-size:var(--fs-t2);line-height:1.25}
@@ -189,12 +189,14 @@ body.ds .ph-facts>button:hover{border-color:var(--line-strong);box-shadow:var(--
 body.ds .ph-facts>button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-bg-2)}
 body.ds .ph-act{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin-inline-start:auto}
 body.ds .ph-act :is(input,select){width:auto;min-width:0}
-/* rail: filters, saved views, people — always visible, never a collapsed «تصفية» box */
-body.ds .wb-rail{display:flex;flex-direction:column;gap:var(--s3);position:sticky;top:80px;max-height:calc(100vh - 92px);overflow:auto;padding-top:var(--s4)}
-body.ds .wb-main,body.ds .wb-insp{display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s4)}
+/* rail (2026-12-05, owner's video): the page's filters, views and people sit in ONE dark control bar across the top of
+   the work area (chips and compact fields side by side), so the table/list below gets the full width. */
+body.ds .wb-rail{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--s2) var(--s4);margin-top:var(--s3);padding:var(--s3) var(--s4);background:var(--bar);color:var(--bar-ink);border-radius:var(--r-xl);box-shadow:0 8px 24px rgba(20,20,30,.14)}
+body.ds .wb-main,body.ds .wb-insp{display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s1)}
 /* boxes in a column never shrink: a squeezed box let its content spill over the next one (owner 2026-12-04, /security) */
-body.ds :is(.wb-rail,.wb-main,.wb-insp)>*{flex-shrink:0}
-body.ds .wb-insp{align-self:start}
+body.ds :is(.wb-main,.wb-insp)>*{flex-shrink:0}
+body.ds .wb-rail>*{flex:0 1 auto;min-width:0;max-width:100%}
+body.ds .wb-insp{align-self:start;position:sticky;top:80px}
 body.ds .rbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg)}
 body.ds .rbox>h3,body.ds .rbox>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);background:var(--paper-2);border-bottom:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;cursor:default;list-style:none}
 body.ds .rbox>.rb{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
@@ -211,6 +213,22 @@ body.ds .rlist.row{flex-direction:row;flex-wrap:wrap;gap:4px;padding:0}
 body.ds .rlist.row>button{min-height:30px;border:1px solid var(--line);background:var(--paper);border-radius:999px}
 body.ds .rlist.row>button.on{box-shadow:none;border-color:var(--brand);background:var(--brand);color:#fff}
 body.ds .rlist.row>button.on i{background:rgba(255,255,255,.2);color:#fff}
+body.ds .wb-rail .rbox{background:transparent;border:0;border-radius:0;display:flex;flex-direction:column;gap:6px}
+body.ds .wb-rail .rbox>:is(h3,summary){background:transparent;border:0;padding:0 2px;color:var(--bar-ink-2);font-size:var(--fs-cap);border-radius:0;justify-content:flex-start}
+body.ds .wb-rail details.rbox>summary{cursor:pointer;min-height:34px;padding:0 14px;border-radius:999px;background:var(--bar-2);color:#D7D8DE;font-size:var(--fs-sm)}
+body.ds .wb-rail details.rbox[open]>summary{background:var(--brand);color:#fff}
+body.ds .wb-rail .rbox>.rb{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:var(--s2);padding:0}
+body.ds .wb-rail .rbox .rb>label,body.ds .wb-rail .rbox .rb>.field{color:var(--bar-ink-2)}
+body.ds .wb-rail .rbox .rb>label:has(>input[type=checkbox]){color:#E4E4E8;min-height:34px}
+body.ds .wb-rail .rbox :is(input:not([type=checkbox]):not([type=radio]),select){min-height:34px;width:auto;min-width:160px;max-width:100%;border-radius:var(--r);border-color:var(--bar-3)}
+body.ds .wb-rail .rbox .rb>button{min-height:34px;border-radius:999px}
+body.ds .wb-rail .rlist{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:0;scrollbar-width:none;max-width:100%}
+body.ds .wb-rail .rlist>:is(a,button){flex:none;min-height:34px;padding:0 12px;border-radius:999px;background:var(--bar-2);color:#D7D8DE;white-space:nowrap;box-shadow:none;transition:background .15s,color .15s}
+body.ds .wb-rail .rlist>:is(a,button):hover{background:var(--bar-3);color:#fff}
+body.ds .wb-rail .rlist>:is(a,button).on{background:var(--brand);color:#fff;box-shadow:none}
+body.ds .wb-rail .rlist i{background:rgba(255,255,255,.12);color:inherit}
+body.ds .wb-rail .rlist i.late{background:var(--late);color:#fff}
+body.ds .wb-rail :is(p,small,.muted,.hint){color:var(--bar-ink-2)}
 body.ds tr.dirty>td{background:var(--due-bg)!important}
 /* sheet: the main data surface — a bar (title, count, actions) over the content */
 body.ds .sheet{background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-lg);overflow:hidden;min-width:0}
@@ -285,7 +303,7 @@ body.ds .ph-field input{width:auto}
 body.ds .mbar{display:inline-block;width:90px;height:8px;border-radius:999px;background:var(--sunken);vertical-align:middle;overflow:hidden}
 body.ds .mbar>i{display:block;height:100%;background:var(--brand)}
 body.ds .mbar.late>i{background:var(--late)}
-@media (max-width:1400px){body.ds .wb--insp{grid-template-columns:var(--rail,240px) minmax(0,1fr)}body.ds .wb--insp>.wb-insp{grid-column:2;position:static;max-height:none;padding-top:0}body.ds .an{grid-template-columns:minmax(0,1fr)}body.ds .an-side{grid-column:auto;grid-row:auto}}
+@media (max-width:1400px){body.ds .wb--insp{grid-template-columns:minmax(0,1fr) 340px}body.ds .an{grid-template-columns:minmax(0,1fr)}body.ds .an-side{grid-column:auto;grid-row:auto}}
 @media (max-width:1000px){
   body.ds :is(.wb,.wb--insp,.wb--split,.wb--rec,.wb--cfg){grid-template-columns:minmax(0,1fr)}
   body.ds :is(.wb-rail,.wb-insp,.cnav){position:static;max-height:none;overflow:visible}
@@ -298,10 +316,8 @@ body.ds .mbar.late>i{background:var(--late)}
   body.ds .ph-facts>*{padding:0 var(--s3)}
   body.ds .ph-act{margin-inline-start:0;width:100%}
   /* phone: rail lists become one scrollable chip row so the data stays near the top */
-  body.ds .wb-rail{display:flex;flex-direction:column;gap:var(--s2)}
-  body.ds .wb-rail .rlist{flex-direction:row;overflow-x:auto;gap:4px;padding:4px}
-  body.ds .wb-rail .rlist>:is(a,button){flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;min-height:32px}
-  body.ds .wb-rail .rlist>:is(a,button).on{box-shadow:none;border-color:var(--brand)}
+  body.ds .wb-rail{flex-direction:column;flex-wrap:nowrap;padding:var(--s3)}
+  body.ds .wb-rail>*{width:100%}
 }
 
 /* ---------------- surfaces ---------------- */
@@ -362,7 +378,7 @@ body.ds select[data-v="تم"]{color:var(--done);font-weight:700}
 body.ds select[data-v="قيد التنفيذ"]{color:var(--due);font-weight:700}
 body.ds select[data-v="جديدة"]{color:var(--brand);font-weight:700}
 /* Arabic date text over native date inputs (bim-shell.js) */
-.ds-date{position:relative;display:inline-block;width:100%}
+.ds-date{position:relative;display:inline-block;width:100%;background:var(--paper);border-radius:var(--r-sm)}
 .ds-date>input{width:100%}
 .ds-date>.ds-date-text{position:absolute;inset-inline-start:11px;inset-inline-end:34px;top:50%;transform:translateY(-50%);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .ds-date>.ds-date-text.is-empty{color:var(--ink-3)}
@@ -426,8 +442,8 @@ body.ds table.ds-fill :is(th,td).ds-col-wrap{max-width:none}
 body.ds td>.toolbar{flex-wrap:nowrap}
 body.ds .scroll-box:has(>table.ds-fill){width:100%}
 @media (min-width:1001px){
-  body.ds :is(.scroll-box,.ds-tscroll,.table-wrap,.al-table-wrap){max-height:calc(100vh - 150px);overflow:auto}
-  body.ds :is(.scroll-box,.ds-tscroll,.table-wrap,.al-table-wrap)>table>thead th{position:sticky;top:0;z-index:2}
+  body.ds :is(.scroll-box,.ds-tscroll,.table-wrap){max-height:calc(100vh - 150px);overflow:auto}
+  body.ds :is(.scroll-box,.ds-tscroll,.table-wrap)>table>thead th{position:sticky;top:0;z-index:2}
 }
 body.ds td :is(.btn-sm,button){min-height:30px;font-size:var(--fs-sm);padding:0 10px}
 body.ds .ar-date{white-space:nowrap}
@@ -654,18 +670,10 @@ body.ds .al-states button.wait:not(.on) b{color:var(--v-due)}body.ds .al-states 
 .al-filters select{min-width:220px;height:42px}.al-filters input{height:42px}
 .al-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .al-panel{background:var(--v-paper);border:1px solid var(--v-line);border-radius:var(--r-lg);padding:16px 18px}
-.al-panel:has(.al-table-wrap){padding:0;overflow:hidden}
 .al-side{display:flex;flex-direction:column;gap:16px}
-.al-table-wrap{overflow:auto}
-.al-table{border-collapse:collapse;width:auto;min-width:100%}
-.al-table th,.al-table td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--v-line2)}
-.al-table .nowrap,.al-table .num{white-space:nowrap}
-.al-table .msg{min-width:180px;max-width:280px;white-space:pre-wrap;line-height:1.6}
-.al-table td small{display:block;color:var(--v-soft);font-size:13px;margin-top:2px}
 .al-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13.5px;font-weight:700;white-space:nowrap;background:var(--v-line2);color:var(--v-ink2)}
 .al-badge.open{background:var(--v-late-bg);color:var(--v-late)}.al-badge.work{background:var(--v-act-bg);color:var(--v-act)}
 .al-badge.wait{background:var(--v-due-bg);color:var(--v-due)}.al-badge.done{background:var(--v-done-bg);color:var(--v-done)}
-.al-table .re{display:block;color:var(--v-due);font-size:12.5px;margin-top:4px}
 .al-acts{display:flex;flex-wrap:wrap;gap:6px;width:250px}
 body.ds .al-acts button{height:32px!important;min-height:32px!important;padding:0 10px!important;font-size:13.5px!important}
 .al-acts a{font-size:13.5px;align-self:center}
@@ -683,11 +691,11 @@ body.ds .al-acts button{height:32px!important;min-height:32px!important;padding:
 @media (max-width:1100px){.al-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* alerts inside the workbench rail: the state buttons become a vertical list */
-body.ds .wb-rail .al-states{flex-direction:column;flex-wrap:nowrap;gap:0}
-body.ds .wb-rail .al-states button.ghost{border:0!important;border-radius:var(--r-sm)!important;height:34px;min-height:34px;justify-content:space-between;background:transparent!important}
-body.ds .wb-rail .al-states button.ghost.on{background:var(--brand-bg)!important;color:var(--brand-ink)!important;box-shadow:inset -3px 0 0 var(--brand)}
-body.ds .wb-rail .al-filters{flex-direction:column;align-items:stretch}
-body.ds .wb-rail .al-filters :is(select,input){min-width:0;height:auto}
+body.ds .wb-rail .al-states{flex-direction:row;flex-wrap:nowrap;gap:6px}
+body.ds .wb-rail .al-states button.ghost{border:0!important;border-radius:999px!important;height:34px;min-height:34px;gap:6px;background:var(--bar-2)!important;color:#D7D8DE!important;white-space:nowrap}
+body.ds .wb-rail .al-states button.ghost.on{background:var(--brand)!important;color:#fff!important}
+body.ds .wb-rail .al-filters{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+body.ds .wb-rail .al-filters :is(select,input){min-width:180px;height:auto}
 body.ds .ph .al-facts{font-size:var(--fs-sm);color:var(--ink-3);max-width:60ch}
 body.ds details.sheet>summary{cursor:pointer;list-style:none}
 body.ds details.sheet:not([open])>summary{border-bottom:0}
@@ -1041,9 +1049,33 @@ body.ds .tk-quick button.ok{background:var(--done);border-color:var(--done);colo
 .tk-foot{display:flex;justify-content:space-between;gap:var(--s2);border-top:1px solid var(--line-2);padding-top:var(--s3)}
 body.ds .tk-foot :is(button,.btn){border-radius:999px}
 .tk-foot .btn{margin-inline-start:auto}
+/* /task/{id}: the same progress track as the task desk, on top of the record */
+body.ds .td-track{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:var(--s4) var(--s3) var(--s3)}
 @media (max-width:1100px){.tk-sum{grid-template-columns:repeat(3,minmax(0,1fr))}.tk-total{grid-column:1/-1}.tk-split{grid-template-columns:minmax(0,1fr)}.tk-detail{position:static}.tk-list{max-height:none}.tk-search{flex:1 1 100%}}
 @media (max-width:640px){.tk-sum{grid-template-columns:repeat(2,minmax(0,1fr))}body.ds .tk-row{grid-template-columns:minmax(0,1fr) auto auto}.tk-row .prio-pill,.tk-row .d{display:none}.tk-pop{width:min(320px,90vw)}}
 @media (prefers-reduced-motion:reduce){.tk-card{animation:none}}
+
+/* 2026-12-05 /alerts as cards (owner's video, approvals page) */
+body.ds .al-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:var(--s3);align-items:start}
+body.ds .al-card{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2);border-top:4px solid var(--line-strong);transition:box-shadow .18s,transform .18s}
+body.ds .al-card:hover{box-shadow:0 8px 20px rgba(20,20,30,.10);transform:translateY(-1px)}
+body.ds .al-card.open{border-top-color:var(--late)}body.ds .al-card.work{border-top-color:#175CD3}body.ds .al-card.wait{border-top-color:#C9A227}body.ds .al-card.done{border-top-color:var(--done)}
+body.ds .al-card header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.ds .al-card header b{margin-inline-start:auto;font-size:var(--fs-sm)}
+body.ds .al-card header time{font-size:var(--fs-cap);color:var(--ink-3)}
+body.ds .al-msg{margin:0;font-size:var(--fs-lg);line-height:1.5;white-space:pre-wrap}
+body.ds .al-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:var(--fs-sm)}
+body.ds .al-meta dt{color:var(--ink-3)}body.ds .al-meta dd{margin:0}
+body.ds .al-why{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.ds .al-why>div{background:var(--paper-2);border-radius:var(--r);padding:8px 10px;font-size:var(--fs-sm);white-space:pre-wrap}
+body.ds .al-why span{display:block;font-size:var(--fs-cap);color:var(--ink-3)}
+body.ds .al-why em{font-style:normal;color:var(--ink-off)}
+body.ds .al-card .al-acts{display:flex;flex-wrap:wrap;gap:6px;width:auto;border-top:1px solid var(--line-2);padding-top:var(--s2);margin-top:auto}
+body.ds .al-card .al-acts :is(button,a){border-radius:999px;min-height:34px}
+body.ds .al-card .al-acts [data-act="done"]{background:var(--brand);border-color:var(--brand);color:#fff}
+body.ds .al-card .al-acts button:not([data-act="done"]){background:var(--paper);color:var(--ink);border:1px solid var(--line-strong)}
+body.ds .al-empty{grid-column:1/-1;margin:0;padding:var(--s6);text-align:center;background:var(--paper);border-radius:var(--r-lg);color:var(--ink-3)}
+@media (max-width:640px){body.ds .al-cards{grid-template-columns:minmax(0,1fr)}body.ds .al-why{grid-template-columns:minmax(0,1fr)}}
 
 /* =============================== small screens and print =============================== */
 /* the top row loses detail first; then the dock gets its own line */

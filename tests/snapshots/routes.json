@@ -2284,7 +2284,8 @@
     "taskHistory",
     "taskInfo",
     "taskTitle",
-    "tdFacts"
+    "tdFacts",
+    "tdSteps"
    ],
    "status": 200,
    "title": "بيم دمشق | تفاصيل المهمة",
@@ -4991,7 +4992,8 @@
     "taskHistory",
     "taskInfo",
     "taskTitle",
-    "tdFacts"
+    "tdFacts",
+    "tdSteps"
    ],
    "status": 200,
    "title": "بيم دمشق | تفاصيل المهمة",
@@ -6395,6 +6397,7 @@
     "taskInfo",
     "taskTitle",
     "tdFacts",
+    "tdSteps",
     "workInstructionText",
     "workInstructions",
     "workReadButton"
@@ -7943,7 +7946,8 @@
     "taskHistory",
     "taskInfo",
     "taskTitle",
-    "tdFacts"
+    "tdFacts",
+    "tdSteps"
    ],
    "status": 200,
    "title": "بيم دمشق | تفاصيل المهمة",

@@ -39,6 +39,7 @@ TABS = {
 MERGED = {'/tasks': 'tasks', '/telegram-center': 'telegram', '/activity-log': 'logs', '/team-performance': 'reports'}
 TAB_OF = {path: g for g, items in TABS.items() if g != 'tasks' for path, _, _, _ in items}
 TAB_OF.update({'/tasks': 'tasks'})
+RECORD_OF = {'/task/': '/tasks', '/employee/': '/employees'}
 MENU_OF = {path: menu for menu, g in MERGED.items() for path in ([t[2] for t in TABS[g]] if g != 'tasks' else ['/tasks'])}
 
 ICONS = {
@@ -120,6 +121,7 @@ def _items(user, permissions, path):
                     continue
                 href = p
                 active = path == p or (p != '/' and path.startswith(p + '/'))
+            active = active or any(path.startswith(k) and v == p for k, v in RECORD_OF.items())  # a record page lights its list
             item = {'path': href, 'label': label, 'icon': ICONS[icon], 'active': active}
             out.append((group, p, item))
     return out
