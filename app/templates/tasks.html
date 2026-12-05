@@ -1,9 +1,23 @@
-{% extends "base.html" %}{% block content %}<main class="wb"><header class="ph"><div class="ph-t"><h1>كل المهام</h1><p>مهام كل موظف بجدول صغير؛ اختر موظفاً أو حالة من العمود الجانبي.</p></div><div class="ph-facts" id="tFacts"></div><div class="ph-act">{% if 'tasks.create' in permissions %}<button onclick="openNew()">+ إضافة مهمة</button>{% endif %}</div></header>
-<aside class="wb-rail"><section class="rbox"><h3>بحث</h3><div class="rb"><input id="q" placeholder="موظف أو عنوان مهمة"></div></section>
-<section class="rbox"><h3>الحالة</h3><nav class="rlist" id="statusList"></nav><select id="status" hidden><option value="">كل الحالات</option><option>جديدة</option><option>بدأت</option><option>قيد التنفيذ</option><option>بانتظار</option><option>تم</option></select></section>
-<section class="rbox"><h3>الموظفون</h3><nav class="rlist" id="peopleList"></nav></section>
-<section class="rbox"><h3>تصفية متقدمة</h3><div class="rb"><label>اسم الموظف<input id="filterEmployee"></label><label>القسم<input id="filterDepartment"></label><label>الأولوية<select id="filterPriority"><option value="">الكل</option><option>عادي</option><option>عالية</option><option>عاجلة</option><option>منخفضة</option></select></label><label>من تاريخ الإنشاء<input type="date" id="filterFrom"></label><label>إلى تاريخ الإنشاء<input type="date" id="filterTo"></label><label><input type="checkbox" id="filterOverdue"> المتأخر فقط</label><label><input type="checkbox" id="filterProblems"> به مشكلة/ملاحظة فقط</label><button onclick="load()">تطبيق التصفية</button></div></section></aside>
-<section class="wb-main"><div id="taskLoadState" class="notice">جاري تحميل المهام...</div><div id="cards" class="grid-cards"></div></section></main>
+{% extends "base.html" %}{% block content %}<main class="tk" data-edit="{{ 1 if 'tasks.edit' in permissions else 0 }}">
+{# 2026-12-05 «مكتب المهام» from the owner's reference video (its invoices page): title + actions; a summary strip
+   (open tasks with a status bar, then late / due this week / done); one dark desk with the filters on its top bar and a
+   list of every employee's tasks beside the selected task (steps, details, quick actions). Every old filter is kept. #}
+<header class="tk-head"><div><h1>كل المهام</h1><p>اختر مهمة من القائمة لتشوف تفاصيلها وتغيّر حالتها من هون.</p></div>
+<div class="tk-act">{% if 'tasks.create' in permissions %}<button onclick="openNew()">+ إضافة مهمة</button>{% endif %}</div></header>
+<section class="tk-sum" id="tFacts" aria-live="polite"></section>
+<section class="tk-desk" aria-label="مكتب المهام">
+ <div class="tk-bar">
+  <h2>مكتب المهام</h2>
+  <nav class="tk-chips" id="statusList" aria-label="الحالة"></nav><select id="status" hidden><option value="">كل الحالات</option><option>جديدة</option><option>بدأت</option><option>قيد التنفيذ</option><option>بانتظار</option><option>تم</option></select>
+  <label class="tk-search"><span class="sr">بحث</span><input id="q" placeholder="موظف أو عنوان مهمة"></label>
+  <details class="tk-more"><summary>تصفية متقدمة</summary><div class="tk-pop"><label>اسم الموظف<input id="filterEmployee"></label><label>القسم<input id="filterDepartment"></label><label>الأولوية<select id="filterPriority"><option value="">الكل</option><option>عادي</option><option>عالية</option><option>عاجلة</option><option>منخفضة</option></select></label><label>من تاريخ الإنشاء<input type="date" id="filterFrom"></label><label>إلى تاريخ الإنشاء<input type="date" id="filterTo"></label><label class="ck"><input type="checkbox" id="filterOverdue"> المتأخر فقط</label><label class="ck"><input type="checkbox" id="filterProblems"> به مشكلة/ملاحظة فقط</label><button onclick="load()">تطبيق التصفية</button></div></details>
+ </div>
+ <nav class="tk-people" id="peopleList" aria-label="الموظفون"></nav>
+ <div class="tk-split">
+  <div class="tk-list"><div id="taskLoadState" class="notice">جاري تحميل المهام...</div><div id="cards"></div></div>
+  <aside class="tk-detail" id="tkDetail" aria-live="polite"><div class="tk-empty"><b>اختر مهمة</b><span>اكبس على أي مهمة من القائمة لتظهر هون.</span></div></aside>
+ </div>
+</section></main>
 <div class="modal-backdrop" id="modal"><div class="modal-card"><div class="modal-head"><h2>إضافة مهمة</h2><button class="xbtn btn-light" onclick="closeNew()">×</button></div><div class="form-grid"><div class="field"><label>الموظف</label><select id="employee"></select></div><div class="field full"><label><input id="isGroup" type="checkbox" onchange="toggleGroup()"> مهمة جماعية (عدة موظفين)</label><div id="groupSelect" style="display:none;padding:12px;background:#f0f1f3;border-radius:12px"><label>اختر المشاركين (يمكن اختيار أكثر من موظف)</label><select id="groupEmployees" multiple size="7" style="width:100%;min-height:150px"></select><small>استخدم Ctrl للاختيار المتعدد. تُتابع حالة كل مشارك وتكتمل المهمة بعد إنجاز الجميع.</small></div></div><div class="field"><label>الأولوية</label><select id="priority"><option>عادي</option><option>عالية</option><option>عاجلة</option><option>منخفضة</option></select></div><div class="field full"><label>المهمة</label><input id="title" autocomplete="off"><div id="moreTitles" style="display:grid;gap:6px;margin-top:6px"></div><button type="button" class="btn-light" style="margin-top:6px;justify-self:start" onclick="addTitleRow()">+ إضافة مهمة أخرى لنفس الموظف</button></div><div class="field"><label>الموعد</label><input id="due" type="datetime-local"></div><div class="field full"><label>التذكير</label><div id="remBox"></div></div><div class="field full"><label>ملاحظات</label><textarea id="notes"></textarea></div></div><div class="toolbar" style="justify-content:flex-end;margin-top:10px"><button class="btn-light" onclick="closeNew()">إلغاء</button><button onclick="saveNew()">حفظ المهمة</button></div></div></div>{% endblock %}
 {% block scripts %}<script>
 const esc=bimEsc;
@@ -39,11 +53,39 @@ function render(){
   const groups={};rows.forEach(t=>{const n=t.employee_name||'بدون موظف';(groups[n]??=[]).push(t)});
   const list=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ar'));
   const all=TASKS.filter(t=>!qv||(`${t.employee_name||''} ${t.title||''}`).includes(qv)),now=Date.now(),late=t=>t.status!=='تم'&&t.due_at&&new Date(t.due_at)<now;
-  document.getElementById('tFacts').innerHTML=`<div><b>${bimArDigits(rows.length)}</b><span>معروضة</span></div><div class="late"><b>${bimArDigits(rows.filter(late).length)}</b><span>متأخرة</span></div><div><b>${bimArDigits(list.length)}</b><span>موظفين</span></div><div class="ok"><b>${bimArDigits(rows.filter(t=>t.status==='تم').length)}</b><span>منجزة</span></div>`;
+  const open=rows.filter(t=>t.status!=='تم'),wk=now+7*864e5,soon=open.filter(t=>t.due_at&&!late(t)&&new Date(t.due_at)<=wk);
+  const ST=[['جديدة','s-new'],['بدأت','s-start'],['قيد التنفيذ','s-work'],['بانتظار','s-wait']];
+  const bar=ST.map(([v,c])=>{const n=open.filter(t=>t.status===v).length;return n?`<i class="${c}" style="flex:${n}" title="${v}: ${bimArDigits(n)}"></i>`:''}).join('');
+  document.getElementById('tFacts').innerHTML=`<div class="tk-total"><span>مفتوحة من المعروض</span><b>${bimArDigits(open.length)}</b><div class="tk-bar-st">${bar||'<i style="flex:1"></i>'}</div>
+    <ul>${ST.map(([v,c])=>`<li><i class="${c}"></i>${v} <b>${bimArDigits(open.filter(t=>t.status===v).length)}</b></li>`).join('')}</ul></div>
+    <div class="tk-stat late"><span>متأخرة</span><b>${bimArDigits(rows.filter(late).length)}</b><small>موعدها فات وما خلصت</small></div>
+    <div class="tk-stat due"><span>موعدها خلال ٧ أيام</span><b>${bimArDigits(soon.length)}</b><small>مفتوحة ولسا ما تأخرت</small></div>
+    <div class="tk-stat ok"><span>منجزة</span><b>${bimArDigits(rows.filter(t=>t.status==='تم').length)}</b><small>${bimArDigits(list.length)} موظف بالقائمة</small></div>`;
   document.getElementById('statusList').innerHTML=['','جديدة','بدأت','قيد التنفيذ','بانتظار','تم'].map(v=>`<button type="button" class="${sv===v?'on':''}" data-st="${v}">${v||'كل الحالات'}<i>${bimArDigits(all.filter(t=>!v||t.status===v).length)}</i></button>`).join('');
   const people={};all.forEach(t=>{const n=t.employee_name||'بدون موظف';(people[n]??={n:0,l:0});people[n].n++;if(late(t))people[n].l++});
-  document.getElementById('peopleList').innerHTML=`<button type="button" class="${filterEmployee.value?'':'on'}" data-emp="">الكل<i>${bimArDigits(all.length)}</i></button>`+Object.entries(people).sort((a,b)=>b[1].n-a[1].n).map(([n,c])=>`<button type="button" class="${filterEmployee.value===n?'on':''}" data-emp="${esc(n)}">${esc(n)}<i class="${c.l?'late':''}">${bimArDigits(c.n)}</i></button>`).join('');
-  el.cards.innerHTML=list.map(([name,items])=>`<section class="employee-card"><div class="employee-card-head"><button type="button" onclick="location.href=${items[0].employee_id&&!items[0].is_group?`'/employee/${items[0].employee_id}'`:`'/tasks?view=table&employee=${encodeURIComponent(name)}'`}" title="${items[0].employee_id&&!items[0].is_group?'ملف الموظف':'جدول المهام'}">${esc(name)}</button><span class="employee-count">${bimArDigits(items.length)} مهام</span></div><div class="employee-task-list">${items.map(t=>`<div class="employee-task-row"><a class="employee-task-title" href="/task/${t.id}" title="${esc(t.title||'')}">${window.bimOriginBadge?bimOriginBadge(t):''}${esc(t.title||'')}</a><span class="status-pill ${statusClass(t.status)}">${esc(t.status||'')}</span><span class="prio-pill ${prioClass(t.priority)}">${esc(t.priority||'')}</span><button type="button" class="btn-sm btn-light" onclick="location.href='/task/${t.id}'">فتح</button></div>`).join('')}</div></section>`).join('')||'<div class="empty">لا توجد مهام</div>';
+  document.getElementById('peopleList').innerHTML=`<button type="button" class="${filterEmployee.value?'':'on'}" data-emp="">كل الموظفين<i>${bimArDigits(all.length)}</i></button>`+Object.entries(people).sort((a,b)=>b[1].n-a[1].n).map(([n,c])=>`<button type="button" class="${filterEmployee.value===n?'on':''}" data-emp="${esc(n)}">${esc(n)}<i class="${c.l?'late':''}">${bimArDigits(c.n)}</i></button>`).join('');
+  if(SEL&&!rows.some(t=>t.id===SEL))SEL=null;
+  el.cards.innerHTML=list.map(([name,items])=>`<section class="tk-grp"><header><a href="${items[0].employee_id&&!items[0].is_group?`/employee/${items[0].employee_id}`:`/tasks?view=table&employee=${encodeURIComponent(name)}`}" title="${items[0].employee_id&&!items[0].is_group?'ملف الموظف':'جدول المهام'}">${esc(name)}</a><span>${bimArDigits(items.length)} مهام</span></header>
+    ${items.map(t=>`<div class="tk-row${late(t)?' late':''}${t.id===SEL?' on':''}" data-id="${t.id}" role="button" tabindex="0" aria-pressed="${t.id===SEL}"><span class="t">${window.bimOriginBadge?bimOriginBadge(t):''}${esc(t.title||'')}</span><span class="status-pill ${statusClass(t.status)}">${esc(t.status||'')}</span><span class="prio-pill ${prioClass(t.priority)}">${esc(t.priority||'')}</span><span class="d">${t.due_at?esc(fmtDue(t.due_at,1)):'—'}</span><a class="go" href="/task/${t.id}" title="فتح المهمة كاملة">فتح</a></div>`).join('')}</section>`).join('')||'<div class="empty">لا توجد مهام</div>';
+  detail();
+}
+let SEL=null;
+const FMT=new Intl.DateTimeFormat('ar-SY',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const FMT_S=new Intl.DateTimeFormat('ar-SY',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function fmtDue(v,short){const d=new Date(v);return isNaN(d)?v:(short?FMT_S:FMT).format(d)}
+function detail(){
+  const box=document.getElementById('tkDetail'),t=TASKS.find(x=>x.id===SEL);
+  if(!t){box.innerHTML='<div class="tk-empty"><b>اختر مهمة</b><span>اكبس على أي مهمة من القائمة لتظهر هون.</span></div>';return}
+  const steps=['جديدة','بدأت','قيد التنفيذ','تم'],at=t.status==='بانتظار'?2:Math.max(0,steps.indexOf(t.status)),late=t.status!=='تم'&&t.due_at&&new Date(t.due_at)<Date.now();
+  const canEdit=document.querySelector('.tk').dataset.edit==='1'&&t.source!=='telegram_alert';
+  box.innerHTML=`<div class="tk-card"><div class="tk-card-h"><div><small>${esc(t.employee_name||'بدون موظف')}</small><h3>${esc(t.title||'')}</h3></div><span class="tk-code">#${esc(t.task_code||t.id)}</span></div>
+    ${late?'<p class="tk-late">⏰ متأخرة — موعدها فات</p>':''}
+    <ol class="tk-steps">${steps.map((s,i)=>`<li class="${i<at||t.status==='تم'?'done':''}${i===at&&t.status!=='تم'?' now':''}"><i></i><span>${s==='قيد التنفيذ'&&t.status==='بانتظار'?'بانتظار':s}</span></li>`).join('')}</ol>
+    <dl class="tk-kv"><dt>الأولوية</dt><dd>${esc(t.priority||'—')}</dd><dt>الموعد</dt><dd>${t.due_at?esc(fmtDue(t.due_at)):'بلا موعد'}</dd><dt>انعملت</dt><dd>${t.created_at?esc(fmtDue(t.created_at)):'—'}</dd>${t.notes?`<dt>ملاحظات</dt><dd>${esc(t.notes)}</dd>`:''}</dl>
+    ${canEdit&&t.status!=='تم'?`<div class="tk-quick"><span>غيّر الحالة</span>${['بدأت','قيد التنفيذ','بانتظار','تم'].filter(s=>s!==t.status).map(s=>`<button type="button" class="btn-light${s==='تم'?' ok':''}" data-set="${s}">${s==='تم'?'✓ تم':s}</button>`).join('')}</div>`:''}
+    <div class="tk-foot">${canEdit&&t.status!=='تم'&&t.employee_id?'<button type="button" class="btn-light" data-remind>🔔 ذكّر بالتلغرام</button>':''}<a class="btn" href="/task/${t.id}">فتح المهمة كاملة ‹</a></div></div>`;
+  box.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await bimRequest(`/api/tasks/${t.id}/status`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:b.dataset.set,completion:{}})});bimToast('صارت «'+b.dataset.set+'»');load()}catch(e){bimToast(e.message,'err');b.disabled=false}});
+  const r=box.querySelector('[data-remind]');if(r)r.onclick=async()=>{r.disabled=true;try{const x=await bimRequest(`/api/tasks/${t.id}/remind`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:'telegram'})});bimToast(x&&x.already?'انبعت تذكير من أقل من دقيقة':'انبعت التذكير')}catch(e){bimToast(e.message,'err')}r.disabled=false};
 }
 function toggleGroup(){const enabled=document.getElementById('isGroup').checked;document.getElementById('groupSelect').style.display=enabled?'block':'none';el.employee.disabled=enabled}
 // The new-task window remembers the last employee a task was given to (owner 2026-11-25); an employee page link overrides it.
@@ -62,6 +104,9 @@ if(!titles.length)return bimToast('اكتب المهمة','err');let done=0;try{
   if(!document.getElementById('isGroup').checked&&el.employee.value){try{localStorage.setItem(LAST_EMP,el.employee.value)}catch(e){}}
   el.title.value='';el.notes.value='';el.due.value='';el.priority.value='عادي';document.getElementById('isGroup').checked=false;toggleGroup();reminderUI();el.title.focus();
   load()}catch(e){bimToast((done?'انحفظ '+done+' من '+titles.length+'. ':'')+e.message,'err');if(done)load()}}
+const pickRow=b=>{SEL=+b.dataset.id;el.cards.querySelectorAll('.tk-row.on').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');detail();if(matchMedia('(max-width:1100px)').matches)document.getElementById('tkDetail').scrollIntoView({behavior:'smooth',block:'start'})};
+el.cards.addEventListener('keydown',e=>{const b=e.target.closest('.tk-row');if(b&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();pickRow(b)}});
+el.cards.addEventListener('click',e=>{if(e.target.closest('a'))return;const b=e.target.closest('.tk-row');if(b){pickRow(b)}});
 document.getElementById('statusList').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){el.status.value=b.dataset.st;render()}});document.getElementById('peopleList').addEventListener('click',e=>{const b=e.target.closest('[data-emp]');if(b){filterEmployee.value=b.dataset.emp;render()}});filterEmployee.addEventListener('input',render);el.q.addEventListener('input',render);el.status.addEventListener('change',render);document.getElementById('due').addEventListener('change',()=>{if(el.remBox.firstChild)reminderUI()});// «+ مهمة جديدة» from an employee page opens the form with that employee already chosen (owner 2026-11-25)
 const NEWQ=new URLSearchParams(location.search);load().then(()=>{if(NEWQ.get('new')==='1')openNew(NEWQ.get('employee'))});
 </script>{% endblock %}

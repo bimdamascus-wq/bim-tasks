@@ -635,3 +635,10 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   `font-weight:100 900`, 400/500/600 files deleted), tokens `--fw:700` / `--fw-strong:800` (h1, KPI numbers; Plex has
   no 800, renders with Bold), every `font-weight:400|500|600` -> var(--fw), form controls/code inherit, fullwidth «＋»
   -> «+». Verified in Chrome via CDP getPlatformFontsForNode on 41 pages: only IBMPlexSansArabic-Bold (+ emoji).
+- 2026-12-05 08:20 «كمل» -> page 1 of the page-by-page rebuild: /tasks (cards view) = «مكتب المهام» from the video's
+  invoices page: `.tk` block in bim-ds.css; summary strip (open + status bar, late, due in 7 days, done) in #tFacts;
+  dark desk: status chips (#statusList), people chips (#peopleList), search #q, «تصفية متقدمة» popover (all old filter
+  ids kept), grouped list (#cards, rows select, «فتح» link per row keeps one-click /task/N) + #tkDetail card (steps,
+  details, quick status via PATCH /api/tasks/{id}/status, Telegram remind, «فتح المهمة كاملة»). Alert tasks and
+  accounts without tasks.edit get no quick actions. Browser-tested: status change, remind, filters, new-task window.
+  Next pages in order: /alerts (cards with actions), /employees, /recurring, reports, settings.

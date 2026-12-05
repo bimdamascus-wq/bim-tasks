@@ -2341,7 +2341,8 @@
     "statusList",
     "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
@@ -5047,7 +5048,8 @@
     "statusList",
     "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
@@ -6446,7 +6448,8 @@
     "statusList",
     "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
@@ -7997,7 +8000,8 @@
     "statusList",
     "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
