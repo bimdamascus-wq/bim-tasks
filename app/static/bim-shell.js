@@ -2,14 +2,8 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 function init(){
-  const side=$('dsSide'),menu=$('dsMenu'),shade=$('dsShade');
-  if(menu&&side){
-    const set=open=>{document.body.classList.toggle('ds-nav-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');if(shade)shade.hidden=!open};
-    menu.addEventListener('click',()=>set(!document.body.classList.contains('ds-nav-open')));
-    shade&&shade.addEventListener('click',()=>set(false));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ds-nav-open')){set(false);menu.focus()}});
-    const act=side.querySelector('.is-active');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest'});
-  }
+  const side=$('dsSide');  // the dock scrolls sideways on narrow screens: keep the open page in view
+  const act=side&&side.querySelector('.is-active');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'nearest'});
   const q=$('dsSearch');
   if(q)q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim())location.href='/tasks?view=table&q='+encodeURIComponent(q.value.trim())});
   const t=$('dsToday');
@@ -18,15 +12,14 @@ function init(){
   async function health(){
     if(!st)return;
     try{const c=new AbortController(),h=setTimeout(()=>c.abort(),7000);
-      let r=await fetch('/api/client-status',{cache:'no-store',signal:c.signal});
-      if(r.status===403)r=await fetch('/api/me',{cache:'no-store',signal:c.signal});
+      const r=await fetch('/api/me',{cache:'no-store',signal:c.signal});  // any role; /api/client-status is admin-only (403 noise for employees)
       clearTimeout(h);
       if(r.status===401){location.href='/login';return}
       if(r.ok){st.className='ds-state is-on';st.lastElementChild.textContent='متصل';return}
     }catch(e){}
     st.className='ds-state is-off';st.lastElementChild.textContent='غير متصل';
   }
-  health();setInterval(health,15000);
+  health();setInterval(()=>{if(!document.hidden)health()},15000);  // no pings from background tabs
   bell();
 }
 /* /tasks#table, #quick, #board, #cards open that view of "المهام" (old links and bookmarks). */
@@ -35,6 +28,14 @@ if(location.pathname==='/tasks'&&/^#(cards|table|quick|board)$/.test(location.ha
 }
 /* Employee name -> employee profile (pages build their rows in JS). */
 window.bimEmpLink=(id,name)=>id?`<a class="emp-link" href="/employee/${encodeURIComponent(id)}">${window.bimEsc?bimEsc(name):name}</a>`:(window.bimEsc?bimEsc(name||''):(name||''));
+/* settings pages: <nav class="cnav" data-auto> lists every .cfg-sec[id] and marks the one in view */
+document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('nav.cnav[data-auto]');if(!n)return;const secs=[...document.querySelectorAll('.cfg-sec[id]')];
+ n.insertAdjacentHTML('beforeend',secs.map(x=>`<a href="#${x.id}">${bimEsc((x.querySelector('header h2')||{}).textContent||x.id)}</a>`).join(''));
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)n.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-130px 0px -60% 0px'});secs.forEach(x=>io.observe(x))}});
+/* structural layout helpers (2026-12-04): head facts and rail lists. items: [{v,label,n,cls}] */
+window.bimFacts=(el,items)=>{if(el)el.innerHTML=items.map(x=>`<div class="${x.cls||''}"><b>${bimArDigits(x.n)}</b><span>${bimEsc(x.label)}</span></div>`).join('')};
+window.bimRail=(el,items,cur,pick)=>{if(!el)return;el.innerHTML=items.map(x=>`<button type="button" class="${String(x.v)===String(cur)?'on':''}" data-v="${bimEsc(String(x.v))}">${bimEsc(x.label)}${x.n==null?'':`<i class="${x.cls||''}">${bimArDigits(x.n)}</i>`}</button>`).join('');if(!el.dataset.bound){el.dataset.bound='1';el.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)el._pick(b.dataset.v)})}el._pick=pick};
+window.bimCount=(rows,key)=>{const m=new Map();rows.forEach(r=>{const k=typeof key==='function'?key(r):r[key];m.set(k,(m.get(k)||0)+1)});return m};
 /* Notification bell (managers and supervisors): unread count, list, mark as read, click opens the task. */
 function bell(){
   const box=$('dsBell');if(!box)return;
@@ -97,17 +98,19 @@ function refreshDate(inp){const w=inp.parentNode;if(!w||!w.classList||!w.classLi
 const LONG=/المهمة|المهام|العنوان|ملاحظ|الرسالة|النص|الوصف|التفاصيل|السبب|التعليق|الخطأ|الإجراء الذي|البيان|المحتوى|التعليمات/;
 function fitTables(root){
   for(const t of root.querySelectorAll('table')){
-    if(t.closest('.ds-side,.bim-excel-menu'))continue;
+    if(t.closest('.ds-dock,.bim-excel-menu'))continue;
     const p=t.parentElement;
     if(p&&!t.closest('.scroll-box,.ds-tscroll,.table-wrap')&&getComputedStyle(p).overflowX==='visible'){const w=document.createElement('div');w.className='ds-tscroll';p.insertBefore(w,t);w.append(t)}
     const heads=[...(t.tHead?.rows[0]?.cells||[])];const body=t.tBodies[0];if(!body)continue;
-    const n=Math.max(heads.length,...[...body.rows].slice(0,60).map(r=>r.cells.length),0);
+    const n=Math.max(heads.length,...[...body.rows].slice(0,60).map(r=>r.cells.length),0);let anyLong=false;
     for(let i=0;i<n;i++){
-      const h=heads[i];let long=h&&LONG.test(h.textContent||'');
-      if(!long){let max=0;for(const r of [...body.rows].slice(0,80)){const c=r.cells[i];if(c&&c.colSpan===1&&!c.querySelector('input,select,textarea,button')){max=Math.max(max,(c.textContent||'').trim().length)}}long=max>48}
+      const h=heads[i];let max=0;for(const r of [...body.rows].slice(0,80)){const c=r.cells[i];if(c&&c.colSpan===1&&!c.querySelector('input,select,textarea,button')){max=Math.max(max,(c.textContent||'').trim().length)}}
+      const long=max>48||(h&&LONG.test(h.textContent||'')&&max>14);  // a header like «المهام المفتوحة» over short numbers is not a text column
+      if(long)anyLong=true;
       if(h)h.classList.toggle('ds-col-wrap',!!long);
       for(const r of body.rows){const c=r.cells[i];if(c&&c.colSpan===1)c.classList.toggle('ds-col-wrap',!!long)}
     }
+    if(!t.hasAttribute('data-plain'))t.classList.toggle('ds-fill',anyLong);
   }
 }
 let pending=null;

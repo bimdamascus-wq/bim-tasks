@@ -1,43 +1,27 @@
 {% extends "base.html" %}{% block content %}
 {# «التنبيهات» (owner 2026-11-23): everything about the Telegram «تنبيه» alerts on one page, with the old bot's options:
    قيد المعالجة، بانتظار رد، تم الحل، إعادة فتح، سبب المشكلة; counts, groups, message authors, time to solve. #}
-<main class="al" id="al" aria-labelledby="alTitle">
-  <header class="al-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-    <div>
-      <h1 id="alTitle">التنبيهات</h1>
-      <p>كل ما حدا مسموحله يعمل Reply بكلمة «تنبيه» على رسالة بمجموعة تلغرام، بينسجّل هون.</p>
-    </div>
-  </header>
-
-  <nav class="al-states" id="states" aria-label="فلترة حسب الحالة"></nav>
-  <p class="al-facts" id="facts"></p>
-
-  <div class="al-filters">
-    <label><span>المجموعة</span><select id="fGroup"><option value="">كل المجموعات</option></select></label>
-    <label class="grow"><span>بحث</span><input id="fQ" type="search" placeholder="بنص الرسالة، صاحبها، السبب أو يلي سجّلته"></label>
-  </div>
-
-  <div class="al-grid">
-    <section class="al-panel" aria-label="لائحة التنبيهات">
-      <div class="al-table-wrap">
-        <table class="al-table">
-          <thead><tr><th>التنبيه</th><th>الحالة</th><th>الإجراءات</th><th>المجموعة وصاحب الرسالة</th><th>الرسالة</th><th>المسؤول</th><th>سبب المشكلة</th><th>آلية الحل</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <aside class="al-side">
-      <section class="al-panel"><h2>أكتر المجموعات تنبيهات</h2><ol class="al-top" id="topGroups"></ol></section>
-      <section class="al-panel"><h2>أكتر أصحاب رسائل عليها تنبيه</h2><ol class="al-top" id="topAuthors"></ol>
-        <p class="al-note">صاحب الرسالة مو بالضرورة هو المتسبب. المتسبب الحقيقي بيتكتب بـ«سبب المشكلة».</p></section>
-      <section class="al-panel"><h2>مين بيقدر يسجّل تنبيه</h2><p id="who" class="al-note"></p>
-        <a class="al-link" href="/telegram-groups">تغيير الأسماء من إعدادات مجموعة المتابعة</a></section>
-      <section class="al-panel"><h2>لحتى يشتغل بالمجموعات</h2>
-        <ol class="al-steps"><li>ضيف البوت تبعنا عالمجموعة.</li><li>من @BotFather اكتب <code dir="ltr">/setprivacy</code> واختار <b>Disable</b>.</li><li>شيل البوت من المجموعة وضيفه من جديد.</li></ol></section>
-      <section class="al-panel"><h2>المسؤول وآلية الحل</h2><p class="al-note">بيتحددوا من البوت: بكرت التنبيه بالخاص في زر «👤 المسؤول» (قائمة أسماء فيها بحث و«➕ إضافة اسم») وزر «🛠 آلية الحل». إذا ما انختار حدا، المسؤول هو صاحب الرسالة.</p></section>
-    </aside>
-  </div>
+<main class="wb wb--insp" id="al" aria-labelledby="alTitle">
+  <header class="ph"><div class="ph-t"><h1 id="alTitle">التنبيهات</h1><p>كل ما حدا مسموحله يعمل Reply بكلمة «تنبيه» على رسالة بمجموعة تلغرام، بينسجّل هون.</p></div><p class="al-facts ph-act" id="facts"></p></header>
+  <aside class="wb-rail">
+    <section class="rbox"><h3>الحالة</h3><nav class="al-states rlist" id="states" aria-label="فلترة حسب الحالة"></nav></section>
+    <section class="rbox"><h3>تصفية</h3><div class="rb al-filters"><label><span>المجموعة</span><select id="fGroup"><option value="">كل المجموعات</option></select></label><label class="grow"><span>بحث</span><input id="fQ" type="search" placeholder="بنص الرسالة، صاحبها، السبب أو يلي سجّلته"></label></div></section>
+  </aside>
+  <section class="wb-main" aria-label="لائحة التنبيهات">
+    {# 2026-12-05 owner's video (approvals page): every alert is a card — state, number and time, the message, who and
+       where, cause and fix, and its action buttons at the bottom. Same actions and data as the old table. #}
+    <div class="al-cards" id="rows"></div>
+  </section>
+  <aside class="wb-insp al-side">
+      <section class="sheet"><div class="sheet-bar"><h2>أكتر المجموعات تنبيهات</h2></div><div class="sheet-body"><ol class="al-top" id="topGroups"></ol></div></section>
+      <section class="sheet"><div class="sheet-bar"><h2>أكتر أصحاب رسائل عليها تنبيه</h2></div><div class="sheet-body"><ol class="al-top" id="topAuthors"></ol>
+        <p class="al-note">صاحب الرسالة مو بالضرورة هو المتسبب. المتسبب الحقيقي بيتكتب بـ«سبب المشكلة».</p></div></section>
+      <details class="sheet"><summary class="sheet-bar"><h2>مين بيقدر يسجّل تنبيه</h2></summary><div class="sheet-body"><p id="who" class="al-note"></p>
+        <a class="al-link" href="/telegram-groups">تغيير الأسماء من إعدادات مجموعة المتابعة</a></div></details>
+      <details class="sheet"><summary class="sheet-bar"><h2>لحتى يشتغل بالمجموعات</h2></summary><div class="sheet-body">
+        <ol class="al-steps"><li>ضيف البوت تبعنا عالمجموعة.</li><li>من @BotFather اكتب <code dir="ltr">/setprivacy</code> واختار <b>Disable</b>.</li><li>شيل البوت من المجموعة وضيفه من جديد.</li></ol></div></details>
+      <details class="sheet"><summary class="sheet-bar"><h2>المسؤول وآلية الحل</h2></summary><div class="sheet-body"><p class="al-note">بيتحددوا من البوت: بكرت التنبيه بالخاص في زر «👤 المسؤول» (قائمة أسماء فيها بحث و«➕ إضافة اسم») وزر «🛠 آلية الحل». إذا ما انختار حدا، المسؤول هو صاحب الرسالة.</p></div></details>
+  </aside>
 
   <dialog id="reasonDlg" class="al-dlg"><form method="dialog">
     <h2>تعديل التنبيه</h2><p id="reasonFor"></p>
@@ -75,16 +59,13 @@ function render(){
   const bits=[`من ${ar(s.groups)} ${s.groups===1?'مجموعة':'مجموعات'}`,s.avg_hours==null?'لسا ما في تنبيه محلول لنحسب مدة الحل':`متوسط مدة الحل ${ar(s.avg_hours)} ساعة`,`${ar(s.reopened)} انفتحوا من جديد بعد الحل`];
   $('facts').textContent=bits.join('، ')+'.';
   const g=$('fGroup'),cur=g.value;g.innerHTML='<option value="">كل المجموعات</option>'+data.all_groups.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('');
-  $('rows').innerHTML=data.rows.map(r=>`<tr>
-    <td class="nowrap"><b>ت-${ar(r.n)}</b><small>${day(r.created_at)}</small><small>سجّلته: ${esc(r.reporter||'—')}</small></td>
-    <td><span class="al-badge ${CLS[r.state]||''}">${esc(r.state)}</span>${r.reopened?'<small class="re">انفتح من جديد</small>':''}</td>
-    <td>${actions(r)}</td>
-    <td class="nowrap">${esc(r.group_title||'—')}<small>${esc(r.author_name||'—')}</small></td>
-    <td class="msg">${esc(r.message_text||'')}</td>
-    <td class="nowrap">${esc(r.assignee||'—')}</td>
-    <td class="msg">${r.reason?esc(r.reason):'<span class="soft">ما انكتب بعد</span>'}</td>
-    <td class="msg">${r.resolution?esc(r.resolution):'<span class="soft">ما انكتبت بعد</span>'}</td></tr>`).join('')
-    ||`<tr><td colspan="8" class="al-empty">${data.stats.total?'ما في تنبيهات بهالفلتر.':'لسا ما في تنبيهات. أول ما حدا يكتب «تنبيه» كـReply بمجموعة، بيطلع هون.'}</td></tr>`;
+  $('rows').innerHTML=data.rows.map(r=>`<article class="al-card ${CLS[r.state]||''}">
+    <header><span class="al-badge ${CLS[r.state]||''}">${esc(r.state)}</span>${r.reopened?'<small class="re">انفتح من جديد</small>':''}<b>ت-${ar(r.n)}</b><time>${day(r.created_at)}</time></header>
+    <p class="al-msg">${esc(r.message_text||'')}</p>
+    <dl class="al-meta"><dt>المجموعة</dt><dd>${esc(r.group_title||'—')}</dd><dt>صاحب الرسالة</dt><dd>${esc(r.author_name||'—')}</dd><dt>سجّلته</dt><dd>${esc(r.reporter||'—')}</dd><dt>المسؤول</dt><dd>${esc(r.assignee||'—')}</dd></dl>
+    <div class="al-why"><div><span>سبب المشكلة</span>${r.reason?esc(r.reason):'<em>ما انكتب بعد</em>'}</div><div><span>آلية الحل</span>${r.resolution?esc(r.resolution):'<em>ما انكتبت بعد</em>'}</div></div>
+    ${actions(r)}</article>`).join('')
+    ||`<p class="al-empty">${data.stats.total?'ما في تنبيهات بهالفلتر.':'لسا ما في تنبيهات. أول ما حدا يكتب «تنبيه» كـReply بمجموعة، بيطلع هون.'}</p>`;
   const top=(el,list)=>$(el).innerHTML=list.map(([k,n])=>`<li><span>${esc(k)}</span><b>${ar(n)}</b></li>`).join('')||'<li class="soft">ما في بعد</li>';
   top('topGroups',data.groups);top('topAuthors',data.authors);
   $('who').textContent=data.reporters.length?data.reporters.join('، '):'المدير والنائب والمسؤولين (ما في أسماء محددة بإعدادات مجموعة المتابعة).';

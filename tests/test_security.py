@@ -376,3 +376,26 @@ def test_archiving_twice_notifies_once(env):
     assert r.status_code == 200 and r.json().get('already') is True
     assert (count(), notes(), len(sent)) == first and first[0] == 1
     c.close()
+
+
+def test_no_api_docs(env):
+    """Audit 2026-12-04: /docs and /openapi.json listed every route to any logged-in account; they are off."""
+    c = client(env, 'boss')
+    for p in ('/docs', '/redoc', '/openapi.json'):
+        r = c.get(p, follow_redirects=False)
+        assert r.status_code in (403, 404), (p, r.status_code)
+
+
+def test_task_fields_are_validated(env):
+    """Audit 2026-12-04: bad priority -> 400 (was 500 from the table CHECK); oversized title / bad date refused."""
+    c = client(env, 'boss')
+    emp = c.get('/api/employees').json()[0]['id']
+    for body, code in (({'title': 'ok', 'employee_id': emp, 'priority': 'هراء'}, 400),
+                       ({'title': 'x' * 1001, 'employee_id': emp}, 400),
+                       ({'title': 'ok', 'employee_id': emp, 'due_at': 'غدا'}, 400),
+                       ({'title': 'ok', 'employee_id': emp, 'due_at': '2026-12-05T14:00', 'priority': 'عالية'}, 200)):
+        assert c.post('/api/tasks', json=body).status_code == code, body
+    tid = task(c, emp)
+    assert c.patch(f'/api/tasks/{tid}', json={'priority': 'هراء'}).status_code == 400
+    assert c.patch(f'/api/tasks/{tid}', json={'title': '  '}).status_code == 400
+    assert c.patch(f'/api/tasks/{tid}', json={'priority': 'عاجلة'}).status_code == 200

@@ -4,7 +4,7 @@ async function collect(port,user,pw){const b=await chromium.launch();const p=awa
  await p.goto(`http://127.0.0.1:${port}/login`);await p.fill('input[name=username]',user);await p.fill('input[name=password]',pw);await Promise.all([p.waitForNavigation(),p.click('form button')]);
  const out={nav:null,pages:{},errs};
  for(const pg of pages){const r=await p.goto(`http://127.0.0.1:${port}${pg}`);await p.waitForTimeout(700);
-  const d=await p.evaluate(()=>{const shell='.v510-sidebar,.v510-topbar,.ds-side,.ds-top,body>nav.toolbar,#activityNav,.app>nav.side';
+  const d=await p.evaluate(()=>{const shell='.v510-sidebar,.v510-topbar,.ds-side,.ds-top,.ds-bar,body>nav.toolbar,#activityNav,.app>nav.side';
    const inShell=e=>!!e.closest(shell);
    const vis=e=>!!(e.offsetWidth||e.offsetHeight||e.getClientRects().length);
    const q=s=>[...document.querySelectorAll(s)].filter(e=>!inShell(e));

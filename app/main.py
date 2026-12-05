@@ -56,7 +56,7 @@ def _release():
 RELEASE = _release()
 CSRF_EXEMPT_PREFIXES = ('/api/telegram/webhook', '/api/iphone/', '/api/sync/')
 
-app = FastAPI(title='BIM Damascus Tasks', version=APP_VERSION)
+app = FastAPI(title='BIM Damascus Tasks', version=APP_VERSION, docs_url=None, redoc_url=None, openapi_url=None)  # no public API map (audit 2026-12-04)
 app.mount('/static', StaticFiles(directory=str(ROOT / 'app' / 'static')), name='static')
 
 @app.on_event('startup')

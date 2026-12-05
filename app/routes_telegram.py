@@ -116,6 +116,9 @@ async def telegram_webhook(req:Request):
                 migrate_chat(chat,msg['migrate_to_chat_id']); return {'ok':True}
             text=str(msg.get('text') or '').strip()
             if not chat: return {'ok':True}
+            if chat_type in ('group','supergroup'):
+                from . import tg_directory
+                tg_directory.observe(c,msg)  # who is in which group (page /telegram-members)
             if chat_type in ('group','supergroup') and text.startswith('/linkgroup'):
                 parts=text.split(maxsplit=1); code=parts[1].strip() if len(parts)>1 else ''
                 if not code:

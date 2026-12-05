@@ -30,7 +30,7 @@ GROUPS = [
 TABS = {
     'tasks': [('cards', 'بطاقات', '/tasks?view=cards', 'tasks.view'), ('table', 'جدول', '/tasks?view=table', 'tasks.view'),
               ('quick', 'تعديل سريع', '/tasks?view=quick', 'tasks.edit'), ('board', 'لوحة', '/tasks?view=board', 'tasks.view')],
-    'telegram': [('/telegram-center', 'المركز وربط الموظفين', '/telegram-center', None), ('/telegram-groups', 'المجموعات', '/telegram-groups', None)],
+    'telegram': [('/telegram-center', 'المركز وربط الموظفين', '/telegram-center', None), ('/telegram-groups', 'المجموعات', '/telegram-groups', None), ('/telegram-members', 'المجموعات والمشتركين', '/telegram-members', None)],
     'logs': [('/activity-log', 'السجل الشامل', '/activity-log', None), ('/audit', 'سجل التغييرات', '/audit', None)],
     'reports': [('/team-performance', 'أداء الفريق', '/team-performance', None), ('/operations-reports', 'التقارير التشغيلية', '/operations-reports', None),
                 ('/workload', 'عبء العمل', '/workload', None)],  # workload merged here (owner 2026-11-23)
@@ -39,6 +39,7 @@ TABS = {
 MERGED = {'/tasks': 'tasks', '/telegram-center': 'telegram', '/activity-log': 'logs', '/team-performance': 'reports'}
 TAB_OF = {path: g for g, items in TABS.items() if g != 'tasks' for path, _, _, _ in items}
 TAB_OF.update({'/tasks': 'tasks'})
+RECORD_OF = {'/task/': '/tasks', '/employee/': '/employees'}
 MENU_OF = {path: menu for menu, g in MERGED.items() for path in ([t[2] for t in TABS[g]] if g != 'tasks' else ['/tasks'])}
 
 ICONS = {
@@ -78,10 +79,10 @@ TITLES = {p: l for _, items in GROUPS for p, l, _ in items}
 PAGE_ICON = {p: ic for _, items in GROUPS for p, _, ic in items}
 PAGE_ICON['/account'] = 'account'
 PAGE_ICON['/settings'] = 'gear'
-TITLES.update({'/settings': 'الإعدادات وباقي الصفحات', '/account': 'حسابي', '/telegram-center': 'Telegram', '/telegram-groups': 'Telegram', 
+TITLES.update({'/settings': 'الإعدادات وباقي الصفحات', '/account': 'حسابي', '/telegram-center': 'Telegram', '/telegram-groups': 'Telegram', '/telegram-members': 'Telegram', 
                '/activity-log': 'السجلات', '/audit': 'السجلات',
                '/team-performance': 'التقارير', '/operations-reports': 'التقارير'})
-for _p in ('/telegram-groups',): PAGE_ICON[_p] = 'send'
+for _p in ('/telegram-groups', '/telegram-members'): PAGE_ICON[_p] = 'send'
 PAGE_ICON.update({'/audit': 'history', '/operations-reports': 'chart'})
 
 
@@ -120,6 +121,7 @@ def _items(user, permissions, path):
                     continue
                 href = p
                 active = path == p or (p != '/' and path.startswith(p + '/'))
+            active = active or any(path.startswith(k) and v == p for k, v in RECORD_OF.items())  # a record page lights its list
             item = {'path': href, 'label': label, 'icon': ICONS[icon], 'active': active}
             out.append((group, p, item))
     return out

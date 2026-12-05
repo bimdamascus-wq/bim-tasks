@@ -1,11 +1,12 @@
 {% extends "base.html" %}{% block content %}
-<main class="page-shell"><section class="page-title"><div><h1>📊 أداء الفريق</h1><p>لكل موظف ولكل فريق خلال الفترة: المهام الجديدة، المكتملة، المكتملة بعد موعدها، المتأخرة الآن، ومتوسط وقت الإنجاز. المسؤول يرى فريقه فقط.</p></div></section>
-<section class="panel"><div class="form-grid"><div class="field"><label>من تاريخ</label><input id="perfFrom" type="date"></div><div class="field"><label>إلى تاريخ</label><input id="perfTo" type="date"></div></div>
-<div class="toolbar" style="justify-content:flex-end"><button onclick="loadPerf()">تحديث التقرير</button><button class="btn-light" onclick="exportPerf()">تصدير Excel (CSV)</button></div>
-<p class="notice">تُحسب المهام المسندة مباشرة للموظف. «متأخرة الآن» = مفتوحة وتجاوزت موعدها لحظة فتح التقرير.</p></section>
-<div class="kpi-grid"><div class="kpi"><span>مهام جديدة</span><b id="perfCreated">0</b></div><div class="kpi"><span>مكتملة</span><b id="perfCompleted">0</b></div><div class="kpi"><span>مكتملة متأخرة</span><b id="perfLate">0</b></div><div class="kpi"><span>متأخرة الآن</span><b id="perfOverdue">0</b></div><div class="kpi"><span>متوسط الإنجاز / ساعة</span><b id="perfAvg">—</b></div></div>
-<section class="panel" id="perfTeamsPanel"><div class="section-head"><div><h2>الفرق</h2></div></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>المسؤول</th><th>الموظفون</th><th>جديدة</th><th>مكتملة</th><th>مكتملة متأخرة</th><th>متأخرة الآن</th><th>متوسط الإنجاز / ساعة</th></tr></thead><tbody id="perfTeams"></tbody></table></div></section>
-<section class="panel"><div class="section-head"><div><h2>الموظفون</h2></div></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>الموظف</th><th>القسم</th><th>جديدة</th><th>مكتملة</th><th>مكتملة متأخرة</th><th>متأخرة الآن</th><th>متوسط الإنجاز / ساعة</th></tr></thead><tbody id="perfRows"></tbody></table></div></section></main>
+<main class="wb wb--full"><header class="ph"><div class="ph-t"><h1>أداء الفريق</h1><p>لكل موظف ولكل فريق خلال الفترة. المسؤول يرى فريقه فقط.</p></div>
+<div class="ph-facts"><div><b id="perfCreated">0</b><span>مهام جديدة</span></div><div class="ok"><b id="perfCompleted">0</b><span>مكتملة</span></div><div class="due"><b id="perfLate">0</b><span>مكتملة متأخرة</span></div><div class="late"><b id="perfOverdue">0</b><span>متأخرة الآن</span></div><div><b id="perfAvg">—</b><span>متوسط الإنجاز / ساعة</span></div></div>
+<div class="ph-act"><label class="ph-field">من <input id="perfFrom" type="date"></label><label class="ph-field">إلى <input id="perfTo" type="date"></label><button onclick="loadPerf()">تحديث التقرير</button><button class="btn-light" onclick="exportPerf()">تصدير Excel (CSV)</button></div></header>
+<section class="wb-main"><div class="an">
+<div class="sheet"><div class="sheet-bar"><h2>الموظفون</h2></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>الموظف</th><th>القسم</th><th>جديدة</th><th>مكتملة</th><th>مكتملة متأخرة</th><th>متأخرة الآن</th><th>متوسط الإنجاز / ساعة</th></tr></thead><tbody id="perfRows"></tbody></table></div></div><div class="sheet an-span" id="perfTeamsPanel"><div class="sheet-bar"><h2>الفرق</h2></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>المسؤول</th><th>الموظفون</th><th>جديدة</th><th>مكتملة</th><th>مكتملة متأخرة</th><th>متأخرة الآن</th><th>متوسط الإنجاز / ساعة</th></tr></thead><tbody id="perfTeams"></tbody></table></div></div>
+
+<div class="an-side"><div class="sheet"><div class="sheet-bar"><h2>مكتملة مقابل متأخرة الآن</h2></div><div class="sheet-body" id="perfBars"></div></div><p class="notice">تُحسب المهام المسندة مباشرة للموظف. «متأخرة الآن» = مفتوحة وتجاوزت موعدها لحظة فتح التقرير.</p></div>
+</div></section></main>
 {% endblock %}{% block scripts %}<script>
 const perfQ=()=>'date_from='+encodeURIComponent(perfFrom.value)+'&date_to='+encodeURIComponent(perfTo.value);
 const perfH=v=>v===null||v===undefined?'—':bimArDigits(v);
@@ -14,6 +15,7 @@ async function loadPerf(){try{const d=await bimRequest('/api/team-performance?'+
  perfCreated.textContent=bimArDigits(d.total.created);perfCompleted.textContent=bimArDigits(d.total.completed);perfLate.textContent=bimArDigits(d.total.completed_late);perfOverdue.textContent=bimArDigits(d.total.overdue_now);perfAvg.textContent=perfH(d.total.avg_hours);
  perfTeamsPanel.style.display=d.teams.length?'':'none';
  perfTeams.innerHTML=d.teams.map(t=>perfRow(t.supervisor,bimArDigits(t.members),t)).join('');
+ const mx=Math.max(1,...d.employees.map(r=>Math.max(r.completed,r.overdue_now)));perfBars.innerHTML=d.employees.map(r=>`<div class="pb"><span>${bimEsc(r.name)}</span><i class="ok" style="width:${r.completed/mx*100}%"></i><b>${bimArDigits(r.completed)}</b><i class="late" style="width:${r.overdue_now/mx*100}%"></i><b>${bimArDigits(r.overdue_now)}</b></div>`).join('')||'<p class="empty">—</p>';
  perfRows.innerHTML=d.employees.map(r=>perfRow(r.name,bimEsc(r.department||'—'),r,r.employee_id)).join('')||'<tr><td colspan="7">لا يوجد موظفون</td></tr>'}catch(e){bimToast(e.message,'err')}}
 function exportPerf(){location.href='/api/team-performance.csv?'+perfQ()}
 loadPerf();

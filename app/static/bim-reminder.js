@@ -17,7 +17,7 @@
   .brm-seg{display:flex;flex-wrap:wrap;gap:6px}
   body.ds .brm-seg button.btn-light{min-height:38px!important;height:38px!important;padding:0 16px!important;border-radius:999px!important;border:1.5px solid #E2D8CA!important;background:#fff!important;color:#2B1D0E!important;font-weight:700!important;font-size:14.5px!important;box-shadow:none!important;width:auto!important}
   body.ds .brm-seg button.btn-light.on{background:#2B1D0E!important;border-color:#2B1D0E!important;color:#fff!important}
-  .brm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}
+  .brm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
   body.ds .brm-row>input,body.ds .brm-row>select{width:auto!important;flex:0 0 auto;min-width:0;margin:0!important}
   body.ds .brm-row>input[type=number]{width:90px!important}body.ds .brm-row>select{min-width:120px}
   body.ds .brm-row>input[type=datetime-local]{min-width:230px}

@@ -15,7 +15,7 @@ def test_every_page_is_in_menu_or_settings(env):
         page = cl.get('/settings')
         assert page.status_code == 200
         side = set(_hrefs(page.text, 'ds-nav', 'ds-user'))
-        hub = set(_hrefs(page.text, '<main class="hub"', None))
+        hub = set(_hrefs(page.text, 'aria-labelledby="hubTitle"', None))
         # what the account could open from the old long menu
         me = env['m']
         c = me.connect()
@@ -27,7 +27,7 @@ def test_every_page_is_in_menu_or_settings(env):
             if h.startswith('/'):
                 assert cl.get(h, follow_redirects=False).status_code in (200, 303), (user, h)
         if user == 'boss':
-            menu = [h for h in _hrefs(page.text, 'ds-nav', 'ds-user') if h not in ('/account', '/logout')]
+            menu = [h for h in _hrefs(page.text, '<nav class="ds-dock"', '</nav>') if h not in ('/account', '/logout')]  # side-menu links only (not the logo or the report card)
             # 9 while «المتابعة» runs beside the old home (owner trial, 2026-11-23); back to 8 when one of them goes
             assert len(menu) <= 9 and '/settings' in menu and '/users' not in menu
             assert 'is-active' in page.text[page.text.index('href="/settings"') - 120:page.text.index('href="/settings"') + 80]

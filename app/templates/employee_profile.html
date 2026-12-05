@@ -1,41 +1,34 @@
 {% extends "base.html" %}{% block content %}
-<main class="page-shell ep-page">
-<section class="ep-head" id="epHead">
+<main class="wb wb--rec ep-page">
+<header class="ph ep-head" id="epHead">
   <div class="ep-avatar" aria-hidden="true"><svg class="ds-line" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"></path></svg></div>
-  <div class="ep-who">
-    <h1 id="epName">{{ employee_name }}</h1>
-    <div class="ep-meta" id="epMeta"><span class="ep-chip">جاري التحميل…</span></div>
+  <div class="ph-t ep-who"><h1 id="epName">{{ employee_name }}</h1><div class="ep-meta" id="epMeta"><span class="ep-chip">جاري التحميل…</span></div></div>
+  <div class="ph-facts ep-kpis" id="epKpis">
+    <button type="button" class="ep-kpi" data-tab="open"><b id="kOpen">٠</b><span>مفتوحة</span></button>
+    <button type="button" class="ep-kpi late" data-tab="late"><b id="kLate">٠</b><span>متأخرة</span></button>
+    <button type="button" class="ep-kpi ok" data-tab="done"><b id="kDone">٠</b><span>منجزة هذا الأسبوع</span></button>
+    <button type="button" class="ep-kpi due" data-tab="unseen"><b id="kUnseen">٠</b><span>لم تُفتح بعد</span></button>
   </div>
-  <div class="ep-links">
-    {% if 'tasks.create' in permissions %}<a class="btn" href="/tasks?view=cards&new=1&employee={{ employee_id }}">＋ مهمة جديدة</a>{% endif %}
+  <div class="ph-act ep-links">
+    {% if 'tasks.create' in permissions %}<a class="btn" href="/tasks?view=cards&new=1&employee={{ employee_id }}">+ مهمة جديدة</a>{% endif %}
     {% if 'reports.team' in permissions %}<a class="btn btn-light" href="/team-performance">تقرير أداء الفريق</a>{% endif %}
     {% if 'employees.edit' in permissions %}<button type="button" class="btn-danger" id="epDelete">🗑 حذف الموظف</button>{% endif %}
   </div>
-</section>
-
-<div class="kpi-grid ep-kpis" id="epKpis">
-  <button type="button" class="kpi ep-kpi" data-tab="open"><span>مفتوحة</span><b id="kOpen">٠</b></button>
-  <button type="button" class="kpi ep-kpi" data-tab="late"><span>متأخرة</span><b id="kLate">٠</b></button>
-  <button type="button" class="kpi ep-kpi" data-tab="done"><span>منجزة هذا الأسبوع</span><b id="kDone">٠</b></button>
-  <button type="button" class="kpi ep-kpi" data-tab="unseen"><span>لم تُفتح بعد</span><b id="kUnseen">٠</b></button>
-</div>
-
-<section class="panel ep-tasks">
-  <div class="ep-tabs" role="tablist" id="epTabs">
+</header>
+<section class="wb-main"><div class="sheet ep-tasks">
+  <div class="sheet-bar"><div class="ep-tabs" role="tablist" id="epTabs">
     <button type="button" role="tab" data-tab="open" class="on">المفتوحة <i id="tOpen"></i></button>
     <button type="button" role="tab" data-tab="late">المتأخرة <i id="tLate"></i></button>
     <button type="button" role="tab" data-tab="done">المنجزة <i id="tDone"></i></button>
     <button type="button" role="tab" data-tab="archived">المؤرشفة <i id="tArch"></i></button>
-  </div>
+  </div></div>
   <div class="team-cards" id="epCards"></div>
   <p class="notice" id="epEmpty" style="display:none">لا توجد مهام في هذا القسم.</p>
-</section>
-
-<div class="ep-two">
-  <section class="panel"><div class="section-head"><h2>المهام المتكررة</h2></div><div id="epRecurring"></div>
-    {% if 'recurring.view' in permissions %}<p><a href="/recurring">فتح صفحة المهام المتكررة</a></p>{% endif %}</section>
-  <section class="panel"><div class="section-head"><h2>الأداء خلال آخر ٣٠ يوماً</h2></div><div class="ep-perf" id="epPerf"></div></section>
-</div>
+</div></section>
+<aside class="wb-insp">
+  <div class="sheet"><div class="sheet-bar"><h2>الأداء خلال آخر ٣٠ يوماً</h2></div><div class="sheet-body"><div class="ep-perf" id="epPerf"></div></div></div>
+  <div class="sheet"><div class="sheet-bar"><h2>المهام المتكررة</h2>{% if 'recurring.view' in permissions %}<a class="grow" style="text-align:end" href="/recurring">فتح صفحة المهام المتكررة</a>{% endif %}</div><div class="sheet-body" id="epRecurring"></div></div>
+</aside>
 </main>
 {% endblock %}{% block scripts %}<script>
 const EID={{ employee_id }};const ST=['جديدة','بدأت','قيد التنفيذ','بانتظار','تم','ملغاة'];

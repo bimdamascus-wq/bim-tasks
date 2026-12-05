@@ -1,17 +1,16 @@
 {% extends "base.html" %}{% block content %}
-<main class="page-shell">
-<section class="page-title"><div><h1>الأمان والحماية</h1><p>فحص حي لنقاط الدخول، النسخ خارج السيرفر، وسجل العمليات الحساسة.</p></div>
-<div class="toolbar"><a class="btn btn-light" href="/permissions">جدول الصلاحيات</a><a class="btn btn-light" href="/account">حسابي</a></div></section>
-
-<section class="panel"><h2>فحص نقاط الدخول</h2><div id="checks">جاري الفحص…</div></section>
-
-<section class="panel"><h2>النسخ الاحتياطي خارج السيرفر</h2>
-<div class="kpi-grid">
-  <div class="kpi"><span>آخر نسخة ناجحة</span><b id="bkLast">—</b></div>
-  <div class="kpi"><span>آخر محاولة</span><b id="bkAttempt" style="font-size:14px">—</b></div>
-  <div class="kpi"><span>الوجهة</span><b id="bkFolder" style="font-size:14px;word-break:break-all">—</b></div>
-</div>
-<div id="bkError" class="errbox" hidden></div>
+<main class="wb wb--rec">
+<header class="ph"><div class="ph-t"><h1>الأمان والحماية</h1><p>فحص حي لنقاط الدخول، النسخ خارج السيرفر، وسجل العمليات الحساسة.</p></div><div class="ph-facts" id="secFacts"></div>
+<div class="ph-act"><button type="button" onclick="backupNow()">💾 نسخة الآن</button><a class="btn btn-light" href="/permissions">جدول الصلاحيات</a><a class="btn btn-light" href="/account">حسابي</a></div></header>
+<section class="wb-main">
+<div class="sheet"><div class="sheet-bar"><h2>سجل العمليات الحساسة</h2></div><div class="sheet-body" id="chain" style="padding-bottom:0"></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>الوقت</th><th>العملية</th><th>المستخدم</th><th>على</th><th>تفاصيل</th><th>البوابة / العنوان</th></tr></thead><tbody id="sens"></tbody></table></div></div>
+<div class="sheet"><div class="sheet-bar"><h2>آخر محاولات دخول مرفوضة</h2></div><div class="scroll-box"><table class="sticky-table"><thead><tr><th>الوقت</th><th>الحساب المُدّعى</th><th>السبب</th><th>البوابة / العنوان</th></tr></thead><tbody id="denied"></tbody></table></div></div>
+</section>
+<aside class="wb-insp">
+<div class="sheet"><div class="sheet-bar"><h2>فحص نقاط الدخول</h2></div><div id="checks">جاري الفحص…</div></div>
+<div class="sheet"><div class="sheet-bar"><h2>النسخ الاحتياطي خارج السيرفر</h2></div>
+<dl class="kv"><dt>آخر نسخة ناجحة</dt><dd id="bkLast">—</dd><dt>آخر محاولة</dt><dd id="bkAttempt">—</dd><dt>الوجهة</dt><dd id="bkFolder" style="word-break:break-all">—</dd></dl>
+<div class="sheet-body"><div id="bkError" class="errbox" hidden></div>
 <div class="notice" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="bkTg" onchange="saveTelegram()"> ابعت النسخة اليومية على Telegram للمدير</label>
 <small>الملف بيوصل على محادثتك مع البوت، مشفّر. إذا كبرت النسخة عن 45 ميغا بتوصل على أجزاء. ما بيحتاج أي برنامج على السيرفر.</small></div>
 <details style="margin-top:8px"><summary>أو مجلد خارجي (اختياري)</summary>
@@ -25,19 +24,16 @@
 <div class="notice" style="margin-top:10px">النسخة مشفّرة بكلمة سر من ملف <code>.env</code> (<code>BIM_BACKUP_PASSPHRASE</code>). <b>اكتبها على ورقة واحفظها برّا الشركة</b> — إذا احترق السيرفر، النسخة بدون كلمة السر ما بتنفتح.<br>
 الاسترجاع: نزّل الملف (أو كل أجزائه) لمجلد واحد على السيرفر، واسحب الملف على <code>RESTORE_BACKUP.cmd</code>. النظام القديم بيتنقل لمجلد جانبي وما بينحذف.</div>
 <div id="bkFiles" style="margin-top:10px"></div>
-</section>
-
-<section class="panel"><h2>سجل العمليات الحساسة</h2><div id="chain"></div><div style="overflow-x:auto"><table><thead><tr><th>الوقت</th><th>العملية</th><th>المستخدم</th><th>على</th><th>تفاصيل</th><th>البوابة / العنوان</th></tr></thead><tbody id="sens"></tbody></table></div></section>
-
-<section class="panel"><h2>آخر محاولات دخول مرفوضة</h2><div style="overflow-x:auto"><table><thead><tr><th>الوقت</th><th>الحساب المُدّعى</th><th>السبب</th><th>البوابة / العنوان</th></tr></thead><tbody id="denied"></tbody></table></div></section>
-</main>
+</div></div>
+</aside></main>
 {% endblock %}{% block scripts %}
 <script>
 const $=id=>document.getElementById(id),esc=bimEsc;let CAN=false;
 async function call(url,method='GET',data){const r=await fetch(url,{method,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});let x={};try{x=await r.json()}catch(_){}if(!r.ok)throw Error(x.detail||('تعذر التنفيذ '+r.status));return x}
 const gw=r=>`${r.gateway==='external'?'خارجي':'داخلي'} · <span dir="ltr">${esc(r.ip_address||'')}</span>`;
 async function load(){const d=await call('/api/security/overview');CAN=d.can_change;
- $('checks').innerHTML='<table><tbody>'+d.checks.map(c=>`<tr><td style="width:32px;font-size:18px">${c.ok?'✅':'⚠️'}</td><td><b>${esc(c.title)}</b><br><small>${esc(c.detail)}</small></td></tr>`).join('')+'</tbody></table>';
+ bimFacts($('secFacts'),[{n:d.checks.filter(c=>c.ok).length+' / '+d.checks.length,label:'فحص سليم',cls:d.checks.every(c=>c.ok)?'ok':'late'},{n:d.sensitive.length,label:'عملية حساسة'},{n:d.denied_logins.length,label:'دخول مرفوض',cls:d.denied_logins.length?'late':''}]);
+ $('checks').innerHTML='<table class="sticky-table" data-plain><tbody>'+d.checks.map(c=>`<tr><td style="width:32px;font-size:18px">${c.ok?'✅':'⚠️'}</td><td><b>${esc(c.title)}</b><br><small>${esc(c.detail)}</small></td></tr>`).join('')+'</tbody></table>';
  const b=d.backup,l=b.last||{};$('bkLast').textContent=l.last_ok_at?bimDate(l.last_ok_at):'لا يوجد';$('bkAttempt').textContent=l.last_attempt_at?(l.ok?'✅ ':'❌ ')+bimDate(l.last_attempt_at):'—';$('bkFolder').textContent=[b.telegram?'Telegram':'',b.folder||''].filter(Boolean).join(' + ')||'غير محددة';
  $('bkError').hidden=!(l.ok===false);$('bkError').textContent=l.error||'';$('bkDir').value=b.folder||'';$('bkTg').checked=!!b.telegram;$('bkTg').disabled=!CAN;$('bkHour').value=b.hour;$('bkKeep').value=b.keep;
  for(const el of $('bkForm').querySelectorAll('input,#bkSave'))el.disabled=!CAN;

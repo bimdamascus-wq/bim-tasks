@@ -3,6 +3,7 @@ Split out of app/main.py (package code_split) with no change in behaviour; main.
 from __future__ import annotations
 import json
 import time
+from datetime import datetime
 from fastapi import File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from pathlib import Path
@@ -73,10 +74,24 @@ def api_task(tid:int, req:Request):
     d['delegations']=[dict(x) for x in c.execute('SELECT * FROM task_delegations WHERE task_id=? ORDER BY id DESC',(tid,))]
     c.close(); return d
 
+PRIORITIES={'منخفضة','عادي','عالية','عاجلة'}
+
+
+def _check_task_fields(d):
+    """Audit 2026-12-04: a bad priority hit the table CHECK (500) and titles had no length limit (20 000 chars went in)."""
+    if 'title' in d and (not str(d['title'] or '').strip() or len(str(d['title']))>1000): raise HTTPException(400,'عنوان المهمة مطلوب وبحد أقصى 1000 حرف')
+    if len(str(d.get('notes') or ''))>20000: raise HTTPException(400,'الملاحظات أطول من 20000 حرف')
+    if 'priority' in d and d['priority'] not in PRIORITIES: raise HTTPException(400,'أولوية غير صحيحة')
+    if d.get('due_at'):
+        try: datetime.fromisoformat(str(d['due_at']).replace(' ','T'))
+        except ValueError: raise HTTPException(400,'موعد غير صحيح')
+
+
 @app.post('/api/tasks')
 async def create_task(req: Request):
     u=need(req,'tasks.create'); d=await req.json(); title=str(d.get('title','')).strip()
     if not title: raise HTTPException(400,'المهمة مطلوبة')
+    _check_task_fields(d)
     from .reminders import normalize as check_reminder
     try: check_reminder(d.get('reminder'))  # refuse before the task row exists
     except ValueError as e: raise HTTPException(400,str(e))
@@ -115,7 +130,7 @@ async def create_task(req: Request):
 
 @app.patch('/api/tasks/{tid}')
 async def edit_task(tid:int, req:Request):
-    u=need(req,'tasks.edit'); d=await req.json(); c=connect()
+    u=need(req,'tasks.edit'); d=await req.json(); _check_task_fields(d); c=connect()
     c.execute('BEGIN IMMEDIATE')
     try:
         old=c.execute('SELECT * FROM tasks WHERE id=?',(tid,)).fetchone()

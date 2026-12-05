@@ -1,11 +1,10 @@
 {% extends "base.html" %}
-{% block content %}{% if 'users.manage' in permissions %}<p style="padding:12px"><a href="/record-management?entity=recurring">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
-<main class="page-shell">
-<section class="page-title"><div><h1>المهام الثابتة / المتكررة</h1><p>أضف المهمة مرة واحدة، وسيُنشئ النظام مهمة جديدة للموظف في كل موعد محدد.</p></div>
-{% if 'recurring.edit' in permissions %}<button onclick="openRecurring()">＋ مهمة ثابتة</button>{% endif %}</section>
-<div class="bim-section"><div class="toolbar"><a href="/employees">العودة إلى الموظفين</a><label for="employeeFilter">عرض مهام الموظف</label><select id="employeeFilter" onchange="renderRows()"></select></div>
-<p id="pageError" role="status"></p>
-<div class="scroll-box"><table class="sticky-table"><thead><tr><th>الموظف</th><th>المهمة</th><th>التكرار</th><th>الوقت</th><th>الحالة</th><th>آخر إنشاء</th><th>إجراء</th></tr></thead><tbody id="recurringBody"></tbody></table></div></div>
+{% block content %}{% if 'users.manage' in permissions %}<p class="ds-lifecycle"><a href="/record-management?entity=recurring">تعطيل أو حذف السجلات واستعادة المحذوفات</a></p>{% endif %}
+<main class="wb">
+<header class="ph"><div class="ph-t"><h1>المهام الثابتة / المتكررة</h1><p>أضف المهمة مرة واحدة، وسيُنشئ النظام مهمة جديدة للموظف في كل موعد محدد.</p></div><div class="ph-facts" id="rFacts"></div><div class="ph-act"><a class="btn btn-light" href="/employees">العودة إلى الموظفين</a>{% if 'recurring.edit' in permissions %}<button onclick="openRecurring()">+ مهمة ثابتة</button>{% endif %}</div></header>
+<aside class="wb-rail"><section class="rbox"><h3>عرض مهام الموظف</h3><nav class="rlist" id="rEmp"></nav><select id="employeeFilter" hidden onchange="renderRows()"></select></section><section class="rbox"><h3>التكرار</h3><nav class="rlist" id="rType"></nav></section><section class="rbox"><h3>الحالة</h3><nav class="rlist" id="rState"></nav></section></aside>
+<section class="wb-main"><p id="pageError" role="status"></p><div class="sheet"><div class="sheet-bar"><h2>جدول التكرار</h2><small id="rCount"></small></div>
+<div class="scroll-box"><table class="sticky-table"><thead><tr><th>الوقت</th><th>الموظف</th><th>المهمة</th><th>التكرار</th><th>الحالة</th><th>آخر إنشاء</th><th>إجراء</th></tr></thead><tbody id="recurringBody"></tbody></table></div></div></section>
 </main>
 {% if 'recurring.edit' in permissions %}
 <div class="modal-backdrop" id="recurringModal"><div class="modal-card"><div class="modal-head"><h2>إضافة مهمة ثابتة</h2><button class="xbtn btn-light" onclick="closeRecurring()">×</button></div>
@@ -26,7 +25,7 @@
 const el=id=>document.getElementById(id);
 const canEdit={{ ('recurring.edit' in permissions)|tojson }};
 const requestedEmployee=new URLSearchParams(location.search).get('employee_id')||'';
-let recurringRows=[],employees=[],editingRecurring=null;
+let RF={type:'',state:''},recurringRows=[],employees=[],editingRecurring=null;
 async function loadRecurring(){
   try{
     const [tasks,staff]=await Promise.all([bimRequest('/api/recurring'),bimRequest('/api/employees?all=1')]);
@@ -44,9 +43,13 @@ function recLabel(r){const D=['أحد','اثنين','ثلاثاء','أربعاء
   const on=String(r.days||'0,1,2,3,4,5,6').split(','),skip=D.filter((_,i)=>!on.includes(String(i)));
   return (r.every_n>1?`كل ${r.every_n} أيام`:'يومي')+(skip.length?` (إلا ${skip.join('، ')})`:'');}
 function renderRows(){
-  const id=el('employeeFilter').value;
-  const rows=recurringRows.filter(r=>!id||String(r.employee_id)===id);
-  el('recurringBody').innerHTML=rows.length?rows.map(r=>`<tr><td>${bimEsc(r.employee_name)}</td><td>${bimEsc(r.title)}</td><td>${bimEsc(recLabel(r))}</td><td>${bimEsc(r.run_time)}</td><td>${r.is_active?'مفعلة':'موقوفة'}</td><td>${bimEsc(r.last_run_key||'لم يحن الموعد بعد')}</td><td>${canEdit?`<button class="btn-sm" onclick="openRecurring(${r.id})">تعديل</button> <button class="btn-sm" onclick="toggleRecurring(${r.id},${r.is_active?0:1})">${r.is_active?'إيقاف':'تفعيل'}</button> <button class="btn-sm btn-danger" onclick="deleteRecurring(${r.id})">حذف</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="7">لا توجد مهام ثابتة لهذا الاختيار. اضغط «＋ مهمة ثابتة» لإضافة أول مهمة.</td></tr>';
+  const id=el('employeeFilter').value,byEmp=recurringRows.filter(r=>!id||String(r.employee_id)===id);
+  const rows=byEmp.filter(r=>(!RF.type||r.recurrence_type===RF.type)&&(RF.state===''||String(r.is_active?1:0)===RF.state)).sort((a,b)=>String(a.run_time||'').localeCompare(String(b.run_time||'')));
+  const ec=bimCount(recurringRows,r=>String(r.employee_id));bimRail(el('rEmp'),[{v:'',label:'كل الموظفين',n:recurringRows.length},...employees.filter(e=>ec.get(String(e.id))).map(e=>({v:String(e.id),label:e.name+(e.is_active?'':' (موقوف)'),n:ec.get(String(e.id))}))],id,v=>{el('employeeFilter').value=v;renderRows()});
+  const tc=bimCount(byEmp,'recurrence_type');bimRail(el('rType'),[{v:'',label:'الكل',n:byEmp.length},...[...tc].map(([v,n])=>({v,label:v,n}))],RF.type,v=>{RF.type=v;renderRows()});
+  bimRail(el('rState'),[{v:'',label:'الكل',n:byEmp.length},{v:'1',label:'مفعلة',n:byEmp.filter(r=>r.is_active).length},{v:'0',label:'موقوفة',n:byEmp.filter(r=>!r.is_active).length}],RF.state,v=>{RF.state=v;renderRows()});
+  bimFacts(el('rFacts'),[{n:recurringRows.filter(r=>r.is_active).length,label:'مفعلة',cls:'ok'},{n:recurringRows.filter(r=>!r.is_active).length,label:'موقوفة'},{n:new Set(recurringRows.map(r=>r.employee_id)).size,label:'موظفين'}]);el('rCount').textContent=bimArDigits(rows.length)+' مهمة';
+  el('recurringBody').innerHTML=rows.length?rows.map(r=>`<tr><td class="num"><b>${bimEsc(r.run_time)}</b></td><td>${bimEsc(r.employee_name)}</td><td>${bimEsc(r.title)}</td><td>${bimEsc(recLabel(r))}</td><td><span class="ds-tag" data-v="${r.is_active?'نشط':'معطل'}">${r.is_active?'مفعلة':'موقوفة'}</span></td><td>${bimEsc(r.last_run_key||'لم يحن الموعد بعد')}</td><td>${canEdit?`<button class="btn-sm" onclick="openRecurring(${r.id})">تعديل</button> <button class="btn-sm" onclick="toggleRecurring(${r.id},${r.is_active?0:1})">${r.is_active?'إيقاف':'تفعيل'}</button> <button class="btn-sm btn-danger" onclick="deleteRecurring(${r.id})">حذف</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="7">لا توجد مهام ثابتة لهذا الاختيار. اضغط «+ مهمة ثابتة» لإضافة أول مهمة.</td></tr>';
 }
 function openRecurring(id=null){
   editingRecurring=id;

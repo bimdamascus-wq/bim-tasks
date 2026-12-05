@@ -4,6 +4,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -11,9 +12,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "alH",
@@ -34,21 +33,22 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "dueLabel",
     "empSel",
     "facts",
+    "factsH",
     "feed",
     "feedH",
     "filter",
     "gA",
     "gD",
     "gO",
+    "ga1",
+    "ga2",
     "go",
     "kAlerts",
     "kDone",
@@ -67,12 +67,14 @@
     "pv",
     "q",
     "qH",
+    "ring",
     "seg",
     "team",
     "teamH",
     "tip",
     "toast",
     "trend",
+    "trendBig",
     "trendH",
     "trendSum"
    ],
@@ -84,6 +86,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -91,9 +94,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -104,9 +105,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -121,6 +120,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -128,11 +128,11 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "acFacts",
+    "acPw",
     "dsBell",
     "dsBellAll",
     "dsBellBtn",
@@ -140,9 +140,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -165,6 +163,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -172,9 +171,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/bim-activity-labels.js",
     "/static/bim-activity-view.js"
    ],
@@ -204,9 +201,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -219,6 +214,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -226,9 +222,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "al",
@@ -240,9 +234,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -356,6 +348,7 @@
      "/team-performance": "str",
      "/telegram-center": "str",
      "/telegram-groups": "str",
+     "/telegram-members": "str",
      "/template-library": "str",
      "/users": "str",
      "/workload": "str"
@@ -1080,6 +1073,13 @@
    "status": 200,
    "type": "application/json"
   },
+  "boss /api/telegram-members": {
+   "shape": {
+    "groups": []
+   },
+   "status": 200,
+   "type": "application/json"
+  },
   "boss /api/telegram-queue": {
    "shape": [],
    "status": 200,
@@ -1207,6 +1207,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1214,11 +1215,14 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "aCount",
+    "aEmp",
+    "aFacts",
+    "aMonth",
+    "aq",
     "body",
     "dsBell",
     "dsBellAll",
@@ -1227,9 +1231,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -1242,6 +1244,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1249,11 +1252,13 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "auActs",
+    "auCount",
+    "auFacts",
+    "auUser",
     "body",
     "dsBell",
     "dsBellAll",
@@ -1262,9 +1267,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -1277,6 +1280,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1284,12 +1288,11 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "aEx",
+    "aFacts",
     "aGroup",
     "aQueue",
     "aRecurring",
@@ -1302,12 +1305,12 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
-    "dsToday"
+    "dsToday",
+    "qRows",
+    "qState"
    ],
    "status": 200,
    "title": "بيم دمشق | مركز الأتمتة",
@@ -1317,6 +1320,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1324,11 +1328,10 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "bCount",
     "backupDir",
     "backupList",
     "dsBell",
@@ -1338,9 +1341,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -1355,6 +1356,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1362,9 +1364,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -1375,9 +1375,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -1399,6 +1397,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1406,9 +1405,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1418,9 +1415,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -1451,6 +1446,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1458,9 +1454,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -1473,15 +1467,19 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "eCount",
+    "eDept",
+    "eFacts",
+    "eState",
+    "empInsp",
     "employeeInstructionMode",
     "employeeJobs",
     "employeeWorkEditor",
+    "eq",
     "is_active",
     "modal",
     "modalTitle",
@@ -1507,6 +1505,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1514,9 +1513,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "add",
@@ -1531,9 +1528,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -1557,6 +1552,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1564,9 +1560,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -1577,9 +1571,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -1607,6 +1599,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1614,9 +1607,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1626,12 +1617,14 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "iFacts",
+    "inDomain",
+    "inIphone",
+    "inState",
     "iphoneUrl",
     "state"
    ],
@@ -1643,6 +1636,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1650,9 +1644,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "copyPersonalKey",
@@ -1663,12 +1655,16 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "ip1",
+    "ip2",
+    "ip3",
+    "ip4",
+    "ip5",
+    "ip6",
     "issueKey",
     "keyResult",
     "keyStatus",
@@ -1689,6 +1685,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1696,7 +1693,6 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
     "/static/record-management.js"
    ],
@@ -1708,15 +1704,16 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "jFacts",
     "jobActive",
+    "jobHead",
     "jobMode",
     "jobName",
+    "jobRail",
     "jobResult",
     "jobSelect",
     "jobWorkEditor",
@@ -1758,6 +1755,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1765,9 +1763,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1777,19 +1773,20 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "teamCards",
+    "teamCount",
     "teamEmpty",
     "teamFilter",
     "teamLate",
     "teamMember",
     "teamOpen",
+    "teamPeopleList",
     "teamSearch",
+    "teamTitle",
     "teamUnseen"
    ],
    "status": 200,
@@ -1805,6 +1802,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1812,9 +1810,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "adminEnabled",
@@ -1829,12 +1825,14 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
-    "dsToday"
+    "dsToday",
+    "nFacts",
+    "ncAdmin",
+    "ncDaily",
+    "ncMore"
    ],
    "status": 200,
    "title": "بيم دمشق | مركز الإشعارات",
@@ -1844,6 +1842,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1851,9 +1850,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "avgComplete",
@@ -1875,9 +1872,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -1896,6 +1891,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1903,9 +1899,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1915,9 +1909,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -1930,6 +1922,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1937,7 +1930,6 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
     "/static/record-management.js"
    ],
@@ -1949,9 +1941,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -1965,6 +1955,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -1972,9 +1963,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -1984,14 +1973,17 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "employeeFilter",
     "pageError",
+    "rCount",
+    "rEmp",
+    "rFacts",
+    "rState",
+    "rType",
     "recEmployee",
     "recEvery",
     "recExtra",
@@ -2016,6 +2008,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2023,9 +2016,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "bkAttempt",
@@ -2049,12 +2040,11 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "secFacts",
     "sens"
    ],
    "status": 200,
@@ -2069,6 +2059,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2076,9 +2067,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2088,9 +2077,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2099,6 +2086,12 @@
     "hg3",
     "hg4",
     "hg5",
+    "hgt1",
+    "hgt2",
+    "hgt3",
+    "hgt4",
+    "hgt5",
+    "hubQ",
     "hubTitle"
    ],
    "status": 200,
@@ -2109,6 +2102,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2116,9 +2110,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "audience_type",
@@ -2130,9 +2122,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2150,6 +2140,13 @@
     "msgModal",
     "msgRows",
     "preview",
+    "scAuto",
+    "scEx",
+    "scFacts",
+    "scLog",
+    "scMsgs",
+    "scSup",
+    "scTest",
     "shiftTargetWrap",
     "shiftTestEmployee",
     "shift_due_soon_enabled",
@@ -2177,6 +2174,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2184,9 +2182,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "conflictList",
@@ -2200,9 +2196,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2220,6 +2214,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2227,9 +2222,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2239,12 +2232,12 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "hAt",
+    "hFacts",
     "state"
    ],
    "status": 200,
@@ -2255,6 +2248,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2262,9 +2256,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "archiveTask",
@@ -2280,9 +2272,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2293,7 +2283,9 @@
     "taskCode",
     "taskHistory",
     "taskInfo",
-    "taskTitle"
+    "taskTitle",
+    "tdFacts",
+    "tdSteps"
    ],
    "status": 200,
    "title": "بيم دمشق | تفاصيل المهمة",
@@ -2303,6 +2295,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2310,9 +2303,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
@@ -2323,9 +2314,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2344,13 +2333,17 @@
     "modal",
     "moreTitles",
     "notes",
+    "peopleList",
     "priority",
     "q",
     "remBox",
     "retryTasks",
     "status",
+    "statusList",
+    "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
@@ -2365,6 +2358,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2372,9 +2366,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2384,13 +2376,12 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "perfAvg",
+    "perfBars",
     "perfCompleted",
     "perfCreated",
     "perfFrom",
@@ -2409,6 +2400,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2416,9 +2408,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "botId",
@@ -2431,9 +2421,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2445,6 +2433,7 @@
     "shift_end_summary_minutes",
     "shift_overdue_enabled",
     "shift_start_tasks_enabled",
+    "tcState",
     "webhook"
    ],
    "status": 200,
@@ -2455,6 +2444,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2462,9 +2452,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -2474,9 +2462,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2525,10 +2511,11 @@
    "title": "بيم دمشق | مجموعات Telegram",
    "type": "text/html"
   },
-  "boss /template-library": {
+  "boss /telegram-members": {
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2536,7 +2523,48 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
+    "/static/bim-logo-trim.png"
+   ],
+   "ids": [
+    "al",
+    "dsBell",
+    "dsBellAll",
+    "dsBellBtn",
+    "dsBellCount",
+    "dsBellList",
+    "dsBellPanel",
+    "dsMain",
+    "dsSearch",
+    "dsSide",
+    "dsState",
+    "dsToday",
+    "fGroup",
+    "fQ",
+    "facts",
+    "gRail",
+    "groups",
+    "pCount",
+    "people",
+    "refresh",
+    "tmTitle",
+    "toast"
+   ],
+   "status": 200,
+   "title": "بيم دمشق | المجموعات والمشتركين",
+   "type": "text/html"
+  },
+  "boss /template-library": {
+   "assets": [
+    "/static/bim-ds.css",
+    "/static/bim-ui-v510.js",
     "/static/bim-shell.js",
+    "/static/bim-reminder.js",
+    "/static/bim-delegate.js",
+    "/static/bim-v81-center-ar.js",
+    "/static/bim-arabic-date-labels-v1.js",
+    "/static/bim-activity.js",
+    "/static/bim-excel-filter-v2.js",
+    "/static/bim-colresize.js",
     "/static/bim-logo-trim.png",
     "/static/record-management.js",
     "/static/template-bundles.js"
@@ -2549,9 +2577,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2566,6 +2592,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2573,9 +2600,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "active",
@@ -2586,9 +2611,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2601,6 +2624,11 @@
     "teamField",
     "teamList",
     "teamSearch",
+    "uCount",
+    "uFacts",
+    "uInsp",
+    "uRole",
+    "uState",
     "userFilter",
     "userModal",
     "userSearch",
@@ -2650,6 +2678,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2657,9 +2686,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -2670,9 +2697,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2687,6 +2712,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2694,9 +2720,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "alH",
@@ -2717,21 +2741,22 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "dueLabel",
     "empSel",
     "facts",
+    "factsH",
     "feed",
     "feedH",
     "filter",
     "gA",
     "gD",
     "gO",
+    "ga1",
+    "ga2",
     "go",
     "kAlerts",
     "kDone",
@@ -2750,12 +2775,14 @@
     "pv",
     "q",
     "qH",
+    "ring",
     "seg",
     "team",
     "teamH",
     "tip",
     "toast",
     "trend",
+    "trendBig",
     "trendH",
     "trendSum"
    ],
@@ -2767,6 +2794,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2774,9 +2802,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -2787,9 +2813,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2804,6 +2828,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2811,11 +2836,11 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "acFacts",
+    "acPw",
     "dsBell",
     "dsBellAll",
     "dsBellBtn",
@@ -2823,9 +2848,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -2848,6 +2871,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2855,9 +2879,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/bim-activity-labels.js",
     "/static/bim-activity-view.js"
    ],
@@ -2887,9 +2909,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -2902,6 +2922,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -2909,9 +2930,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "al",
@@ -2923,9 +2942,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -3039,6 +3056,7 @@
      "/team-performance": "str",
      "/telegram-center": "str",
      "/telegram-groups": "str",
+     "/telegram-members": "str",
      "/template-library": "str",
      "/users": "str",
      "/workload": "str"
@@ -3763,6 +3781,13 @@
    "status": 200,
    "type": "application/json"
   },
+  "dep /api/telegram-members": {
+   "shape": {
+    "groups": []
+   },
+   "status": 200,
+   "type": "application/json"
+  },
   "dep /api/telegram-queue": {
    "shape": [],
    "status": 200,
@@ -3890,6 +3915,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -3897,11 +3923,14 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "aCount",
+    "aEmp",
+    "aFacts",
+    "aMonth",
+    "aq",
     "body",
     "dsBell",
     "dsBellAll",
@@ -3910,9 +3939,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -3925,6 +3952,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -3932,11 +3960,13 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "auActs",
+    "auCount",
+    "auFacts",
+    "auUser",
     "body",
     "dsBell",
     "dsBellAll",
@@ -3945,9 +3975,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -3960,6 +3988,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -3967,12 +3996,11 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "aEx",
+    "aFacts",
     "aGroup",
     "aQueue",
     "aRecurring",
@@ -3985,12 +4013,12 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
-    "dsToday"
+    "dsToday",
+    "qRows",
+    "qState"
    ],
    "status": 200,
    "title": "بيم دمشق | مركز الأتمتة",
@@ -4000,6 +4028,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4007,11 +4036,10 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "bCount",
     "backupDir",
     "backupList",
     "dsBell",
@@ -4021,9 +4049,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4038,6 +4064,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4045,9 +4072,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -4058,9 +4083,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4082,6 +4105,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4089,9 +4113,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4101,9 +4123,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4134,6 +4154,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4141,9 +4162,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -4156,15 +4175,19 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "eCount",
+    "eDept",
+    "eFacts",
+    "eState",
+    "empInsp",
     "employeeInstructionMode",
     "employeeJobs",
     "employeeWorkEditor",
+    "eq",
     "is_active",
     "modal",
     "modalTitle",
@@ -4190,6 +4213,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4197,9 +4221,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "add",
@@ -4214,9 +4236,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4240,6 +4260,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4247,9 +4268,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -4260,9 +4279,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4290,6 +4307,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4297,9 +4315,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4309,12 +4325,14 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "iFacts",
+    "inDomain",
+    "inIphone",
+    "inState",
     "iphoneUrl",
     "state"
    ],
@@ -4326,6 +4344,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4333,9 +4352,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "copyPersonalKey",
@@ -4346,12 +4363,16 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "ip1",
+    "ip2",
+    "ip3",
+    "ip4",
+    "ip5",
+    "ip6",
     "issueKey",
     "keyResult",
     "keyStatus",
@@ -4372,6 +4393,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4379,7 +4401,6 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
     "/static/record-management.js"
    ],
@@ -4391,15 +4412,16 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "jFacts",
     "jobActive",
+    "jobHead",
     "jobMode",
     "jobName",
+    "jobRail",
     "jobResult",
     "jobSelect",
     "jobWorkEditor",
@@ -4441,6 +4463,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4448,9 +4471,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4460,19 +4481,20 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "teamCards",
+    "teamCount",
     "teamEmpty",
     "teamFilter",
     "teamLate",
     "teamMember",
     "teamOpen",
+    "teamPeopleList",
     "teamSearch",
+    "teamTitle",
     "teamUnseen"
    ],
    "status": 200,
@@ -4488,6 +4510,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4495,9 +4518,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "adminEnabled",
@@ -4512,12 +4533,14 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
-    "dsToday"
+    "dsToday",
+    "nFacts",
+    "ncAdmin",
+    "ncDaily",
+    "ncMore"
    ],
    "status": 200,
    "title": "بيم دمشق | مركز الإشعارات",
@@ -4527,6 +4550,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4534,9 +4558,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "avgComplete",
@@ -4558,9 +4580,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4579,6 +4599,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4586,9 +4607,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4598,9 +4617,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -4613,6 +4630,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4620,7 +4638,6 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
     "/static/record-management.js"
    ],
@@ -4632,9 +4649,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4648,6 +4663,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4655,9 +4671,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4667,14 +4681,17 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "employeeFilter",
     "pageError",
+    "rCount",
+    "rEmp",
+    "rFacts",
+    "rState",
+    "rType",
     "recEmployee",
     "recEvery",
     "recExtra",
@@ -4699,6 +4716,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4706,9 +4724,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "bkAttempt",
@@ -4732,12 +4748,11 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "secFacts",
     "sens"
    ],
    "status": 200,
@@ -4752,6 +4767,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4759,9 +4775,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4771,9 +4785,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4782,6 +4794,12 @@
     "hg3",
     "hg4",
     "hg5",
+    "hgt1",
+    "hgt2",
+    "hgt3",
+    "hgt4",
+    "hgt5",
+    "hubQ",
     "hubTitle"
    ],
    "status": 200,
@@ -4792,6 +4810,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4799,9 +4818,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "audience_type",
@@ -4813,9 +4830,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4833,6 +4848,13 @@
     "msgModal",
     "msgRows",
     "preview",
+    "scAuto",
+    "scEx",
+    "scFacts",
+    "scLog",
+    "scMsgs",
+    "scSup",
+    "scTest",
     "shiftTargetWrap",
     "shiftTestEmployee",
     "shift_due_soon_enabled",
@@ -4860,6 +4882,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4867,9 +4890,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "conflictList",
@@ -4883,9 +4904,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4903,6 +4922,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4910,9 +4930,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -4922,12 +4940,12 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "hAt",
+    "hFacts",
     "state"
    ],
    "status": 200,
@@ -4938,6 +4956,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4945,9 +4964,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "archiveTask",
@@ -4963,9 +4980,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -4976,7 +4991,9 @@
     "taskCode",
     "taskHistory",
     "taskInfo",
-    "taskTitle"
+    "taskTitle",
+    "tdFacts",
+    "tdSteps"
    ],
    "status": 200,
    "title": "بيم دمشق | تفاصيل المهمة",
@@ -4986,6 +5003,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -4993,9 +5011,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
@@ -5006,9 +5022,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -5027,13 +5041,17 @@
     "modal",
     "moreTitles",
     "notes",
+    "peopleList",
     "priority",
     "q",
     "remBox",
     "retryTasks",
     "status",
+    "statusList",
+    "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
@@ -5048,6 +5066,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -5055,9 +5074,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -5067,13 +5084,12 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "perfAvg",
+    "perfBars",
     "perfCompleted",
     "perfCreated",
     "perfFrom",
@@ -5092,6 +5108,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -5099,9 +5116,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "botId",
@@ -5114,9 +5129,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -5128,6 +5141,7 @@
     "shift_end_summary_minutes",
     "shift_overdue_enabled",
     "shift_start_tasks_enabled",
+    "tcState",
     "webhook"
    ],
    "status": 200,
@@ -5138,6 +5152,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -5145,9 +5160,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -5157,9 +5170,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -5208,10 +5219,11 @@
    "title": "بيم دمشق | مجموعات Telegram",
    "type": "text/html"
   },
-  "dep /template-library": {
+  "dep /telegram-members": {
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -5219,7 +5231,48 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
+    "/static/bim-logo-trim.png"
+   ],
+   "ids": [
+    "al",
+    "dsBell",
+    "dsBellAll",
+    "dsBellBtn",
+    "dsBellCount",
+    "dsBellList",
+    "dsBellPanel",
+    "dsMain",
+    "dsSearch",
+    "dsSide",
+    "dsState",
+    "dsToday",
+    "fGroup",
+    "fQ",
+    "facts",
+    "gRail",
+    "groups",
+    "pCount",
+    "people",
+    "refresh",
+    "tmTitle",
+    "toast"
+   ],
+   "status": 200,
+   "title": "بيم دمشق | المجموعات والمشتركين",
+   "type": "text/html"
+  },
+  "dep /template-library": {
+   "assets": [
+    "/static/bim-ds.css",
+    "/static/bim-ui-v510.js",
     "/static/bim-shell.js",
+    "/static/bim-reminder.js",
+    "/static/bim-delegate.js",
+    "/static/bim-v81-center-ar.js",
+    "/static/bim-arabic-date-labels-v1.js",
+    "/static/bim-activity.js",
+    "/static/bim-excel-filter-v2.js",
+    "/static/bim-colresize.js",
     "/static/bim-logo-trim.png",
     "/static/record-management.js",
     "/static/template-bundles.js"
@@ -5232,9 +5285,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -5249,6 +5300,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -5256,9 +5308,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "active",
@@ -5269,9 +5319,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -5284,6 +5332,11 @@
     "teamField",
     "teamList",
     "teamSearch",
+    "uCount",
+    "uFacts",
+    "uInsp",
+    "uRole",
+    "uState",
     "userFilter",
     "userModal",
     "userSearch",
@@ -5333,6 +5386,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -5340,9 +5394,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
     "/static/bim-logo-trim.png",
-    "/static/record-management.js",
     "/static/universal.js"
    ],
    "ids": [
@@ -5353,9 +5405,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -5382,6 +5432,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -5389,15 +5440,13 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "acFacts",
+    "acPw",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -5949,6 +5998,13 @@
    "status": 403,
    "type": "application/json"
   },
+  "member /api/telegram-members": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
   "member /api/telegram-queue": {
    "shape": {
     "detail": "str"
@@ -6023,6 +6079,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6030,16 +6087,17 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "aCount",
+    "aEmp",
+    "aFacts",
+    "aMonth",
+    "aq",
     "body",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -6184,6 +6242,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6191,19 +6250,16 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "mineCards",
+    "mineFacts",
     "mineNotice",
     "workInstructionText",
     "workInstructions",
@@ -6263,6 +6319,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6270,19 +6327,17 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "hg1",
+    "hgt1",
+    "hubQ",
     "hubTitle"
    ],
    "status": 200,
@@ -6314,6 +6369,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6321,9 +6377,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "attachments",
@@ -6331,9 +6385,7 @@
     "comments",
     "detailStatusActions",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -6344,6 +6396,8 @@
     "taskHistory",
     "taskInfo",
     "taskTitle",
+    "tdFacts",
+    "tdSteps",
     "workInstructionText",
     "workInstructions",
     "workReadButton"
@@ -6356,6 +6410,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6363,16 +6418,12 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -6391,13 +6442,17 @@
     "modal",
     "moreTitles",
     "notes",
+    "peopleList",
     "priority",
     "q",
     "remBox",
     "retryTasks",
     "status",
+    "statusList",
+    "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
@@ -6423,6 +6478,13 @@
    "type": "application/json"
   },
   "member /telegram-groups": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
+  "member /telegram-members": {
    "shape": {
     "detail": "str"
    },
@@ -6489,6 +6551,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6496,9 +6559,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "alH",
@@ -6519,21 +6580,22 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "dueLabel",
     "empSel",
     "facts",
+    "factsH",
     "feed",
     "feedH",
     "filter",
     "gA",
     "gD",
     "gO",
+    "ga1",
+    "ga2",
     "go",
     "kAlerts",
     "kDone",
@@ -6552,12 +6614,14 @@
     "pv",
     "q",
     "qH",
+    "ring",
     "seg",
     "team",
     "teamH",
     "tip",
     "toast",
     "trend",
+    "trendBig",
     "trendH",
     "trendSum"
    ],
@@ -6576,6 +6640,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6583,11 +6648,11 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "acFacts",
+    "acPw",
     "dsBell",
     "dsBellAll",
     "dsBellBtn",
@@ -6595,9 +6660,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -6627,6 +6690,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -6634,9 +6698,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "al",
@@ -6648,9 +6710,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -7255,6 +7315,13 @@
    "status": 403,
    "type": "application/json"
   },
+  "samer /api/telegram-members": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
   "samer /api/telegram-queue": {
    "shape": {
     "detail": "str"
@@ -7360,6 +7427,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7367,11 +7435,14 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
+    "aCount",
+    "aEmp",
+    "aFacts",
+    "aMonth",
+    "aq",
     "body",
     "dsBell",
     "dsBellAll",
@@ -7380,9 +7451,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday"
@@ -7430,6 +7499,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7437,9 +7507,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7449,9 +7517,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -7481,6 +7547,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7488,9 +7555,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "body",
@@ -7503,12 +7568,16 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
+    "eCount",
+    "eDept",
+    "eFacts",
+    "eState",
+    "empInsp",
+    "eq",
     "is_active",
     "modal",
     "modalTitle",
@@ -7531,6 +7600,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7538,9 +7608,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "add",
@@ -7555,9 +7623,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -7650,6 +7716,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7657,9 +7724,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7669,19 +7734,20 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "teamCards",
+    "teamCount",
     "teamEmpty",
     "teamFilter",
     "teamLate",
     "teamMember",
     "teamOpen",
+    "teamPeopleList",
     "teamSearch",
+    "teamTitle",
     "teamUnseen"
    ],
    "status": 200,
@@ -7725,6 +7791,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7732,9 +7799,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7744,14 +7809,17 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "employeeFilter",
     "pageError",
+    "rCount",
+    "rEmp",
+    "rFacts",
+    "rState",
+    "rType",
     "recEmployee",
     "recEvery",
     "recExtra",
@@ -7787,6 +7855,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7794,9 +7863,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7806,13 +7873,13 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "hg1",
+    "hgt1",
+    "hubQ",
     "hubTitle"
    ],
    "status": 200,
@@ -7844,6 +7911,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7851,9 +7919,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "attachments",
@@ -7868,9 +7934,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -7881,7 +7945,9 @@
     "taskCode",
     "taskHistory",
     "taskInfo",
-    "taskTitle"
+    "taskTitle",
+    "tdFacts",
+    "tdSteps"
    ],
    "status": 200,
    "title": "بيم دمشق | تفاصيل المهمة",
@@ -7891,6 +7957,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7898,9 +7965,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "cards",
@@ -7911,9 +7976,7 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
@@ -7932,13 +7995,17 @@
     "modal",
     "moreTitles",
     "notes",
+    "peopleList",
     "priority",
     "q",
     "remBox",
     "retryTasks",
     "status",
+    "statusList",
+    "tFacts",
     "taskLoadState",
-    "title"
+    "title",
+    "tkDetail"
    ],
    "status": 200,
    "title": "بيم دمشق | كل المهام",
@@ -7953,6 +8020,7 @@
    "assets": [
     "/static/bim-ds.css",
     "/static/bim-ui-v510.js",
+    "/static/bim-shell.js",
     "/static/bim-reminder.js",
     "/static/bim-delegate.js",
     "/static/bim-v81-center-ar.js",
@@ -7960,9 +8028,7 @@
     "/static/bim-activity.js",
     "/static/bim-excel-filter-v2.js",
     "/static/bim-colresize.js",
-    "/static/bim-shell.js",
-    "/static/bim-logo-trim.png",
-    "/static/record-management.js"
+    "/static/bim-logo-trim.png"
    ],
    "ids": [
     "dsBell",
@@ -7972,13 +8038,12 @@
     "dsBellList",
     "dsBellPanel",
     "dsMain",
-    "dsMenu",
     "dsSearch",
-    "dsShade",
     "dsSide",
     "dsState",
     "dsToday",
     "perfAvg",
+    "perfBars",
     "perfCompleted",
     "perfCreated",
     "perfFrom",
@@ -8001,6 +8066,13 @@
    "type": "application/json"
   },
   "samer /telegram-groups": {
+   "shape": {
+    "detail": "str"
+   },
+   "status": 403,
+   "type": "application/json"
+  },
+  "samer /telegram-members": {
    "shape": {
     "detail": "str"
    },
@@ -8136,6 +8208,7 @@
   "GET /api/team-performance team_performance",
   "GET /api/team-performance.csv team_performance_csv",
   "GET /api/telegram-groups api_telegram_groups",
+  "GET /api/telegram-members api_telegram_members",
   "GET /api/telegram-queue telegram_queue_list",
   "GET /api/telegram-report.csv telegram_report_csv",
   "GET /api/telegram/status telegram_status_api",
@@ -8152,8 +8225,6 @@
   "GET /backup backup_page",
   "GET /company company_page",
   "GET /company-logo logo",
-  "GET /docs swagger_ui_html",
-  "GET /docs/oauth2-redirect swagger_ui_redirect",
   "GET /employee/{eid} employee_page",
   "GET /employees employees_page",
   "GET /follow follow_page",
@@ -8170,12 +8241,10 @@
   "GET /my-team my_team_page",
   "GET /my-work my_work",
   "GET /notification-center notification_center",
-  "GET /openapi.json openapi",
   "GET /operations-reports operations_reports_page",
   "GET /permissions permissions_page",
   "GET /record-management page",
   "GET /recurring recurring_page",
-  "GET /redoc redoc_html",
   "GET /security security_page",
   "GET /service-worker.js sw",
   "GET /settings settings_hub",
@@ -8188,6 +8257,7 @@
   "GET /team-performance team_performance_page",
   "GET /telegram-center telegram_center_page",
   "GET /telegram-groups telegram_groups_page",
+  "GET /telegram-members telegram_members_page",
   "GET /template-library library_page",
   "GET /users users_page",
   "GET /v2 <lambda>",
@@ -8198,10 +8268,6 @@
   "GET /v2/tasks <lambda>",
   "GET /v2/team <lambda>",
   "GET /workload workload_page",
-  "HEAD /docs swagger_ui_html",
-  "HEAD /docs/oauth2-redirect swagger_ui_redirect",
-  "HEAD /openapi.json openapi",
-  "HEAD /redoc redoc_html",
   "PATCH /api/bim-job-profiles/{jid} bim_job_profiles_update",
   "PATCH /api/employees/{eid} edit_employee",
   "PATCH /api/group-reminders/{rid} edit_group_reminder",
@@ -8259,6 +8325,7 @@
   "POST /api/telegram-groups add_telegram_group",
   "POST /api/telegram-groups/{gid}/link-code telegram_group_link_code",
   "POST /api/telegram-groups/{gid}/unlink telegram_group_unlink",
+  "POST /api/telegram-members/refresh api_telegram_members_refresh",
   "POST /api/telegram-queue/retry-failed telegram_queue_retry_failed",
   "POST /api/telegram-queue/{qid}/retry telegram_queue_retry",
   "POST /api/telegram/setup-webhook telegram_setup_webhook",

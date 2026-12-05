@@ -9,7 +9,12 @@ const filters=new Map();let sortCol=-1,sortDirection=1,muted=false,popup=null;
 const plain=(s)=>String(s??'').replace(/[\u064b-\u065f]/g,'').trim();
 const get=(tr,i)=>{const td=tr.cells[i];if(!td)return '';const control=td.querySelector('select,input:not([type=hidden])');if(control){if(control.tagName==='SELECT')return plain(control.selectedOptions[0]?.textContent||control.value);return plain(control.value||td.textContent)}return plain(td.innerText||td.textContent)};
 const isEmpty=(r)=>!r.cells.length||r.cells.length!==heads.length;
-const numericDate=s=>{const m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));const n=Number(s.replace(',','.'));return /^-?\d+(?:[.,]\d+)?$/.test(s)?n:null};
+// bim-v81-center-ar.js shows dates as «الخميس، 3 كانون الأول 2026، الساعة 8:47 صباحاً»: sort those as dates too, not as words
+const AR_MONTHS=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const AR_DATE=new RegExp('(\\d{1,2}) ('+AR_MONTHS.join('|')+') (\\d{4})(?:(?:، الساعة| في) (\\d{1,2}):(\\d{2}) (صباحاً|مساءً|ص|م))?');
+const numericDate=raw=>{const s=raw.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));let m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));
+m=s.match(AR_DATE);if(m)return Date.UTC(+m[3],AR_MONTHS.indexOf(m[2]),+m[1],m[4]?(+m[4]%12)+(m[6]&&m[6][0]==='م'?12:0):0,+(m[5]||0));
+const t=s.replace(/[,،\s%]/g,'');return /^-?\d+(?:\.\d+)?$/.test(t)?Number(t):null};
 function apply(){if(muted)return;muted=true;try{const rows=[...body.rows];rows.forEach(r=>{if(isEmpty(r))return;const ok=[...filters].every(([i,v])=>v===null||v.has(get(r,i)));r.style.display=ok?'':'none'});if(sortCol>=0){rows.filter(r=>!isEmpty(r)).map((r,k)=>({r,k,v:get(r,sortCol)})).sort((a,b)=>{const x=numericDate(a.v),y=numericDate(b.v);return sortDirection*(x!==null&&y!==null?x-y:collator.compare(a.v,b.v))||a.k-b.k}).forEach((x,i)=>{if(body.rows[i]!==x.r)body.insertBefore(x.r,body.rows[i]||null)});}}finally{muted=false}}
 function close(){if(popup){popup.remove();popup=null}document.querySelectorAll('.bim-filter-toggle').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function openMenu(btn,col,title){if(activeClose)activeClose();close();activeClose=close;const values=[...new Set([...body.rows].filter(r=>!isEmpty(r)).map(r=>get(r,col)))].sort(collator.compare);const prev=filters.get(col);let selected=new Set(prev===undefined||prev===null?values:prev);popup=document.createElement('div');popup.className='bim-excel-menu';popup.dir='rtl';popup.setAttribute('role','dialog');popup.setAttribute('aria-label','فلترة '+title);

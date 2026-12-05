@@ -550,3 +550,104 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   OPEN (his real complaint): pages still have different structures. Proposed: one page pattern (title + actions bar +
   filter bar + one list/table) applied to the 6 most-used pages, shown as pictures first.
 - Session 13 ended 2026-12-03. Next: docs/handoff/SESSION_14.md (package `readable` waiting; then one page structure).
+
+## Session 14 (2026-12-03) — branch `claude/clever-euler-1t9t6h` (from claude/blissful-hypatia-k8x8yn)
+- No status report yet; `readable` still not confirmed. `main` NOT moved.
+- Owner: «طلبت فلترة تصاعدي وتنازلي بمراجعة المشتريات، بدي ياها بكل النظام». Purchases live in the OTHER system
+  «الصندوق الموحد» (repo bimdamascus-wq/bim-unified, its handoff docs/NEXT-AR.md). Done there on branch
+  `claude/clever-euler-1t9t6h` (from its claude/relaxed-johnson-zzaz04): 1.18.0 = click any column header to sort
+  asc/desc in every table; package dist/BIM_Unified_v1.18.0.zip (+ UPDATE_1.18.0_AR.txt, install with UPDATE.bat).
+  WITHDRAWN 09:12: the unified box's own conversation pushed its 1.18.0 (7146287, sort + Excel filters, superset) to
+  claude/relaxed-johnson-zzaz04 at the same time; bim-unified#2 closed, owner told to install THAT package, not ours.
+  Here, tables already had sort in the filter menu (bim-excel-filter-v2.js) but Arabic-rendered dates
+  (bim-v81-center-ar.js) and «1,250»/Arabic digits sorted as words — fixed.
+- Owner: a page listing all Telegram groups and their members. /telegram-members (tab next to /telegram-groups,
+  employees.edit; app/tg_directory.py, tables tg_chats / tg_chat_members, webhook `observe`, button «تحديث من تلغرام»
+  = getChat + getChatMemberCount + getChatAdministrators). Telegram has NO API to list all members: the page shows
+  count vs known; people appear when they write/join/leave (bot must see group messages: admin or privacy off).
+- Package `tg_members` (commit ed54bbd, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab; cumulative incl. readable,
+  48 files) — NOT confirmed.
+- 2026-12-04: owner sent an English "FULL SYSTEM UI/UX REDESIGN — ENTERPRISE STANDARD" brief. Done as an enterprise pass
+  on the ONE design system (no new layer, no new pages): page frame tokens `--page-max/--page-pad/--page-gap` in :root
+  (all containers use them; small screens change only the tokens); tables with a long-text column get `.ds-fill`
+  (bim-shell.js fitTables) and fill the card, other columns stay content-width; sticky headers inside table boxes on
+  desktop; the 6 universal/record pages on page-shell + `.u-app` field grid (no inline styles left in universal.js,
+  record-management.js); h1 without emoji. 41 pages + login shot at 1840 and 390 px: no horizontal scroll, no console
+  errors (only /api/iphone/setup 500 = no iPhone secret on the demo, by design). Package `full_width` (commit 3f877c2,
+  BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd; cumulative incl. tg_members, 72 files) — NOT confirmed.
+  Before/after picture: dist/full_width_before_after.png (gitignored).
+- 2026-12-04 (cont.): owner sent a second English brief («COMPLETE SYSTEM UI/UX REINVENTION, CODE AUDIT»). Done:
+  COMMAND BAR design — base.html has NO side menu any more: dark `.ds-bar` on top (brand, ds_nav links, search, bell,
+  state, account/logout; id dsSide kept for the drawer <=1280px), white `.ds-context` strip (crumb + tabs + date), page
+  titles on a white header band. Tokens: warm stone bg, petrol-navy `--brand`, ink `--bar*`, BIM red `--accent` (identity
+  only, never for actions), `--th` table headers. Audit: /docs+/openapi off, task field validation (500 on bad priority),
+  dead v510 code. Details + verification: docs/audit/AUDIT_2026-12-04.md. Checkpoint tag `pre-reinvention-2026-12-04`.
+  Package `command_bar` (commit 09e1bfb, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd/3f877c2; cumulative incl.
+  full_width + tg_members, 76 files) — NOT confirmed. Replaces `full_width` (never installed).
+- 2026-12-04 (cont.): owner rejected `command_bar` as "only the outside changed" and demanded a STRUCTURAL rebuild of
+  every page. Done: every page (except /login) re-composed with layout components in bim-ds.css (`.wb` rail+data,
+  `.wb--insp` inspector, `.wb--rec`, `.wb--cfg` indexed settings sections, `.ph` header with facts, `.rlist` count
+  filters, `.sheet`, `dl.kv`) + bim-shell.js helpers `bimFacts`/`bimRail`/`bimCount`/auto `nav.cnav[data-auto]`.
+  All element ids kept (snapshot: only ids ADDED). Moved, not removed: /employees and /users row buttons now in the
+  inspector of the selected row; workload task links per selected employee. Restored: Telegram queue (+ retry) in
+  /automation-center (no page since home_v4); fixed dead /telegram-health links and the employee 403 ping.
+  Matrix, unverified list, rollback: docs/audit/STRUCTURAL_2026-12-04.md. Before/after: dist/structural_before_after.pdf.
+  Package `structural` (commit 89b8856, BASE 19bd207, also 7fd54cb/91b4408/0ca94ab/ed54bbd/3f877c2/09e1bfb; cumulative
+  incl. command_bar, 90 files) — NOT confirmed. Session ended -> docs/handoff/SESSION_15.md.
+- Report 21:17 (2026-12-04): `full_width` 18:51, `command_bar` 19:39, `structural` 21:11 installed; 8797 lan+workers and
+  8798 external on 89b8856. `main` fast-forwarded to 89b8856. Owner: "home did not change" — true, the home only got a
+  rearrangement (same pieces); offered 3 pictures of a truly new home, waiting. Desktop report shortcut still missing
+  after install (cause unknown; read logs\update_structural_*.log if he sends it).
+  OPEN: off-site backup FAILING since 2026-11-25 ("chat not found" for admin ابومحمدكريم = he never pressed Start on the
+  NEW bot); hourly security_alert to him fails too (526 failed queue rows). Fix is on his phone: open the new bot, Start.
+  Usage now: deputies use the site a lot (/tasks 226, /employees 134); never opened: /my-work, /operations-reports, /backup.
+- 2026-12-04 late: owner angry: «كله فايت ببعضه» + «نسخة الآن» shows then something covers it. CAUSE (reproduced with
+  his data volume): flex boxes inside the sticky, height-limited side column shrank, so their content spilled over the
+  next box. Fix 98aa66d: `:is(.wb-rail,.wb-main,.wb-insp)>*{flex-shrink:0}`, side column no longer sticky, «نسخة الآن»
+  in the /security header. Package `overlap_fix` (BASE 89b8856, 2 files) — NOT confirmed. Check after install:
+  scratchpad squeeze idea = for every column child, scrollHeight > clientHeight without overflow:auto => squeezed.
+  Offered: a package that brings back the pre-structural layout if he still wants it.
+
+- 2026-12-04 night (session 15): owner sent a THIRD English brief («ENTERPRISE COMMAND CENTER») + a reference picture
+  (ERP Pro dashboard: navy side menu on the right, white top bar, 5 tinted KPI cards, donut | line chart | alerts,
+  bar charts, tasks, recent-operations table with tabs). Built (not shipped): shell = navy side menu (`.ds-side`, groups,
+  report card, collapses to icons via #dsMenu, `bimNavMini` in localStorage; drawer below 1100px) + white top bar
+  (date, round search, state, bell, account); tokens = blue `--brand` #1D5FD6, cool grey bg, radii 8/12; page heads on
+  the background, `.ph-facts` as small tinted cards; home (`#bd`) re-laid as the reference: tinted KPI cards, donut,
+  smooth 14-day lines, alerts, team, «المفتوحة لكل موظف» bars, «بنظرة سريعة», feed, work queue with tabs/table head.
+  Checks: pytest 78, snapshot ids only added, cmp boss/samer/ahmad clean (only the renamed menu button and the logo
+  link now inside the side menu), squeeze/overlap/HSCROLL clean on 40 pages at 1840/1280/390, contrast clean.
+  Pictures sent; waiting for «تمام» before building the package (BASE = what the next status report shows).
+  Demo here needs fastapi/httpx/h11/httpcore/annotated-doc cloned from GitHub on PYTHONPATH + an argon2 stub (no pip).
+- 2026-12-05 (session 15 cont.): owner sent a FOURTH brief («DARNA MALL — NEXT GENERATION SAAS WORKSPACE»; the name
+  is from another project, kept the BIM identity) + a reference VIDEO (app «Invelo»: grey page, floating dark pill dock
+  in the top centre, orange active pill/actions, bento home, approval cards, calendar, dark invoice master-detail).
+  Replaced the 12-04 navy side menu (never shipped) by the DOCK: base.html `.ds-top` = logo | `nav.ds-dock#dsSide`
+  (icons, active = orange pill with label, title tooltips, scrolls sideways when narrow, own row <=1180px) | search,
+  state, bell, account, logout. dsMenu/dsShade removed (no drawer). Tokens: grey #EDEDEF bg, `--brand` #C2410C orange,
+  near-black `--bar`, radii 9/14. Home = bento: chart (done solid orange / added dashed) | «صحة الشغل» on-time ring +
+  facts | donut; 5 coloured action tiles with «تابعها ←» pills; queue | alerts, team bars, feed. Vertical load chart dropped.
+  BUG FIXED (live since `structural`): bim-shell.js was deferred, but page scripts call bimFacts/bimRail/bimCount from
+  fetch callbacks that can run first -> "bimRail is not defined" (seen on /archive, /integrations); now not deferred.
+  Other pages only inherit the shell/tokens: their inner layout is unchanged (told the owner; page-by-page next).
+- 2026-12-05 08:10: owner: «BOLD TYPOGRAPHY EVERYWHERE» (no thin/regular text; Plex Arabic if his screenshot's font is
+  unknown — no screenshot came). Done: IBM Plex Sans Arabic BOLD is the only face (one @font-face per script with
+  `font-weight:100 900`, 400/500/600 files deleted), tokens `--fw:700` / `--fw-strong:800` (h1, KPI numbers; Plex has
+  no 800, renders with Bold), every `font-weight:400|500|600` -> var(--fw), form controls/code inherit, fullwidth «＋»
+  -> «+». Verified in Chrome via CDP getPlatformFontsForNode on 41 pages: only IBMPlexSansArabic-Bold (+ emoji).
+- 2026-12-05 08:20 «كمل» -> page 1 of the page-by-page rebuild: /tasks (cards view) = «مكتب المهام» from the video's
+  invoices page: `.tk` block in bim-ds.css; summary strip (open + status bar, late, due in 7 days, done) in #tFacts;
+  dark desk: status chips (#statusList), people chips (#peopleList), search #q, «تصفية متقدمة» popover (all old filter
+  ids kept), grouped list (#cards, rows select, «فتح» link per row keeps one-click /task/N) + #tkDetail card (steps,
+  details, quick status via PATCH /api/tasks/{id}/status, Telegram remind, «فتح المهمة كاملة»). Alert tasks and
+  accounts without tasks.edit get no quick actions. Browser-tested: status change, remind, filters, new-task window.
+  Next pages in order: /alerts (cards with actions), /employees, /recurring, reports, settings.
+- 2026-12-05 08:36 «اكمل كل النظام»: (1) RAIL -> CONTROL BAR for every page with `.wb-rail` (14 pages: activity-log,
+  archive, operations-reports, alerts, audit, employees, job-profiles, my-team, permissions, recurring, settings,
+  tasks?view=table, telegram-members, users): the rail is now one dark bar across the top of the work area (rbox =
+  inline group, rlist = chips, fields inline), `.wb` has no rail column, so tables get the full width; `.wb--insp`
+  inspector sticky beside the main area. (2) /alerts = approval CARDS (`.al-cards`, old table + its CSS removed; same
+  actions). (3) /task/{id}: progress track (`.td-track` + `.tk-steps`). (4) dock lights «المهام»/«الموظفين» on
+  /task/N and /employee/N (shell_nav.RECORD_OF). Pages without a rail (cfg/security/company/backup/sync/...) only
+  inherit shell, tokens, bold type and the new head — not rebuilt individually (told the owner).
+  Package `workspace` (BASE 89b8856, also 98aa66d) = everything of session 15 — NOT confirmed.
