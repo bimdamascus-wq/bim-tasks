@@ -630,3 +630,8 @@ Known pre-existing issue: on a completely empty database `delegation.py` reads `
   BUG FIXED (live since `structural`): bim-shell.js was deferred, but page scripts call bimFacts/bimRail/bimCount from
   fetch callbacks that can run first -> "bimRail is not defined" (seen on /archive, /integrations); now not deferred.
   Other pages only inherit the shell/tokens: their inner layout is unchanged (told the owner; page-by-page next).
+- 2026-12-05 08:10: owner: «BOLD TYPOGRAPHY EVERYWHERE» (no thin/regular text; Plex Arabic if his screenshot's font is
+  unknown — no screenshot came). Done: IBM Plex Sans Arabic BOLD is the only face (one @font-face per script with
+  `font-weight:100 900`, 400/500/600 files deleted), tokens `--fw:700` / `--fw-strong:800` (h1, KPI numbers; Plex has
+  no 800, renders with Bold), every `font-weight:400|500|600` -> var(--fw), form controls/code inherit, fullwidth «＋»
+  -> «+». Verified in Chrome via CDP getPlatformFontsForNode on 41 pages: only IBMPlexSansArabic-Bold (+ emoji).

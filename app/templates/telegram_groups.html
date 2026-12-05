@@ -3,7 +3,7 @@
 <main class="wb wb--rec">
 <header class="ph"><div class="ph-t"><h1>مجموعات Telegram</h1><p>ربط مجموعات الأقسام وإدارة الرسائل والتذكيرات الجماعية المجدولة.</p></div>
  <div class="ph-facts"><div><b id="kGroups">0</b><span>المجموعات</span></div><div class="ok"><b id="kLinked">0</b><span>المربوطة</span></div><div><b id="kReminders">0</b><span>التذكيرات الفعالة</span></div></div>
- <div class="ph-act"><button onclick="openGroup()">＋ مجموعة</button><button class="btn-light" onclick="openReminder()">＋ تذكير جماعي</button></div></header>
+ <div class="ph-act"><button onclick="openGroup()">+ مجموعة</button><button class="btn-light" onclick="openReminder()">+ تذكير جماعي</button></div></header>
 <section class="wb-main">
 <div class="sheet"><div class="sheet-bar"><h2>المجموعات</h2></div><div class="scroll-box"><table class="sticky-table">
 <thead><tr><th>الاسم</th><th>القسم</th><th>Telegram</th><th>التذكيرات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
@@ -94,7 +94,7 @@ async function load(){
         <button class="btn-sm btn-light" onclick="linkGroup(${g.id})">🔗 ${g.chat_id?'ربط جديد':'ربط المجموعة'}</button>
         ${g.chat_id?`<button class="btn-sm btn-light" onclick="unlinkGroup(${g.id})">⛓️‍💥 فك الربط</button>`:''}
         <button class="btn-sm btn-light" onclick="deleteGroup(${g.id})">🗑️</button>
-      </div></td></tr>`).join('')||'<tr><td colspan="6" class="muted-mini">لا توجد مجموعات بعد. اضغط «＋ مجموعة».</td></tr>';
+      </div></td></tr>`).join('')||'<tr><td colspan="6" class="muted-mini">لا توجد مجموعات بعد. اضغط «+ مجموعة».</td></tr>';
     $('remBody').innerHTML=rems.map(r=>`<tr>
       <td>${bimEsc(r.group_name)}</td><td>${bimEsc(r.title||'—')}</td><td>${bimEsc(r.recurrence_type)}</td>
       <td>${bimEsc(r.send_time||r.specific_at||'—')}</td><td>${bimEsc(r.last_sent_at||'—')}</td>
